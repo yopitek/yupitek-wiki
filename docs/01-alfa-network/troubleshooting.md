@@ -22,7 +22,7 @@ flowchart TD
     E -->|"Yes"| G{"Works in managed mode?"}
     G -->|"No"| H["Config problem:<br/>NetworkManager, rfkill, reg domain"]
     G -->|"Yes"| I{"Monitor mode is the goal?"}
-    I -->|"Yes, but fails"| J["Replug (RX stall), check channel and reg domain,<br/>MT7921 cards: injection not supported on stock 6.17"]
+    I -->|"Yes, but fails"| J["Replug (RX stall), check channel and reg domain,<br/>MT7921 cards: injection unverified on GX10 / kernel 6.17"]
     I -->|"All fine"| K["You are done — enjoy!"]
 ```
 
