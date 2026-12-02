@@ -9,7 +9,7 @@ keywords: [APA-M25-6E, 三頻面板天線, 6 GHz 天線, Wi-Fi 6E 天線]
 
 # ALFA APA-M25-6E——三頻面板天線（Wi-Fi 6E 就緒）
 
-> **一句話定位（One-liner）**：**APA-M25-6E** 是一面涵蓋 **2.4、5 與 6 GHz** 的 **指向性面板天線（最高 10 dBi）**——經典 APA-M25 的 Wi-Fi 6E 版本。如果你的無線網路卡有 6 GHz 無線電（[AWUS036AXML](/alfa-network/products/awus036axml/)），這支天線讓它真的能橫跨校園。
+> **一句話定位（One-liner）**：**APA-M25-6E** 是一面涵蓋 **2.4、5 與 6 GHz** 的 **指向性面板天線（最高 10 dBi）**——經典 APA-M25 的 Wi-Fi 6E 版本。如果你的無線網路卡有 6 GHz 無線電（[AWUS036AXM](/alfa-network/products/awus036axm/) 與 [AWUS036AXML](/alfa-network/products/awus036axml/) 都有），這支天線讓它真的能橫跨校園。
 
 ## 規格總覽 (Spec overview)
 
@@ -80,14 +80,14 @@ channel 37 (6135 MHz)
 
 - **6 GHz 連結配對**：要完整的 6 GHz 點對點連結，兩端都需要支援 6 GHz 的裝置（AP + 使用者端）。面板是使用者端端的元件。
 - **極化紀律**：保持兩端極化都垂直（或都水平）。90° 錯位浪費的增益比天線提供的還多。
-- **實驗室實驗**：用面板搭配監聽模式（monitor mode）把擷取場聚焦到一個方向——非常適合無線通訊課程作業。注意：AWUS036AXML 的監聽接收較弱，且在原生 kernel 6.17 上封包注入失敗；若要做擷取，請把面板搭配監聽模式較強的網卡（如 AWUS036ACH 或 AWUS036AX）。
+- **實驗室實驗**：用面板搭配監聽模式（monitor mode）把擷取場聚焦到一個方向——非常適合無線通訊課程作業。注意：AWUS036AXML（第一輪結果；第二輪待測）與 AWUS036AXM 的監聽模式和封包注入在 GX10 / kernel 6.17 上未驗證；若要做擷取，請把面板搭配監聽模式已驗證的網卡（如 AWUS036ACH 或 AWUS036AX）。
 
 ## 相容性
 
 | 搭配 | 結果 |
 |---|---|
-| AWUS036AXML（6 GHz 無線電、RP-SMA） | ✅ 完美搭配——解鎖 6 GHz 範圍（6 GHz 已於 GX10 實測可用） |
-| AWUS036AXM（RP-SMA） | ⚠️ 2.4/5 GHz 可用；AXM 的 6 GHz 未實測 |
+| AWUS036AXML（6 GHz 無線電、RP-SMA） | ✅ 完美搭配——解鎖 6 GHz 範圍（6 GHz 已於 GX10 實測可用；第一輪結果，第二輪待測） |
+| AWUS036AXM（RP-SMA） | ✅ 2.4/5 GHz 可用；6 GHz HE20 AP 已於 GX10 實測 |
 | 任何配 RP-SMA 天線連線埠的 ALFA 無線網路卡 | ✅ 可用（2.4/5 GHz） |
 | 僅 6 GHz 的裝置（Wi-Fi 6E AP） | ✅ 為它設計 |
 | 整合式天線的無線網路卡（AXER、EACS） | ❌ 沒有可連線的接頭 |
@@ -96,7 +96,7 @@ channel 37 (6135 MHz)
 
 | 症狀 | 診斷 | 修復 |
 |---|---|---|
-| `iwlist wlan0 freq` 中沒有 6 GHz 頻道 | 法規領域或驅動程式/頻段不符——不是天線問題 | `sudo iw reg set <CC>`；確認無線網路卡是 AXML |
+| `iwlist wlan0 freq` 中沒有 6 GHz 頻道 | 法規領域或驅動程式/頻段不符——不是天線問題 | `sudo iw reg set <CC>`；確認無線網路卡是 6 GHz 機型（AXM 或 AXML） |
 | 連結訊號好但慢 | 面板瞄準到錯誤的波瓣 / 極化不符 | 重新瞄準；把面板轉 90° 並比較訊號 |
 | 訊號比原廠偶極天線差 | 面板偏離 180° | 邊看 `signal` 邊慢慢掃過 360° |
 | 接頭感覺鬆 | 與第三方裝置的 PR-SMA/RP-SMA 不符 | 只把 PR-SMA 配 RP-SMA；否則使用正確的 pigtail |

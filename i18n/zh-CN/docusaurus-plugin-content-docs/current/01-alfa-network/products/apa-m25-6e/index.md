@@ -9,7 +9,7 @@ keywords: [APA-M25-6E, 三频面板天线, 6 GHz 天线, Wi-Fi 6E 天线]
 
 # ALFA APA-M25-6E——三频面板天线（支持 Wi-Fi 6E）
 
-> **一句话定位（One-liner）**：**APA-M25-6E** 是一款覆盖 **2.4、5 和 6 GHz** 的 **定向面板天线（最高 10 dBi）**——经典 APA-M25 的 Wi-Fi 6E 版本。如果你的网卡适配器有 6 GHz 无线电（[AWUS036AXML](/alfa-network/products/awus036axml/)），这块天线就是让它真正跨校园覆盖的东西。
+> **一句话定位（One-liner）**：**APA-M25-6E** 是一款覆盖 **2.4、5 和 6 GHz** 的 **定向面板天线（最高 10 dBi）**——经典 APA-M25 的 Wi-Fi 6E 版本。如果你的网卡适配器有 6 GHz 无线电（[AWUS036AXM](/alfa-network/products/awus036axm/) 与 [AWUS036AXML](/alfa-network/products/awus036axml/) 都有），这块天线就是让它真正跨校园覆盖的东西。
 
 ## 规格总览（Spec overview）
 
@@ -80,14 +80,14 @@ channel 37 (6135 MHz)
 
 - **6 GHz 链路配对**：要完整的 6 GHz 点对点链路，两端都需要支持 6 GHz 的设备（接入点 + 客户端）。面板是客户端侧的那块。
 - **极化纪律**：保持两端的极化同为垂直（或同为水平）。90° 错位浪费的增益比天线提供的还多。
-- **实验**：把面板与监听模式结合，把捕获场聚焦到一个方向——非常适合无线通信课程作业。注意：AWUS036AXML 的监听接收较弱，且在原生 kernel 6.17 上数据包注入失败；若要做捕获，请把面板搭配监听模式较强的网卡（如 AWUS036ACH 或 AWUS036AX）。
+- **实验**：把面板与监听模式结合，把捕获场聚焦到一个方向——非常适合无线通信课程作业。注意：AWUS036AXML（第一轮结果；第二轮待测）与 AWUS036AXM 的监听模式和数据包注入在 GX10 / kernel 6.17 上未验证；若要做捕获，请把面板搭配监听模式已验证的网卡（如 AWUS036ACH 或 AWUS036AX）。
 
 ## 兼容性
 
 | 搭配 | 结果 |
 |---|---|
-| AWUS036AXML（6 GHz 无线电，RP-SMA） | ✅ 完美匹配——解锁 6 GHz 覆盖（6 GHz 已在 GX10 上实测可用） |
-| AWUS036AXM（RP-SMA） | ⚠️ 2.4/5 GHz 可用；AXM 的 6 GHz 未实测 |
+| AWUS036AXML（6 GHz 无线电，RP-SMA） | ✅ 完美匹配——解锁 6 GHz 覆盖（6 GHz 已在 GX10 上实测可用；第一轮结果，第二轮待测） |
+| AWUS036AXM（RP-SMA） | ✅ 2.4/5 GHz 可用；6 GHz HE20 AP 已在 GX10 上实测 |
 | 任何带 RP-SMA 天线端口的 ALFA 网卡适配器 | ✅ 可用（2.4/5 GHz） |
 | 仅 6 GHz 的设备（Wi-Fi 6E 接入点） | ✅ 为它而设计 |
 | 集成天线的网卡适配器（AXER、EACS） | ❌ 没有可连接的接口 |
@@ -96,7 +96,7 @@ channel 37 (6135 MHz)
 
 | 症状 | 诊断 | 修复 |
 |---|---|---|
-| `iwlist wlan0 freq` 中没有 6 GHz 信道 | 法规域或驱动/频段不匹配——不是天线问题 | `sudo iw reg set <CC>`；确认网卡适配器是 AXML |
+| `iwlist wlan0 freq` 中没有 6 GHz 信道 | 法规域或驱动/频段不匹配——不是天线问题 | `sudo iw reg set <CC>`；确认网卡适配器是 6 GHz 机型（AXM 或 AXML） |
 | 链路信号好但慢 | 面板瞄准了错误的波瓣 / 极化不匹配 | 重新瞄准；把面板翻转 90° 比较信号 |
 | 信号比原厂偶极子差 | 面板指向偏了 180° | 观察 `signal` 的同时缓慢扫过 360° |
 | 接口感觉松 | 与第三方设备 PR-SMA/RP-SMA 不匹配 | 只把 PR-SMA 与 RP-SMA 配对；否则使用合适的转接引线 |

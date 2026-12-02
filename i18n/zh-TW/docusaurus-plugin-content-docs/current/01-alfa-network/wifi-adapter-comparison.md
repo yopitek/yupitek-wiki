@@ -26,7 +26,7 @@ keywords: [ALFA 無線網路卡比較, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 無線
 | [AWUS036ACHM](/alfa-network/products/awus036achm/) | MT7610U | AC600 | USB 2.0 | 2.4 + 5 GHz | 150 + 433 Mbps | ✅ 實測：注入 2.4G 100%、5G 100%（內建 `mt76x0u`） | 1 × 可拆式 5 dBi，RP-SMA（單天線） |
 | [AWUS036ACM](/alfa-network/products/awus036acm/) | MT7612U | AC1200 | USB 3.0 | 2.4 + 5 GHz | 300 + 867 Mbps | ✅ 實測：注入 2.4G 73%、5G 90%（內建 `mt76x2u`） | 2 × 外接 5 dBi，RP-SMA |
 | [AWUS036ACS](/alfa-network/products/awus036acs/) | RTL8811AU | AC600 | USB 2.0 | 2.4 + 5 GHz | 150 + 433 Mbps | ✅ 實測：注入 2.4G 100%、5G 96%（僅第一輪；kernel ≥ 6.14 內建 `rtw88_8821au`） | 1 × 外接 2 dBi，RP-SMA（55 mm 機身） |
-| [AWUS036AX](/alfa-network/products/awus036ax/) | RTL8832BU | AX1800 | USB 3.2 | 2.4 + 5 GHz | 574 + 1201 Mbps | ✅ 實測：monitor + 注入兩頻皆 100%（kernel ≥ 6.17 內建 `rtw89_8852bu`） | 2 × 外接 6 dBi，RP-SMA |
+| [AWUS036AX](/alfa-network/products/awus036ax/) | RTL8832BU | AX1800 | USB 3.2 | 2.4 + 5 GHz | 574 + 1201 Mbps | ✅ 實測：monitor + 注入兩頻皆 100%（kernel ≥ 6.17 內建 `rtw89_8852bu`） | 2 × 外接 5 dBi，RP-SMA |
 | [AWUS036AXER](/alfa-network/products/awus036axer/) | RTL8832BU | AX1800 | USB 3.2 | 2.4 + 5 GHz | 574 + 1201 Mbps | ✅ 實測：monitor + 注入兩頻皆 100%（kernel ≥ 6.17 內建 `rtw89_8852bu`） | 內建（10.5 g nano 機身） |
 | [AWUS036AXM](/alfa-network/products/awus036axm/) | MT7921AUN | Wi-Fi 6E，AXE3000 | USB 3.2 | 2.4 + 5 + 6 GHz（已驗證 6 GHz HE20 AP） | 最高 600 + 1200 + 1200 Mbps | 監聽與注入在 GX10 / kernel 6.17 上未驗證（內建 `mt7921u`） | 2 × 外接 5 dBi，RP-SMA + BT 5.2 |
 | [AWUS036AXML](/alfa-network/products/awus036axml/) | MT7921AUN | Wi-Fi 6E，AXE3000 | USB-C | 2.4 + 5 + 6 GHz（第一輪已驗證 6 GHz） | 最高 600 + 1200 + 1200 Mbps | 監聽與注入在 GX10 / kernel 6.17 上未驗證；第二輪待測（內建 `mt7921u`） | 2 × 外接 5 dBi，RP-SMA + BT 5.2 |

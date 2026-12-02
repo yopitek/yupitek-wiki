@@ -9,7 +9,7 @@ keywords: [APA-M25-6E, tri-band panel antenna, 6 GHz antenna, Wi-Fi 6E antenna]
 
 # ALFA APA-M25-6E — Tri-Band Panel Antenna (Wi-Fi 6E Ready)
 
-> **Quick Summary**: The **APA-M25-6E** is a **directional panel antenna (up to 10 dBi)** that covers **2.4, 5 and 6 GHz** — the Wi-Fi 6E version of the classic APA-M25. If your adapter has a 6 GHz radio (the [AWUS036AXML](/alfa-network/products/awus036axml/)), this is the antenna that lets it actually reach across a campus.
+> **Quick Summary**: The **APA-M25-6E** is a **directional panel antenna (up to 10 dBi)** that covers **2.4, 5 and 6 GHz** — the Wi-Fi 6E version of the classic APA-M25. If your adapter has a 6 GHz radio (the [AWUS036AXM](/alfa-network/products/awus036axm/) and the [AWUS036AXML](/alfa-network/products/awus036axml/) both do), this is the antenna that lets it actually reach across a campus.
 
 ## Specifications Overview (Spec overview)
 
@@ -80,14 +80,14 @@ The `6135 MHz` line proves you are on the **6 GHz band** — the whole point of 
 
 - **6 GHz link pairs**: for a full 6 GHz point-to-point link you need 6 GHz-capable gear on both ends (AP + client). The panel is the client-side piece.
 - **Polarization discipline**: keep both ends' polarization vertical (or both horizontal). A 90° mismatch wastes more gain than the antenna provides.
-- **Lab experiments**: use the panel with monitor mode to focus a capture field down one direction — great for wireless-communication coursework. Note that on the AWUS036AXML monitor reception is weak and packet injection failed on stock kernel 6.17; for capture work pair a panel with an adapter that has strong monitor mode (e.g. AWUS036ACH or AWUS036AX).
+- **Lab experiments**: use the panel with monitor mode to focus a capture field down one direction — great for wireless-communication coursework. Note that on the AWUS036AXML (round 1 results; round 2 pending) and the AWUS036AXM, monitor mode and packet injection are unverified on GX10 / kernel 6.17; for capture work pair a panel with an adapter that has verified monitor mode (e.g. AWUS036ACH or AWUS036AX).
 
 ## Compatibility
 
 | With | Result |
 |---|---|
-| AWUS036AXML (6 GHz radio, RP-SMA) | ✅ Perfect match — unlocks 6 GHz range (6 GHz tested working on GX10) |
-| AWUS036AXM (RP-SMA) | ⚠️ Works on 2.4/5 GHz; 6 GHz was not tested on the AXM |
+| AWUS036AXML (6 GHz radio, RP-SMA) | ✅ Perfect match — unlocks 6 GHz range (6 GHz tested working on GX10; round 1 results, round 2 pending) |
+| AWUS036AXM (RP-SMA) | ✅ Works on 2.4/5 GHz; 6 GHz HE20 AP verified on GX10 |
 | Any ALFA adapter with RP-SMA antenna ports | ✅ Works (2.4/5 GHz) |
 | 6 GHz-only gear (Wi-Fi 6E APs) | ✅ Designed for it |
 | Adapters with integrated antennas (AXER, EACS) | ❌ No connector to attach to |
@@ -96,7 +96,7 @@ The `6135 MHz` line proves you are on the **6 GHz band** — the whole point of 
 
 | Symptom | Diagnosis | Fix |
 |---|---|---|
-| No 6 GHz channels in `iwlist wlan0 freq` | Regulatory domain or driver/band mismatch — not the antenna | `sudo iw reg set <CC>`; verify the adapter is the AXML |
+| No 6 GHz channels in `iwlist wlan0 freq` | Regulatory domain or driver/band mismatch — not the antenna | `sudo iw reg set <CC>`; verify the adapter is a 6 GHz model (AXM or AXML) |
 | Link signal good but slow | Panel aimed at wrong lobe / polarization mismatch | Re-aim; flip the panel 90° and compare signal |
 | Signal worse than stock dipole | Panel pointing 180° off | Pan slowly through 360° while watching `signal` |
 | Connector feels loose | PR-SMA/RP-SMA mismatch with third-party gear | Only pair PR-SMA with RP-SMA; use a proper pigtail otherwise |
