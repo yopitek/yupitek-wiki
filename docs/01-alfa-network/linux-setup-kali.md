@@ -20,16 +20,16 @@ Ubuntu treats Wi-Fi adapters as *polite clients*: they only capture their own tr
 1. **Monitor mode** — capture *every* frame on a channel, not just your connection.
 2. **Packet injection** — transmit raw crafted frames (deauth, probe requests, handshake replays).
 
-Not every chipset can do both. On our GX10 tests (kernel 6.17) seven of the nine adapters did both (the ACHM injects on 2.4 GHz and only broadcast on 5 GHz); the **AWUS036AXM / AXML** capture in monitor mode but **failed injection**. When your kernel is new enough every adapter uses its in-kernel driver, so no driver installation is needed. DKMS is only for older kernels.
+Not every chipset can do both. On our GX10 tests (kernel 6.17) seven of the nine adapters did both (the ACS in round 1 only); on the **AWUS036AXM / AXML** monitor mode and injection are **unverified on GX10 / kernel 6.17** (monitor received frames but no beacons). When your kernel is new enough every adapter uses its in-kernel driver, so no driver installation is needed. DKMS is only for older kernels.
 
 > **Note**: Kali/NetHunter were not tested on real hardware. The driver advice here is decided by kernel version only.
 
-In-kernel start versions (from the Linux Kernel Driver Database): ACM (MT7612U) and ACHM (MT7610U) 4.19; AXM and AXML (MT7921AUN(N)) 5.18; EACS (RTL8821CU) 6.2; ACH (RTL8812AU) and ACS (RTL8811AU) 6.13; AX and AXER (RTL8832BU) 6.17. Check yours with `uname -r`. A current Kali rolling kernel is normally new enough for all nine; the ASUS GX10 (Ubuntu 24.04, kernel 6.17.0-1014-nvidia) had all nine working without DKMS.
+In-kernel start versions (from the Linux Kernel Driver Database): ACM (MT7612U) and ACHM (MT7610U) 4.19; AXM and AXML (MT7921AUN) 5.18; EACS (RTL8821CU) 6.2; ACH (RTL8812AU) and ACS (RTL8811AU) 6.14; AX and AXER (RTL8832BU) 6.17. Check yours with `uname -r`. A current Kali rolling kernel is normally new enough for all nine; the ASUS GX10 (Ubuntu 24.04, kernel 6.17.0-1014-nvidia) had all nine working without DKMS.
 
 ```mermaid
 flowchart TD
     A["Plug ALFA adapter into Kali box"] --> B{"uname -r new enough for your card?"}
-    B -->|"Yes: MT7612U 4.19 / MT7610U 4.19 / MT7921AUN 5.18 / RTL8821CU 6.2 / RTL8812AU, RTL8811AU 6.13 / RTL8832BU 6.17"| C["Nothing to install (in-kernel driver)"]
+    B -->|"Yes: MT7612U 4.19 / MT7610U 4.19 / MT7921AUN 5.18 / RTL8821CU 6.2 / RTL8812AU, RTL8811AU 6.14 / RTL8832BU 6.17"| C["Nothing to install (in-kernel driver)"]
     B -->|"No: Realtek on an older kernel"| D["dkms build (once)"]
     C --> E["nmcli dev set wlan0 managed no<br/>(never airmon-ng check kill)"]
     D --> E
@@ -46,7 +46,7 @@ flowchart TD
 - [ ] Kali Linux installed (not tested on real Kali hardware by us; check `uname -r` against the versions above)
 - [ ] `sudo` access and an internet connection
 - [ ] Your ALFA adapter — check the [compatibility matrix](/alfa-network/linux-compatibility-matrix/) first
-- [ ] (Realtek models on an older kernel only: ACH / ACS below 6.13, EACS below 6.2, AX / AXER below 6.17) build tools: `sudo apt install -y build-essential dkms git`
+- [ ] (Realtek models on an older kernel only: ACH / ACS below 6.14, EACS below 6.2, AX / AXER below 6.17) build tools: `sudo apt install -y build-essential dkms git`
 
 ## Step 1: Check what the kernel sees
 
@@ -61,9 +61,9 @@ iw dev
 
 ## Step 2: Install the driver (only for Realtek on an older kernel)
 
-If `uname -r` is at or above your card's in-kernel version (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17), **skip to Step 3** — the driver is already in your kernel. Only on an older kernel, for the Realtek chipsets (ACH = RTL8812AU, ACS = RTL8811AU, EACS = RTL8821CU, AX / AXER = RTL8832BU), build the community-maintained driver with DKMS (aircrack-ng for RTL8812AU; morrownr for RTL8811AU and RTL8832BU). The MediaTek chipsets (ACM = MT7612U, ACHM = MT7610U, AXM / AXML = MT7921AUN(N)) never need DKMS.
+If `uname -r` is at or above your card's in-kernel version (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.14, AX / AXER 6.17), **skip to Step 3** — the driver is already in your kernel. Only on an older kernel, for the Realtek chipsets (ACH = RTL8812AU, ACS = RTL8811AU, EACS = RTL8821CU, AX / AXER = RTL8832BU), build the community-maintained driver with DKMS (aircrack-ng for RTL8812AU; morrownr for RTL8811AU and RTL8832BU). The MediaTek chipsets (ACM = MT7612U, ACHM = MT7610U, AXM / AXML = MT7921AUN) never need DKMS.
 
-### RTL8812AU (AWUS036ACH) — kernel < 6.13 only
+### RTL8812AU (AWUS036ACH) — kernel < 6.14 only
 
 ```bash
 sudo apt update
@@ -78,7 +78,7 @@ sudo make dkms_install
 
 > Why the aircrack-ng fork? Kali's kernel rolls fast, and the aircrack-ng maintainers update these drivers within days of every kernel release — essential on a rolling distro. The [RTL8812AU driver page](/alfa-network/drivers/rtl8812au/) has the deep dive.
 
-### RTL8811AU (AWUS036ACS) — kernel < 6.13 only
+### RTL8811AU (AWUS036ACS) — kernel < 6.14 only
 
 ```bash
 cd /opt
@@ -98,7 +98,7 @@ sudo sh install-driver.sh
 
 Re-plug the adapter (or `sudo modprobe <module>`) and confirm an interface appears: `iw dev`.
 
-> The in-kernel `rtw89_8852bu` driver (AWUS036AX / AXER, kernel ≥ 6.17) supports monitor mode with strong reception and injection (96 % / 73 % on 2.4 GHz in our tests). Monitor-mode behavior of the older community DKMS driver was not tested by us. For the best injection rates use the AWUS036EACS or AWUS036ACH (100 % on both bands).
+> The in-kernel `rtw89_8852bu` driver (AWUS036AX / AXER, kernel ≥ 6.17) supports monitor mode and injection (100 % on 2.4 and 5 GHz for both the AX and the AXER in round 2). Monitor-mode behavior of the older community DKMS driver was not tested by us.
 
 ## Step 3: Keep NetworkManager away from the adapter (do not run `airmon-ng check kill`)
 
@@ -155,7 +155,7 @@ sudo aireplay-ng --test wlan0mon
 12:34:56  30/30:  100%
 ```
 
-**`30/30: 100%`** — that is the magic line. It means the adapter injected 30 probe requests and heard all 30, proving both TX and RX work on monitor mode. If you see `Failed` or a low percentage, the adapter is not actually injecting — see the common errors table below. On the MT7921 cards (AWUS036AXM / AXML) this test shows `Found 0 APs` / `No Answer` on stock kernel 6.17: that is the known injection failure, not a mistake in your setup.
+**`30/30: 100%`** — that is the magic line. It means the adapter injected 30 probe requests and heard all 30, proving both TX and RX work on monitor mode. If you see `Failed` or a low percentage, the adapter is not actually injecting — see the common errors table below. On the MT7921 cards (AWUS036AXM / AXML) this test could not start on GX10 / kernel 6.17 because monitor mode received no beacons: monitor mode and injection are unverified there, and it is not a mistake in your setup.
 
 ## Step 6: Point your tools at it
 
@@ -184,7 +184,7 @@ sudo nmcli dev set wlan0 managed yes
 | DKMS build fails with "No rule to make target" | Kali kernel too new for the repo snapshot | `cd /opt/rtl8812au && sudo git pull && sudo make dkms_install` |
 | Monitor mode dies after a few minutes | USB power saving / thermal throttle | Use a powered USB hub or USB 3.0 port; `sudo iwconfig wlan0mon txpower 20` |
 | `airmon-ng` warns that processes "could cause trouble" | NetworkManager / wpa_supplicant are running | Do **not** run `airmon-ng check kill` (it kills NetworkManager and your network); use `sudo nmcli dev set wlan0 managed no` instead |
-| `aireplay-ng --test` shows `Found 0 APs` / `No Answer` on an AWUS036AXM / AXML | Known injection failure of the MT7921 cards on stock kernel 6.17 (mac80211 chanctx regression since 6.16) | Use another card for injection (EACS, ACH, ACS, ACM, AX, AXER); AXM / AXML are fine as AP or client |
+| `aireplay-ng --test` shows `Found 0 APs` / `No Answer` on an AWUS036AXM / AXML | On GX10 / kernel 6.17 the MT7921 cards received no beacons in monitor mode, so monitor and injection are unverified there | Use a card with verified injection (ACM, ACHM, ACH, ACS, EACS, AX, AXER); AXM / AXML are fine as AP or client |
 | Adapter works in managed mode but `monitor` not listed in `iw` | Driver built without monitor support | Rebuild with aircrack-ng repos (they enable monitor + VIF) |
 
 > **You might be wondering** — *"Is it legal to capture this stuff?"* Monitor mode and injection are technical capabilities, not a license. In most jurisdictions, capturing or injecting on networks you do not own or lack permission to test is illegal. Every course lab assumes you test on **your own AP or a lab network**. Keep it there.

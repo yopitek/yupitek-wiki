@@ -9,7 +9,7 @@ keywords: [AWUS036AX, RTL8832BU, rtw89_8852bu, Wi-Fi 6 adapter, WPA3, AX1800]
 
 # ALFA AWUS036AX — Wi-Fi 6 Dual-Band AX1800
 
-> **Quick Summary**: The **AWUS036AX** is ALFA's Wi-Fi 6 entry — an **RTL8832BU AX1800** dual-band adapter with **WPA3** support, **2×2 MIMO** and two external antennas. On **kernel 6.17 or newer** it runs on the in-kernel `rtw89_8852bu` driver (no DKMS). Tested on ASUS GX10 / Ubuntu 24.04 ARM64: strong monitor mode on 2.4 and 5 GHz, injection (96 % on 2.4 GHz, working on 5 GHz), AP, a WPA3 AP (AP side only; WPA3 client not tested) and end-to-end handshake capture. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036AX** is ALFA's Wi-Fi 6 entry — an **RTL8832BU AX1800** dual-band adapter with **WPA3** support, **2×2 MIMO** and two external antennas. On **kernel 6.17 or newer** it runs on the in-kernel `rtw89_8852bu` driver (no DKMS). Tested on ASUS GX10 / Ubuntu 24.04 ARM64 (round 2): monitor mode on 2.4 and 5 GHz, injection 100 % on both bands, a 2.4 GHz and 5 GHz 80 MHz AP with WPA2 and WPA3, and a Wi-Fi 6 (HE) AP including WPA3 + HE. End-to-end handshake capture passed in round 1. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -17,41 +17,42 @@ keywords: [AWUS036AX, RTL8832BU, rtw89_8852bu, Wi-Fi 6 adapter, WPA3, AX1800]
 |---|---|
 | Chipset | Realtek RTL8832BU |
 | Wi-Fi class | AX1800 (574 + 1201 Mbps) |
-| Interface | USB 3.2 |
+| Interface | USB 3.2 Gen 1 (ALFA spec; USB 3 not verified in our test — see notes) |
 | Bands | 2.4 + 5 GHz |
 | Antenna | 2 × external dual-band, RP-SMA |
 | Security | WPA3 (alongside WPA2/WPA) |
 | MIMO | 2×2 |
 | Linux driver | `rtw89_8852bu` — **in-kernel on kernel ≥ 6.17**; older kernels (< 6.17): community `rtl8852bu` DKMS |
 | Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 2.4 GHz 96 %, 5 GHz working (tested on GX10) |
+| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 100 % (tested on GX10) |
 
 ## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, tested 2026-11-16 to 2026-11-19 against an iPhone 7 Plus (WPA3 also with an iPhone 15 Pro).
+**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
 | Chipset | Realtek RTL8832BU |
 | USB ID | `0bda:b832` |
 | Kernel driver | `rtw89_8852bu` (in-kernel) |
-| Firmware | `rtw89/rtw8852b_fw-1.bin` (version 0.29.29.5) |
+| Firmware | `rtw89/rtw8852b_fw-1.bin` (version 0.29.29.5 in round 1; `rtw89` did not report it in round 2) |
 | DKMS needed? | No (kernel ≥ 6.17: not needed) |
 
 | Feature | 2.4 GHz | 5 GHz |
 |---|---|---|
-| Monitor | ✅ strong | ✅ strong |
-| Injection | ✅ 96 % | ✅ works (per-AP test) |
-| AP | ✅ (incl. 802.11n) | ✅ (80 MHz) |
+| Monitor | ✅ | ✅ |
+| Injection | ✅ 100 % | ✅ 100 % |
+| AP | ✅ (HT20; HE20 also tested) | ✅ (80 MHz; HE80 also tested) |
+| WPA3-SAE (AP side) | ✅ | ✅ (HE80: WPA3 + Wi-Fi 6 proven) |
 
 | Advanced feature | Result |
 |---|---|
-| WPA3-SAE (AP side) | ✅ iPhone 15 Pro connected, `MFP: yes`, `sae_pwe=0`, tested on 2.4 GHz (5 GHz not tested); WPA3 client side not tested |
-| WPA handshake capture | ✅ end-to-end (converted to `.22000`) |
-| VIF | ✅ STA + AP |
-| Active monitor | N/A (driver does not offer it) |
-| IBSS (ad-hoc) | N/A |
-| Mesh (802.11s) | N/A |
+| WPA3 client side | Not tested |
+| WPA handshake capture | ✅ end-to-end (round 1; round 2 did not capture handshakes) — converted to `.22000` |
+| VIF | ✅ STA + AP (a client joining the VIF AP not tested), ✅ STA + monitor |
+| Active monitor | N/A (driver does not offer it) (round 1) |
+| IBSS (ad-hoc) | ❌ not listed by `iw` |
+| Mesh (802.11s) | ❌ not listed by `iw` |
 | Wi-Fi Direct (P2P) | Not tested (needs a second device) |
 
 Verify on your own machine:
@@ -70,7 +71,8 @@ Full test report: [AWUS036AX on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/
 **Notes**:
 - No Bluetooth interface was present on our unit.
 - For 5 GHz injection run `sudo iw reg set US` first and restore your region afterwards.
-- Do not run `airmon-ng check kill`; `hcxdumptool` 8.x failed to arm — use `airodump-ng` + `aireplay-ng`.
+- Do not run `airmon-ng check kill`. `hcxdumptool` passive capture works when the adapter was just re-plugged (only channels 1 and 6 were seen in our run); after many monitor / AP rounds in one plug-in, capture can stop — re-plug to restore it.
+- USB (AX / AXER): ALFA's spec is USB 3.2 Gen 1. Measured: the device reports bcdUSB 2.00, tested through a USB 2.0 OTG cable. USB 3 is not verified; a retest is pending.
 - 6 GHz: not applicable. Kali and NetHunter: not tested on real hardware.
 
 ## Overview
@@ -132,7 +134,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**Expected output**: `Injection is working!` (2.4 GHz measured 96 %). On 5 GHz (e.g. channel 36) a broadcast test may show `Found 0 APs`, because modern APs do not answer broadcast probes; test one specific AP with `sudo aireplay-ng --test -a <AP-BSSID> $IF`, which printed `Injection is working!`.
+**Expected output**: `Injection is working!` (measured 30/30 = 100 % on 2.4 and 5 GHz in round 2). On 5 GHz (e.g. channel 36) a broadcast test may show `Found 0 APs`, because modern APs do not answer broadcast probes; test one specific AP with `sudo aireplay-ng --test -a <AP-BSSID> $IF`, which printed `Injection is working!`.
 
 ## Compatibility
 
@@ -160,6 +162,6 @@ sudo aireplay-ng --test $IF
 
 - [RTL8832BU driver page](/alfa-network/drivers/rtl8832bu/)
 - [AWUS036AXER](/alfa-network/products/awus036axer/) — the nano Wi-Fi 6 variant (same chip)
-- [AWUS036AXM](/alfa-network/products/awus036axm/) — the MediaTek AX3000 + Bluetooth model (no injection on the tested kernel; Bluetooth not tested)
+- [AWUS036AXM](/alfa-network/products/awus036axm/) — the MediaTek Wi-Fi 6E + Bluetooth 5.2 model (monitor and injection unverified on the tested kernel)
 - [Ubuntu setup guide](/alfa-network/linux-setup-ubuntu/) / [Kali setup guide](/alfa-network/linux-setup-kali/)
 - [Adapter comparison](/alfa-network/wifi-adapter-comparison/)

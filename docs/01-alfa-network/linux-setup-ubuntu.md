@@ -11,18 +11,18 @@ keywords: [ALFA Ubuntu, install RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, A
 # ALFA Adapters on Ubuntu — Complete Setup Guide
 
 > **Learning Objectives**: By the end of this guide you will have your ALFA adapter visible in Ubuntu (`iw dev`), connected to Wi-Fi, and — for the supported chipsets — able to switch into monitor mode.
-> **Target Audience**: Beginner–intermediate | **Prerequisites**: Ubuntu 24.04 LTS (GA kernel 6.8 covers ACM, ACHM, AXM, AXML, EACS; HWE 6.14 adds ACH, ACS; AX and AXER need **kernel 6.17 or newer**; tested on ASUS GX10, Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia, 2026-11-16 to 2026-11-19), an internet connection, and your ALFA adapter. On kernels older than the card's in-kernel version, the Realtek models additionally need DKMS (EACS < 6.2, ACH / ACS < 6.13, AX / AXER < 6.17).
+> **Target Audience**: Beginner–intermediate | **Prerequisites**: Ubuntu 24.04 LTS (GA kernel 6.8 covers ACM, ACHM, AXM, AXML, EACS; HWE 6.14 adds ACH, ACS; AX and AXER need **kernel 6.17 or newer**; tested on ASUS GX10, Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia; round 2: 2026-11-23 to 2026-12-01), an internet connection, and your ALFA adapter. On kernels older than the card's in-kernel version, the Realtek models additionally need DKMS (EACS < 6.2, ACH / ACS < 6.14, AX / AXER < 6.17).
 
 ## Concept: two worlds, split by kernel version
 
 Before touching the terminal, understand *why* the setup can differ. The split is by **kernel version**, not by adapter:
 
-1. **Kernel 6.17 or newer: everything is in-kernel.** All nine ALFA adapters are plug-and-play (each card's own minimum: ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17). MediaTek: **MT7612U** (AWUS036ACM, `mt76x2u`), **MT7610U** (AWUS036ACHM, `mt76x0u`), **MT7921AUN/AUN** (AWUS036AXM / AXML, `mt7921u`). Realtek: **RTL8812AU** (ACH, `rtw88_8812au`), **RTL8811AU** (ACS, `rtw88_8821au`), **RTL8821CU** (EACS, `rtw88_8821cu`), **RTL8832BU** (AX / AXER, `rtw89_8852bu`). No DKMS.
+1. **Kernel 6.17 or newer: everything is in-kernel.** All nine ALFA adapters are plug-and-play (each card's own minimum: ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.14, AX / AXER 6.17). MediaTek: **MT7612U** (AWUS036ACM, `mt76x2u`), **MT7610U** (AWUS036ACHM, `mt76x0u`), **MT7921AUN/AUN** (AWUS036AXM / AXML, `mt7921u`). Realtek: **RTL8812AU** (ACH, `rtw88_8812au`), **RTL8811AU** (ACS, `rtw88_8821au`), **RTL8821CU** (EACS, `rtw88_8821cu`), **RTL8832BU** (AX / AXER, `rtw89_8852bu`). No DKMS.
 2. **Older kernel: only the Realtek models whose in-kernel version is newer than your kernel need DKMS.** The MediaTek models stay in-kernel (mt76x2u / mt76x0u since 4.19, mt7921u since 5.18), and so does the EACS from 6.2. For the other Realtek models you compile a community driver once, and **DKMS** keeps it rebuilt after every kernel update.
 
 ```mermaid
 flowchart TD
-    A["Plug ALFA adapter into USB port"] --> B{"uname -r: kernel new enough for your card?<br/>EACS 6.2 / ACH, ACS 6.13 / AX, AXER 6.17"}
+    A["Plug ALFA adapter into USB port"] --> B{"uname -r: kernel new enough for your card?<br/>EACS 6.2 / ACH, ACS 6.14 / AX, AXER 6.17"}
     B -->|"Yes"| C["All drivers are in the kernel"]
     B -->|"No"| D{"MediaTek chipset?"}
     D -->|"Yes"| C
@@ -59,7 +59,7 @@ Bus 001 Device 005: ID 0bda:8812 Realtek Semiconductor Corp. RTL8812AU 802.11a/b
 ```
 
 - `0e8d` = MediaTek (in-kernel on every supported kernel)
-- `0bda` = Realtek (in-kernel on a new enough kernel: EACS ≥ 6.2, ACH / ACS ≥ 6.13, AX / AXER ≥ 6.17; DKMS on older kernels)
+- `0bda` = Realtek (in-kernel on a new enough kernel: EACS ≥ 6.2, ACH / ACS ≥ 6.14, AX / AXER ≥ 6.17; DKMS on older kernels)
 - Not sure? Cross-check the chipset table in the [compatibility matrix](/alfa-network/linux-compatibility-matrix/).
 
 ## Step 2: The in-kernel path (kernel at or above your card's in-kernel version, or any MediaTek adapter)
@@ -80,7 +80,7 @@ phy#0
 		type managed
 ```
 
-(On the GX10 the interface is named `wlx` + MAC, e.g. `wlx00c0cabf874c`.) See the interface? The driver is live. Connect via the desktop Wi-Fi menu or NetworkManager:
+(On the GX10 the interface is named `wlx` + MAC, e.g. `wlx00c0caxxxxxx`.) See the interface? The driver is live. Connect via the desktop Wi-Fi menu or NetworkManager:
 
 ```bash
 nmcli device wifi connect "MySSID" password "my-passphrase"
@@ -92,7 +92,7 @@ Skip ahead to [Step 4: verify](#step-4-verify-everything).
 
 ## Step 3: The DKMS path (Realtek, only on a kernel older than the card's in-kernel version)
 
-**Only follow this step if `uname -r` shows a kernel older than your card's in-kernel version (ACH / ACS < 6.13, EACS < 6.2, AX / AXER < 6.17)**. On a new enough kernel skip it — the in-kernel `rtw88` / `rtw89` drivers are used automatically, and installing an out-of-tree driver on top of them is unnecessary. The pattern is the same for all: install tools, clone the repo, run the installer.
+**Only follow this step if `uname -r` shows a kernel older than your card's in-kernel version (ACH / ACS < 6.14, EACS < 6.2, AX / AXER < 6.17)**. On a new enough kernel skip it — the in-kernel `rtw88` / `rtw89` drivers are used automatically, and installing an out-of-tree driver on top of them is unnecessary. The pattern is the same for all: install tools, clone the repo, run the installer.
 
 ### 3.1 Install the build tools
 
@@ -103,7 +103,7 @@ sudo apt install -y build-essential dkms git
 
 **Expected output**: ends with `Setting up dkms ...` and no errors. DKMS is the piece that will recompile the driver after kernel updates.
 
-### 3.2 RTL8812AU (AWUS036ACH) — kernel < 6.13 only
+### 3.2 RTL8812AU (AWUS036ACH) — kernel < 6.14 only
 
 ```bash
 cd /opt
@@ -120,7 +120,7 @@ DKMS: install completed.
 
 The module is now `8812au` and DKMS will rebuild it on every kernel update.
 
-### 3.3 RTL8811AU (AWUS036ACS) — kernel < 6.13 only
+### 3.3 RTL8811AU (AWUS036ACS) — kernel < 6.14 only
 
 ```bash
 cd /opt
@@ -171,9 +171,9 @@ iw reg get | head -20                        # regulatory domain (affects power/
 **Expected output**:
 
 ```text
-3: wlx00c0cabf874c: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP
+3: wlx00c0caxxxxxx: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP
 phy#1
-	Interface wlx00c0cabf874c
+	Interface wlx00c0caxxxxxx
 		ifindex 3
 		addr 00:c0:ca:xx:xx:xx
 		type managed
@@ -183,7 +183,7 @@ All three commands producing output = your ALFA adapter is fully operational.
 
 ## Advanced: monitor mode
 
-Monitor mode lets the adapter capture every packet on a channel instead of only its own connection. Verified monitor on 2.4 and 5 GHz on the GX10: ACM, ACHM, ACH, ACS, EACS, AX, AXER (strong reception on AX / AXER), and AXM / AXML (weak reception). Use `iw`:
+Monitor mode lets the adapter capture every packet on a channel instead of only its own connection. Verified monitor on 2.4 and 5 GHz on the GX10: ACM, ACHM, ACH, EACS, AX, AXER (round 2) and ACS (round 1 only). On AXM / AXML monitor mode is unverified on GX10 / kernel 6.17 (frames received, no beacons). Use `iw`:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -203,7 +203,7 @@ iw dev
 ### Platform notes (ASUS GX10 / Ubuntu ARM64)
 
 - aircrack-ng must be compiled from source on ARM64.
-- `hcxdumptool` 8.x failed to arm on every card except the EACS, which armed on 2.4 GHz but not on 5 GHz (it needs active monitor); use `airodump-ng` + `aireplay-ng`.
+- `hcxdumptool` passive capture works when the adapter was just re-plugged (round 2: ACM, ACHM, ACH, AX, AXER); after many monitor / AP rounds in one plug-in, capture can stop — re-plug to restore it.
 - Before 5 GHz injection run `sudo iw reg set US`, and restore your region afterwards.
 
 ## Common errors (FAQ)

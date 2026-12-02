@@ -1,34 +1,34 @@
 ---
 id: alfa-product-awus036axm
-title: ALFA AWUS036AXM — Wi-Fi 6 AX3000 + Bluetooth 5.2
+title: ALFA AWUS036AXM — Wi-Fi 6E AXE3000 + Bluetooth 5.2
 sidebar_position: 12
-description: ALFA AWUS036AXM — flagship Wi-Fi 6 MT7921AUN AX3000 dual-band adapter with Bluetooth 5.2, USB 3.2 and in-kernel mt7921u driver. Tested on ASUS GX10 / Ubuntu 24.04 ARM64; AP and WPA3 work, packet injection did not pass on stock kernel 6.17.
+description: ALFA AWUS036AXM — Wi-Fi 6E MT7921AUN AXE3000 tri-band adapter with Bluetooth 5.2, USB 3.2 and in-kernel mt7921u driver. Tested on ASUS GX10 / Ubuntu 24.04 ARM64; AP on 2.4 / 5 / 6 GHz, WPA3 and Bluetooth 5.2 work; monitor mode and injection are unverified on kernel 6.17.
 tags: [alfa, adapter, mt7921au, wifi-6, bluetooth, ax3000]
 keywords: [AWUS036AXM, MT7921AUN, AX3000, Bluetooth 5.2 adapter, in-kernel WiFi 6]
 ---
 
-# ALFA AWUS036AXM — Wi-Fi 6 AX3000 + Bluetooth 5.2
+# ALFA AWUS036AXM — Wi-Fi 6E AXE3000 + Bluetooth 5.2
 
-> **Quick Summary**: The **AWUS036AXM** is ALFA's flagship Wi-Fi 6 dongle — an **MT7921AUN AX3000** dual-band adapter (same `mt7921u` driver as the AXML) with **Bluetooth 5.2**, USB 3.2, two antennas and an **in-kernel driver** (`mt7921u` since Linux 5.18). Tested on ASUS GX10 / Ubuntu 24.04 ARM64: AP (2.4/5 GHz), a WPA3 AP (AP side, 2.4 GHz) and VIF work and monitor mode receives (weakly). Bluetooth and 6 GHz were not tested on this model. **Packet injection did not pass on the stock 6.17 kernel**, so it is not suitable for deauth or handshake capture there. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036AXM** is ALFA's **Wi-Fi 6E** tri-band dongle — an **MT7921AUN AXE3000** adapter (2.4 / 5 / 6 GHz, same `mt7921u` driver as the AXML) with **Bluetooth 5.2**, USB 3.2, two antennas and an **in-kernel driver** (`mt7921u` since Linux 5.18). Tested on ASUS GX10 / Ubuntu 24.04 ARM64 (round 2): AP on 2.4 GHz, 5 GHz (80 MHz) and 6 GHz (HE20), WPA3 handshakes on all three bands, Bluetooth 5.2 and STA + AP work. **WPA3 + Wi-Fi 6 (HE) is proven only on 6 GHz HE20** — on 2.4 and 5 GHz the phone connected with HT / VHT rates. **Monitor mode and packet injection are unverified on GX10 / kernel 6.17** (monitor receives frames but no beacons). Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
 | Item | Spec |
 |---|---|
 | Chipset | MediaTek MT7921AUN (same `mt7921u` driver family as the AXML's MT7921AUN) |
-| Wi-Fi class | AX3000 class — up to 600 / 1200 / 1200 Mbps (2.4 / 5 / 6 GHz), per ALFA's spec sheet |
-| Interface | USB 3.2 |
-| Bands | 2.4 + 5 GHz tested; 6 GHz inferred from the same chip, not tested on the AXM |
+| Wi-Fi class | Wi-Fi 6E, AXE3000 class — up to 600 / 1200 / 1200 Mbps (2.4 / 5 / 6 GHz), per ALFA's spec sheet |
+| Interface | USB 3.2 (tested through a USB 2.0 OTG cable at 480M; USB 3 not verified) |
+| Bands | 2.4 + 5 + 6 GHz (all three tested as an AP on GX10) |
 | Antenna | 2 × external 5 dBi, RP-SMA |
-| Bluetooth | **BT 5.2** (same dongle; not separately tested on the AXM) |
+| Bluetooth | **BT 5.2** (tested: HCI version 11) |
 | MIMO | 2×2 |
 | Linux driver | `mt7921u` — **in-kernel since 5.18** |
-| Monitor mode | ✅ 2.4 + 5 GHz, weak reception (tested on GX10) |
-| Packet injection | ❌ did not pass on stock kernel 6.17 (mac80211 chanctx regression since kernel 6.16; not an inherent chip limit) |
+| Monitor mode | Unverified on GX10 / kernel 6.17 (monitor receives frames but no beacons) |
+| Packet injection | Unverified on GX10 / kernel 6.17 (the test could not start because monitor saw no beacons) |
 
 ## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, tested 2026-11-16 to 2026-11-19 against an iPhone 7 Plus (WPA3 also with an iPhone 15 Pro).
+**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -38,22 +38,24 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, Bluetooth 5.2 adapter, in-kernel WiFi 
 | Firmware | `WIFI_RAM_CODE_MT7961` (linux-firmware) |
 | DKMS needed? | No (kernel ≥ 5.18: not needed) |
 
-| Feature | 2.4 GHz | 5 GHz |
-|---|---|---|
-| Monitor | ✅ weak | ✅ weak |
-| Injection | ❌ Failed (stock kernel 6.17) | ❌ Failed (stock kernel 6.17) |
-| AP | ✅ | ✅ (80 MHz) |
+| Feature | 2.4 GHz | 5 GHz | 6 GHz |
+|---|---|---|---|
+| Monitor | Unverified | Unverified | — |
+| Injection | Unverified | Unverified | — |
+| AP | ✅ (HT20) | ✅ (80 MHz) | ✅ HE20 (iPhone 15 Pro, HE-MCS 11, 2 streams); HE80: the AP starts, a phone client was not verified |
+| WPA3-SAE (AP side) | ✅ (client at HT rates) | ✅ (client at VHT rates) | ✅ HE20 — **the only band where WPA3 + Wi-Fi 6 (HE) is proven** |
 
 | Advanced feature | Result |
 |---|---|
-| WPA3-SAE (AP side) | ✅ iPhone 7 Plus connected on 2.4 GHz, `MFP: yes`, `sae_pwe=0`; 5 GHz and WPA3 client side not tested |
-| Bluetooth | Not tested |
-| 6 GHz | Not tested |
-| WPA handshake capture | ❌ not possible, injection failed |
-| VIF | ✅ |
-| Active monitor | 🟡 accepted by `iw`, ACK not verified |
-| IBSS (ad-hoc) | N/A |
-| Mesh (802.11s) | N/A |
+| Wi-Fi 6 (HE) AP with WPA2 | ✅ the client connected with HE |
+| WPA3 client side | Not tested |
+| `sae_pwe=0` for the iPhone 7 Plus | Needed in round 1 (round 1) |
+| Bluetooth | ✅ Bluetooth 5.2 (HCI version 11); WiFi + Bluetooth coexist |
+| WPA handshake capture | Not verified (round 2 did not capture handshakes; round 1 could not run injection) |
+| VIF | ✅ STA + AP; 🟡 STA + monitor can be created, monitor unverified |
+| Active monitor | 🟡 accepted by `iw`, ACK not verified (round 1) |
+| IBSS (ad-hoc) | ❌ not listed by `iw` |
+| Mesh (802.11s) | ❌ not listed by `iw` |
 | Wi-Fi Direct (P2P) | Not tested (needs a second device) |
 
 Verify on your own machine:
@@ -68,17 +70,18 @@ iw dev
 Full test report: [AWUS036AXM on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036axm-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
-- Injection: `aireplay-ng --test` found 0 APs (`No Answer`) on stock kernel 6.17, so no deauth and no handshake capture. This is not an inherent chip limit: the main cause is the mac80211 chanctx regression since kernel 6.16 (see the [driver page](/alfa-network/drivers/mt7921aun/)). Community git/patched drivers can make active monitor and injection work, but the firmware still locks the rate (1/6 Mbps, no HT/VHT injection).
-- Monitor reception is weak; lock to one channel instead of hopping.
-- `iw` reports 3 dBm TX power in monitor mode; this is a reporting artifact (hardware TX measured about 20 dBm).
-- 6 GHz: inferred from the same chip as the AXML (which was verified), but **not tested on the AXM**. Kali and NetHunter: not tested on real hardware.
-- If you need injection or handshake capture, choose a different card (see the [comparison](/alfa-network/wifi-adapter-comparison/)).
+- Monitor mode and injection: on GX10 / kernel 6.17 the card received frames in monitor mode but no beacons, so `aireplay-ng --test` could not start. This is an observation on this host, **not** a statement that the adapter cannot do monitor mode or injection; both are unverified here. `hcxdumptool` saw the same (0 beacons).
+- WPA3: handshakes completed on 2.4, 5 and 6 GHz. On 2.4 and 5 GHz the phone connected with HT / VHT rates even with HE enabled on the AP, so do not read this as "WPA3 HE on all bands".
+- 6 GHz: HE20 with WPA3 verified (iPhone 15 Pro, HE-MCS 11, 2 streams). At 80 MHz on 6 GHz the AP starts but a phone client was not verified. 160 MHz is not claimed.
+- USB link as tested: 480M through a USB-A female to USB-C male OTG cable; the card has a USB 3 connector, USB 3 not verified. Throughput numbers and transmit power are not claimed.
+- Kali and NetHunter: not tested on real hardware.
+- If you need injection or handshake capture today, choose a card with verified injection (see the [comparison](/alfa-network/wifi-adapter-comparison/)).
 
 ## Overview
 
 The AXM is the modern successor to the beloved [AWUS036ACM](/alfa-network/products/awus036acm/) in terms of speed and features — MediaTek radio, in-kernel driver, no DKMS pain — but with a whole generation of upgrades: **AX3000** speeds (up to 1200 Mbps on 5 GHz, per ALFA's spec sheet), **Bluetooth 5.2** riding on the same USB device, and a newer radio.
 
-For everyday Linux use the appeal is the same as the ACM: **it just works** as a client or AP adapter. Driver in the kernel (5.18+), AP and WPA3 tested, and WiFi and Bluetooth share one USB port (we did not test Bluetooth on the AXM). For security coursework that needs injection, however, note that the MT7921 family did not pass injection on the tested stock kernel — use the ACM or a Realtek card instead.
+For everyday Linux use the appeal is the same as the ACM: **it just works** as a client or AP adapter. Driver in the kernel (5.18+), AP on all three bands, WPA3 and Bluetooth 5.2 tested, and WiFi and Bluetooth share one USB port. For security coursework that needs injection, note that monitor mode and injection are unverified on the tested kernel — use a card with verified injection, such as the ACM or a Realtek card.
 
 ## Install & drivers
 
@@ -90,12 +93,12 @@ iw dev
 bluetoothctl list
 ```
 
-**Expected output**: the MT7921U line in `lsusb` and an interface in `iw dev`. A Bluetooth controller should appear in `bluetoothctl list` (BT may need `sudo modprobe btusb`); we did not test Bluetooth on the AXM.
+**Expected output**: the MT7921U line in `lsusb` and an interface in `iw dev`. A Bluetooth controller appears in `bluetoothctl list` (BT may need `sudo modprobe btusb`); round 2 saw Bluetooth 5.2 (HCI version 11).
 
 ```mermaid
 flowchart LR
     A["AWUS036AXM"] --> B["In-kernel mt7921u (kernel >= 5.18)"]
-    B --> C["Wi-Fi 6 interface"]
+    B --> C["Wi-Fi 6E interface"]
     B --> D["Bluetooth 5.2"]
 ```
 
@@ -111,9 +114,9 @@ scan on
 pair <MAC>
 ```
 
-**Expected output**: Wi-Fi activated; `Pairing successful` for your BT device. Neither the client connection nor Bluetooth pairing was tested on the AXM.
+**Expected output**: Wi-Fi activated; `Pairing successful` for your BT device. The client connection and Bluetooth pairing were not tested on the AXM (round 2 tested the Bluetooth controller and WiFi + BT coexistence).
 
-### Monitor mode (receive only on the tested kernel)
+### Monitor mode (unverified on the tested kernel)
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -125,13 +128,13 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**Expected output**: beacons are received on 2.4 and 5 GHz, but with fewer frames than the ACM or the Realtek cards. Injection (`aireplay-ng --test`) failed on stock kernel 6.17.
+**Expected output**: on GX10 / kernel 6.17 frames were received but no beacons, so monitor mode and injection are unverified on this host.
 
 ## Compatibility
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested for AP / WPA3 / monitor receive | No injection |
+| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested for AP (2.4 / 5 / 6 GHz) / WPA3 / Bluetooth | Monitor and injection unverified |
 | Ubuntu / Kali (other versions) | ✅ In-kernel (kernel 5.18+) | Not tested by us |
 | NetHunter / Android | Not tested | Needs a 5.18+ kernel on the phone |
 | Windows | Not tested by us | Official driver from ALFA |
@@ -144,14 +147,13 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 | Not detected on Ubuntu 20.04 | Kernel < 5.18 | Upgrade OS / kernel |
 | No interface but device seen | Firmware missing | `sudo apt install linux-firmware`; re-plug |
 | Bluetooth absent | `btusb` not loaded | `sudo modprobe btusb` |
-| AP SSID not visible on the phone | `iw` reports 3 dBm TX power in monitor mode | Unplug and replug the adapter, or move the phone closer |
-| Injection / deauth finds 0 APs | mac80211 chanctx regression on stock kernel 6.17 (not an inherent chip limit) | Use a different card for injection (ACM, ACH, ACS, EACS, AX, AXER) |
-| Receives almost nothing in monitor mode | Weak monitor-mode RX | Lock a single channel, move closer to the AP |
+| AP SSID not visible on the phone | `iw` reported 3 dBm TX power after monitor mode (round 1) | Unplug and replug the adapter, or move the phone closer |
+| Injection / deauth finds 0 APs | Monitor receives frames but no beacons on GX10 / kernel 6.17 (unverified) | Use a card with verified injection (ACM, ACHM, ACH, ACS, EACS, AX, AXER) |
 
 ## Related resources
 
 - [MT7921AUN driver page](/alfa-network/drivers/mt7921aun/)
-- [AWUS036AXML](/alfa-network/products/awus036axml/) — the same chip family with a USB-C connector and a verified 6 GHz result
+- [AWUS036AXML](/alfa-network/products/awus036axml/) — the same chip with a USB-C connector (round 2 pending)
 - [AWUS036AX](/alfa-network/products/awus036ax/) — cheaper AX1800 alternative with working injection
 - [Ubuntu setup guide](/alfa-network/linux-setup-ubuntu/) / [Kali setup guide](/alfa-network/linux-setup-kali/)
 - [Adapter comparison](/alfa-network/wifi-adapter-comparison/)

@@ -2,14 +2,14 @@
 id: alfa-product-awus036axml
 title: ALFA AWUS036AXML — Wi-Fi 6E USB-C (6 GHz)
 sidebar_position: 13
-description: ALFA AWUS036AXML — the only tri-band Wi-Fi 6E adapter in the lineup. MT7921AUN AXE3000, USB-C, dual 5 dBi antennas, Bluetooth 5.2, in-kernel driver. 6 GHz and Bluetooth verified on ASUS GX10 / Ubuntu 24.04 ARM64; injection did not pass on stock kernel 6.17.
+description: ALFA AWUS036AXML — tri-band Wi-Fi 6E adapter. MT7921AUN AXE3000, USB-C, dual 5 dBi antennas, Bluetooth 5.2, in-kernel driver. Round-1 results on ASUS GX10 / Ubuntu 24.04 ARM64 (round 2 pending) - 6 GHz and Bluetooth verified; monitor mode and injection unverified on kernel 6.17.
 tags: [alfa, adapter, mt7921aun, wifi-6e, usb-c, tri-band]
 keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 ---
 
 # ALFA AWUS036AXML — Wi-Fi 6E USB-C (6 GHz)
 
-> **Quick Summary**: The **AWUS036AXML** is the only **Wi-Fi 6E** adapter in the ALFA line — an **MT7921AUN AXE3000 tri-band** (2.4/5/**6 GHz**) adapter with **USB-C**, dual 5 dBi antennas and **Bluetooth 5.2**, on an **in-kernel driver** (`mt7921u` since 5.18). Verified on ASUS GX10 / Ubuntu 24.04 ARM64: **6 GHz works** (the AXML ran a WPA3-SAE AP on ch37 / 6135 MHz and an iPhone 15 Pro connected at 802.11ax; the card was not tested as a 6 GHz client), Bluetooth works, AP and WPA3 work. **Packet injection did not pass on stock kernel 6.17**, so do not choose it for deauth or handshake capture. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036AXML** is a **Wi-Fi 6E** adapter — an **MT7921AUN AXE3000 tri-band** (2.4/5/**6 GHz**) adapter with **USB-C**, dual 5 dBi antennas and **Bluetooth 5.2**, on an **in-kernel driver** (`mt7921u` since 5.18). **Round 1 results; round 2 pending.** Verified on ASUS GX10 / Ubuntu 24.04 ARM64 in round 1: **6 GHz works** (the AXML ran a WPA3-SAE AP on ch37 / 6135 MHz and an iPhone 15 Pro connected at 802.11ax; the card was not tested as a 6 GHz client), Bluetooth works, AP and WPA3 work. **Monitor mode and packet injection are unverified on GX10 / kernel 6.17.** Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -23,12 +23,12 @@ keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 | Bluetooth | BT 5.2 (tested working) |
 | MIMO | 2×2 |
 | Linux driver | `mt7921u` — **in-kernel since 5.18** |
-| Monitor mode | ✅ 2.4 + 5 GHz, weak reception (tested on GX10) |
-| Packet injection | ❌ did not pass on stock kernel 6.17 (mac80211 chanctx regression since kernel 6.16; not an inherent chip limit) |
+| Monitor mode | Unverified on GX10 / kernel 6.17 (monitor received few frames and no beacons) |
+| Packet injection | Unverified on GX10 / kernel 6.17 |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+## Tested on ASUS GX10 / Ubuntu 24.04 ARM64 — round 1 results, round 2 pending
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, tested 2026-11-16 to 2026-11-19 against an iPhone 7 Plus (WPA3 and the 6 GHz test with an iPhone 15 Pro).
+**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. **Round 1 results** (2026-11-16 to 2026-11-20); the round-2 test (2026-11-23 to 2026-12-01) has not been run on the AXML yet. Tested against an iPhone 7 Plus (WPA3 and the 6 GHz test with an iPhone 15 Pro).
 
 | Item | Result |
 |---|---|
@@ -40,8 +40,8 @@ keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 
 | Feature | 2.4 GHz | 5 GHz |
 |---|---|---|
-| Monitor | ✅ weak | ✅ weak |
-| Injection | ❌ Failed (stock kernel 6.17) | ❌ Failed (stock kernel 6.17) |
+| Monitor | Unverified | Unverified |
+| Injection | Unverified | Unverified |
 | AP | ✅ | ✅ (80 MHz) |
 
 | Advanced feature | Result |
@@ -49,11 +49,11 @@ keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 | WPA3-SAE (AP side) | ✅ iPhone 15 Pro connected on 2.4 GHz (`sae_pwe=0`, `MFP: yes`); also on 6 GHz (below); 5 GHz and WPA3 client side not tested |
 | 6 GHz | ✅ tested with the AXML as the AP: WPA3-SAE (H2E, `sae_pwe=1`) AP on ch37 / 6135 MHz, iPhone 15 Pro joined at 802.11ax (HE-NSS 2) and got an IP. The office has no 6 GHz AP (a 6 GHz scan found 0 BSS), so 6 GHz client mode and 6 GHz monitor capture were not tested |
 | Bluetooth | ✅ tested: controller up (HCI 5.2), 31 BLE + 1 classic device scanned, WiFi + BT coexist |
-| WPA handshake capture | ❌ not possible, injection failed |
+| WPA handshake capture | Not verified (injection unverified) |
 | VIF | ✅ |
 | Active monitor | 🟡 accepted by `iw`, ACK not verified |
-| IBSS (ad-hoc) | N/A |
-| Mesh (802.11s) | N/A |
+| IBSS (ad-hoc) | ❌ not listed by `iw` |
+| Mesh (802.11s) | ❌ not listed by `iw` |
 | Wi-Fi Direct (P2P) | Not tested (needs a second device) |
 
 Verify on your own machine:
@@ -68,12 +68,10 @@ iw dev
 Full test report: [AWUS036AXML on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036axml-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
-- Injection: `aireplay-ng --test` and deauth returned `No Answer` / `No such BSSID available`, so no deauth and no handshake capture. This is not an inherent chip limit: the main cause is the mac80211 chanctx regression since kernel 6.16 (see the [driver page](/alfa-network/drivers/mt7921aun/)). Community git/patched drivers can make active monitor and injection work, but the firmware still locks the rate (1/6 Mbps, no HT/VHT injection). We could not retest a patched driver here because Secure Boot rejected the unsigned modules.
-- Monitor reception is weaker than the MT7612U/MT7610U cards; in a later retest an 8 s capture on 2.4 GHz ch6 and 5 GHz ch36 got only 4 and 8 frames and no beacons.
-- `iw` reports 3 dBm TX power in monitor mode; this is a reporting artifact.
+- Monitor mode and injection: `aireplay-ng --test` and deauth returned `No Answer` / `No such BSSID available`, and in a retest an 8 s capture on 2.4 GHz ch6 and 5 GHz ch36 got only 4 and 8 frames and no beacons. Both are unverified on GX10 / kernel 6.17; this is an observation on this host, not a statement that the adapter cannot do them.
 - AP tests work best right after plugging the card in; after monitor/injection tests the beacon can be too weak for the phone to see the SSID until you replug the card.
 - After re-plugging this composite WiFi + BT device, WiFi probing can hang; try a different USB port.
-- The 6 GHz result is the exception to the usual "MT7921 = Wi-Fi 6" rule; whether to call it "6E" depends on the marketing definition.
+- Wi-Fi 6E: ALFA's spec sheet lists the AXML as Wi-Fi 6/6E tri-band; the round-1 6 GHz AP test agrees.
 - Kali and NetHunter: not tested on real hardware.
 
 ## Overview
@@ -147,7 +145,7 @@ iw dev $IF info | grep channel   # confirm you are on 6 GHz
 
 **Expected output**: `AP-ENABLED` and `channel 37 (6135 MHz)`. In our test an iPhone 15 Pro joined (`AP-STA-CONNECTED`, 4-way handshake complete, DHCP lease) and the association frequency was 6135 MHz, proof the link was on the 6 GHz band. Note that 6 GHz requires `sae_pwe=1` (H2E), unlike the `sae_pwe=0` used on 2.4 GHz for older iPhones.
 
-### Monitor mode (receive only on the tested kernel)
+### Monitor mode (unverified on the tested kernel)
 
 ```bash
 sudo nmcli dev set $IF managed no
@@ -158,7 +156,7 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**Expected output**: some beacons on 2.4 and 5 GHz, with far fewer frames than the ACM (and in one retest almost none). Injection failed on stock kernel 6.17. Monitor capture on 6 GHz was not tested.
+**Expected output**: on GX10 / kernel 6.17 only a few frames and no beacons were received, so monitor mode and injection are unverified on this host. Monitor capture on 6 GHz was not tested.
 
 ### Reach further with a tri-band panel
 
@@ -168,7 +166,7 @@ The AXML's stock dipoles are fine, but a [tri-band panel](/alfa-network/products
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested (AP, WPA3 AP, 6 GHz AP, BT, monitor receive) | No injection; client mode not tested |
+| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested in round 1 (AP, WPA3 AP, 6 GHz AP, BT) | Monitor and injection unverified; client mode not tested |
 | Ubuntu / Kali (other versions) | ✅ In-kernel (kernel 5.18+) | Not tested by us |
 | NetHunter / Android | Not tested | Needs a 5.18+ kernel on the phone |
 | Windows | Not tested by us | Official driver from ALFA |
@@ -181,14 +179,14 @@ The AXML's stock dipoles are fine, but a [tri-band panel](/alfa-network/products
 | Not detected at all | Kernel < 5.18, or USB-C cable is charge-only | Upgrade kernel; use a data cable |
 | 6 GHz channels missing | Regulatory domain unset | `sudo iw reg set <CC>`; bounce interface |
 | No `wlx` interface after re-plug | WiFi probe stuck on the composite device | Use a different USB port |
-| Phone cannot see the AP SSID (beacon too weak) | Card degraded after monitor/injection tests, or `iw` shows 3 dBm TX power | Unplug and replug the adapter, then start the AP first |
-| Injection / deauth finds nothing | mac80211 chanctx regression on stock kernel 6.17 (not an inherent chip limit) | Use a different card for injection |
+| Phone cannot see the AP SSID (beacon too weak) | Card degraded after monitor/injection tests, or `iw` shows 3 dBm TX power (round 1) | Unplug and replug the adapter, then start the AP first |
+| Injection / deauth finds nothing | Monitor received no beacons on GX10 / kernel 6.17 (unverified) | Use a card with verified injection |
 | Bluetooth absent | `btusb` not loaded | `sudo modprobe btusb` |
 
 ## Related resources
 
 - [MT7921AUN driver page](/alfa-network/drivers/mt7921aun/)
-- [AWUS036AXM](/alfa-network/products/awus036axm/) — the same chip family (6 GHz not tested on the AXM)
+- [AWUS036AXM](/alfa-network/products/awus036axm/) — the same chip with a USB-A connector (6 GHz HE20 AP verified in round 2)
 - [APA-M25-6E](/alfa-network/products/apa-m25-6e/) — the tri-band panel for this adapter
 - [Jetson guide](/alfa-network/hardware/jetson/) — 6 GHz streaming use case (not tested by us)
 - [Adapter comparison](/alfa-network/wifi-adapter-comparison/)

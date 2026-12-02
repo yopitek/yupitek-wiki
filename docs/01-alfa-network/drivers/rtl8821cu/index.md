@@ -19,9 +19,9 @@ Older versions of this guide called its Linux support unreliable. That was true 
 
 ### Tested on ASUS GX10 / Ubuntu 24.04 ARM64
 
-- Platform: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, 2026-11-16 to 2026-11-19.
+- Platform: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, round 2: 2026-11-23 to 2026-12-01.
 - USB ID `0bda:c820`, driver `rtw88_8821cu` (in-kernel), firmware 24.11.0 (H2C version 12).
-- Results: monitor 2.4/5 GHz ✅, injection 100 % on both bands ✅ (deauth got 79 ACKs), AP 2.4/5 GHz ✅ (5 GHz: 802.11a, 20 MHz tested; VHT80 not tested), WPA3-SAE ✅ (AP tested on 2.4 GHz), end-to-end handshake ✅, VIF 🟡 (passive monitor alongside managed on the same channel; independent dual VIF not supported), Bluetooth ✅. IBSS, mesh, active monitor and P2P are not supported (`-95`).
+- Results: monitor 2.4/5 GHz ✅, injection 100 % on both bands ✅, AP 2.4 GHz HT20 / 5 GHz 80 MHz ✅ with WPA2 and WPA3, STA + monitor ✅, STA + AP ❌ (`interface combinations are not supported`), Bluetooth 4.2 ✅. IBSS (`-95`) and mesh (not listed by `iw`) are not supported. Round 1 only: end-to-end handshake ✅ (deauth got 79 ACKs; round 2 did not capture handshakes); active monitor and P2P not supported (`-95`).
 - Gotcha: it is a composite device. After re-plugging, the WiFi function can hang during probe and no `wlx` interface appears — plug it into a different USB port.
 
 ```mermaid
@@ -62,7 +62,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**Expected output**: `Injection is working!` (measured 30/30 on both 2.4 and 5 GHz; for 5 GHz run `sudo iw reg set US` first and restore afterwards). Do not run `airmon-ng check kill`. `hcxdumptool` 8.x armed on 2.4 GHz but failed to arm on 5 GHz — use `airodump-ng` + `aireplay-ng`. Use only on your own or authorized networks.
+**Expected output**: `Injection is working!` (measured 30/30 on both 2.4 and 5 GHz; for 5 GHz run `sudo iw reg set US` first and restore afterwards). Do not run `airmon-ng check kill`. `hcxdumptool` was not run on the EACS in round 2 (in round 1 it armed on 2.4 GHz but not on 5 GHz); on other adapters round 2 showed passive capture works when the adapter was just re-plugged. Use only on your own or authorized networks.
 
 ## Step 3 (kernel < 6.2 only): Try the community driver
 

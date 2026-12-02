@@ -9,7 +9,7 @@ keywords: [AWUS036AXER, RTL8832BU nano, rtw89_8852bu, 10.5g adapter, internal an
 
 # ALFA AWUS036AXER — Wi-Fi 6 Nano (Internal Antenna)
 
-> **Quick Summary**: The **AWUS036AXER** is ALFA's **10.5 g nano** — the same **RTL8832BU AX1800** Wi-Fi 6 engine as the big AWUS036AX, but with an **internal antenna** and USB 3.2, so it sits flush in the port and disappears. On **kernel 6.17 or newer** it uses the in-kernel `rtw89_8852bu` driver (no DKMS). Tested on ASUS GX10 / Ubuntu 24.04 ARM64: very strong monitor reception (63 APs + 12 clients in a 60 s hop scan), injection 73 % on 2.4 GHz and working on 5 GHz, AP, a WPA3 AP (AP side only; WPA3 client not tested) and end-to-end handshake capture. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036AXER** is ALFA's **10.5 g nano** — the same **RTL8832BU AX1800** Wi-Fi 6 engine as the big AWUS036AX, but with an **internal antenna** and USB 3.2, so it sits flush in the port and disappears. On **kernel 6.17 or newer** it uses the in-kernel `rtw89_8852bu` driver (no DKMS). Tested on ASUS GX10 / Ubuntu 24.04 ARM64 (round 2): monitor mode on 2.4 and 5 GHz, injection 100 % on both bands, a 2.4 GHz and 5 GHz 80 MHz AP with WPA2 and WPA3, and a 2.4 GHz Wi-Fi 6 (HE) client connection (5 GHz HE client unverified). Strong monitor reception (63 APs + 12 clients in a 60 s hop scan) and end-to-end handshake capture are round-1 results. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -17,7 +17,7 @@ keywords: [AWUS036AXER, RTL8832BU nano, rtw89_8852bu, 10.5g adapter, internal an
 |---|---|
 | Chipset | Realtek RTL8832BU |
 | Wi-Fi class | AX1800 (574 + 1201 Mbps) |
-| Interface | USB 3.2 |
+| Interface | USB 3.2 Gen 1 (ALFA spec; USB 3 not verified in our test — see notes) |
 | Bands | 2.4 + 5 GHz |
 | Antenna | **Internal** (no external RP-SMA) |
 | Weight | 10.5 g |
@@ -25,34 +25,36 @@ keywords: [AWUS036AXER, RTL8832BU nano, rtw89_8852bu, 10.5g adapter, internal an
 | MIMO | 2×2 |
 | Linux driver | `rtw89_8852bu` — **in-kernel on kernel ≥ 6.17**; older kernels (< 6.17): community `rtl8852bu` DKMS |
 | Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 2.4 GHz 73 %, 5 GHz working (tested on GX10) |
+| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 100 % (tested on GX10) |
 
 ## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, tested 2026-11-16 to 2026-11-19 against an iPhone 7 Plus (WPA3 also with an iPhone 15 Pro).
+**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
 | Chipset | Realtek RTL8832BU (same as AWUS036AX) |
 | USB ID | `0bda:b832` |
 | Kernel driver | `rtw89_8852bu` (in-kernel) |
-| Firmware | `rtw89/rtw8852b_fw-1.bin` (version 0.29.29.5) |
+| Firmware | `rtw89/rtw8852b_fw-1.bin` |
 | DKMS needed? | No (kernel ≥ 6.17: not needed) |
 
 | Feature | 2.4 GHz | 5 GHz |
 |---|---|---|
-| Monitor | ✅ strong | ✅ strong |
-| Injection | ✅ 73 % | ✅ works (per-AP test) |
-| AP | ✅ (incl. 802.11n) | ✅ (80 MHz) |
+| Monitor | ✅ | ✅ |
+| Injection | ✅ 100 % | ✅ 100 % |
+| AP | ✅ | ✅ (80 MHz) |
+| WPA3-SAE (AP side) | ✅ | ✅ (80 MHz) |
+| Wi-Fi 6 (HE) client | ✅ | Unverified |
 
 | Advanced feature | Result |
 |---|---|
-| WPA3-SAE (AP side) | ✅ iPhone 15 Pro connected, `sae_pwe=0`, tested on 2.4 GHz (5 GHz not tested); WPA3 client side not tested |
-| WPA handshake capture | ✅ end-to-end (converted to `.22000`) |
-| VIF | ✅ STA + AP |
-| Active monitor | N/A (driver does not offer it) |
-| IBSS (ad-hoc) | N/A |
-| Mesh (802.11s) | N/A |
+| WPA3 client side | Not tested |
+| WPA handshake capture | ✅ end-to-end (round 1; round 2 did not capture handshakes) — converted to `.22000` |
+| VIF | ✅ STA + AP, ✅ STA + monitor |
+| Active monitor | N/A (driver does not offer it) (round 1) |
+| IBSS (ad-hoc) | ❌ not listed by `iw` |
+| Mesh (802.11s) | ❌ not listed by `iw` |
 | Wi-Fi Direct (P2P) | Not tested (needs a second device) |
 
 Verify on your own machine:
@@ -70,15 +72,17 @@ Full test report: [AWUS036AXER on ASUS GX10 / Ubuntu](https://yupitek.com/en/blo
 
 **Notes**:
 - No Bluetooth interface was present on our unit.
-- Despite the internal antenna, the 60 s hop scan found 63 APs and 12 clients, one of the best receive results in the test.
-- Do not run `airmon-ng check kill`; `hcxdumptool` 8.x failed to arm — use `airodump-ng` + `aireplay-ng`.
+- Despite the internal antenna, the 60 s hop scan found 63 APs and 12 clients, one of the best receive results in the test (round 1).
+- Operating temperature 0–40 °C; ALFA's spec sheet lists Windows only — on Linux we report what we measured with the in-kernel `rtw89` driver.
+- Do not run `airmon-ng check kill`. `hcxdumptool` passive capture works when the adapter was just re-plugged (only 2.4 GHz was seen in our run); after many monitor / AP rounds in one plug-in, capture can stop — re-plug to restore it.
+- USB (AX / AXER): ALFA's spec is USB 3.2 Gen 1. Measured: the device reports bcdUSB 2.00, tested through a USB 2.0 OTG cable. USB 3 is not verified; a retest is pending.
 - 6 GHz: not applicable. Kali and NetHunter: not tested on real hardware.
 
 ## Overview
 
 The AXER takes the AWUS036AX's radio and strips away the bulk. Instead of two external antennas, it uses an **integrated antenna** folded into a **10.5 g body** — the result plugs into a laptop port and barely protrudes. You keep Wi-Fi 6 speeds, WPA3 and 2×2 MIMO; you trade the external-antenna range extension path and the antenna-upgrade option.
 
-It is a good everyday-carry Wi-Fi 6 adapter for the student in a lecture hall, and in our tests it also works for monitor mode and injection on kernel 6.17+ (injection rate is lower than the AWUS036AX: 73 % vs 96 % on 2.4 GHz).
+It is a good everyday-carry Wi-Fi 6 adapter for the student in a lecture hall, and in our tests it also works for monitor mode and injection on kernel 6.17+ (round 2 measured 100 % injection on both bands, the same as the AWUS036AX).
 
 ## Install & drivers
 
@@ -128,7 +132,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**Expected output**: `Injection is working!` (2.4 GHz measured 73 %). On 5 GHz test one specific AP with `sudo aireplay-ng --test -a <AP-BSSID> $IF`, which printed `Injection is working!`.
+**Expected output**: `Injection is working!` (measured 30/30 = 100 % on 2.4 and 5 GHz in round 2). On 5 GHz test one specific AP with `sudo aireplay-ng --test -a <AP-BSSID> $IF`, which printed `Injection is working!`.
 
 ## Compatibility
 
@@ -156,5 +160,5 @@ sudo aireplay-ng --test $IF
 
 - [RTL8832BU driver page](/alfa-network/drivers/rtl8832bu/)
 - [AWUS036AX](/alfa-network/products/awus036ax/) — same engine, external antennas, higher injection rate
-- [AWUS036AXM](/alfa-network/products/awus036axm/) — Wi-Fi 6 with a MediaTek chip (no injection on the tested kernel; Bluetooth not tested)
+- [AWUS036AXM](/alfa-network/products/awus036axm/) — Wi-Fi 6E with a MediaTek chip (monitor and injection unverified on the tested kernel; Bluetooth 5.2 tested)
 - [Adapter comparison](/alfa-network/wifi-adapter-comparison/)

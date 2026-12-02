@@ -11,7 +11,7 @@ keywords: [MT7612U driver, AWUS036ACM, mt76x2u, monitor mode Linux]
 
 > **Quick Summary**: The **MediaTek MT7612U** is the chipset inside the **AWUS036ACM** — and its `mt76x2u` driver has been **built into the Linux kernel since version 4.19**. That single fact makes the ACM the lowest-friction ALFA adapter on Linux: no installation, no DKMS, no maintenance.
 
-> **Tested platform**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia` (2026-11-16 to 2026-11-19). The in-kernel `mt76x2u` driver bound automatically (USB ID `0e8d:7612`, firmware `mt7662.bin` + `mt7662_rom_patch.bin`); no DKMS and no installation were needed. Monitor and injection passed on 2.4 GHz (63–83 %) and 5 GHz (76 %), AP 2.4/5 GHz and WPA3-SAE passed.
+> **Tested platform**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia` (round 2: 2026-11-23 to 2026-12-01). The in-kernel `mt76x2u` driver bound automatically (USB ID `0e8d:7612`, firmware `mt7662.bin` + `mt7662_rom_patch.bin`); no DKMS and no installation were needed. Monitor and injection passed on 2.4 GHz (73 %) and 5 GHz (90 %); the 5 GHz 80 MHz AP passed with WPA2 and WPA3, and on 2.4 GHz only the WPA3 AP connected (the phone did not connect to the WPA2 AP).
 > **Known quirk**: if the adapter was connected to Wi-Fi first, a later switch to monitor mode only received the last-used channel; unplug and replug before switching to monitor.
 
 ## Concept: what "in-kernel" means for MT7612U
@@ -59,7 +59,7 @@ mt76x2u 3-1:1.0: ROM patch build: 20141115060606a
 mt76x2u 3-1:1.0: Firmware Version: 0.0.00
 mt76x2u 3-1:1.0: Build: 1
 mt76x2u 3-1:1.0: Build Time: 201507311614____
-mt76x2u 3-1:1.0 wlx00c0cabf874c: renamed from wlan0
+mt76x2u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 The `mt76x2u` lines mean the driver claimed your adapter. (If `lsusb` sees the device but there is no `mt76x2u` line, run `sudo modprobe mt76x2u`.)
@@ -121,7 +121,7 @@ Injection self-test (broadcast — safe on any channel):
 sudo aireplay-ng --test wlan0mon
 ```
 
-**Expected output**: `Injection is working!` (measured on the GX10: 63–83 % on 2.4 GHz, 76 % on 5 GHz; the exact percentage depends on the channel and distance)
+**Expected output**: `Injection is working!` (measured on the GX10 in round 2: 73 % on 2.4 GHz, 90 % on 5 GHz; the exact percentage depends on the channel and distance)
 
 ## Step 5: Turn it back off
 

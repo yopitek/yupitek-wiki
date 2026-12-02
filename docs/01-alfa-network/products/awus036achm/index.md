@@ -9,7 +9,7 @@ keywords: [AWUS036ACHM, MT7610U, budget adapter, AC600 Kali]
 
 # ALFA AWUS036ACHM — Budget Dual-Band AC600
 
-> **Quick Summary**: The **AWUS036ACHM** is the budget dual-band ALFA — a **MT7610U AC600** adapter with one detachable 5 dBi dual-band antenna and, crucially, an **in-kernel driver** (`mt76x0u` since Linux 4.19). Verified on ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17): monitor on 2.4/5 GHz, injection on 2.4 GHz (96–100 %), AP mode, a WPA3 AP (AP side only; WPA3 client not tested) and an end-to-end WPA handshake capture on our own network all work. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036ACHM** is the budget dual-band ALFA — a **MT7610U AC600** adapter with one detachable 5 dBi dual-band antenna and, crucially, an **in-kernel driver** (`mt76x0u` since Linux 4.19). Verified on ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17, round 2): monitor and injection on 2.4 and 5 GHz (100 % on both), a 2.4 GHz HT20 and 5 GHz 80 MHz AP with WPA2 and WPA3. An end-to-end WPA handshake capture on our own network passed in round 1. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -22,11 +22,11 @@ keywords: [AWUS036ACHM, MT7610U, budget adapter, AC600 Kali]
 | Antenna | 1 × detachable 5 dBi dual-band dipole, RP-SMA |
 | Linux driver | `mt76x0u` — **in-kernel since 4.19** |
 | Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 2.4 GHz 96–100 %; 5 GHz broadcast only (tested on GX10) |
+| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 100 % (tested on GX10) |
 
 ## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, tested 2026-11-16 to 2026-11-19 against an iPhone 7 Plus (WPA3 also with an iPhone 15 Pro).
+**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -39,17 +39,17 @@ keywords: [AWUS036ACHM, MT7610U, budget adapter, AC600 Kali]
 | Feature | 2.4 GHz | 5 GHz |
 |---|---|---|
 | Monitor | ✅ | ✅ |
-| Injection | ✅ 96–100 % | ⚠️ broadcast only |
-| AP | ✅ (pure 802.11g) | ✅ (pure 802.11a, 20 MHz) |
-| WPA3-SAE (AP side) | ✅ (`sae_pwe=0`) | Not tested |
+| Injection | ✅ 100 % | ✅ 100 % |
+| AP | ✅ (HT20) | ✅ (VHT80, 80 MHz) |
+| WPA3-SAE (AP side) | ✅ | ✅ (80 MHz) |
 
 | Advanced feature | Result |
 |---|---|
-| WPA handshake capture | ✅ end-to-end on our own network (captured on 5 GHz ch36: deauth own iPhone 7 Plus, full 4-way M1–M4, converted to hashcat `.22000`) |
-| VIF | ✅ |
-| Active monitor | 🟡 can be configured, ACK not verified |
-| IBSS (ad-hoc) | 🟡 single-device only |
-| Mesh (802.11s) | 🟡 single-device only |
+| WPA handshake capture | ✅ end-to-end (round 1; round 2 did not capture handshakes) — captured on 5 GHz ch36: deauth of our own phone, full 4-way M1–M4, converted to hashcat `.22000` |
+| VIF | ✅ STA+AP (same channel; a client joining the VIF AP not tested), ✅ STA+monitor |
+| Active monitor | 🟡 can be configured, ACK not verified (round 1) |
+| IBSS (ad-hoc) | Unverified — `iw` lists the mode, but it did not join a network |
+| Mesh (802.11s) | ✅ joined a mesh on 2.4 GHz ch1 |
 | Wi-Fi Direct (P2P) | Not tested (needs a second device) |
 
 Verify on your own machine:
@@ -64,10 +64,11 @@ iw dev
 Full test report: [AWUS036ACHM on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036achm-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
-- Single-antenna 1×1 card (AC600 class). We did not benchmark it against the ACM; the STA+AP VIF test downloaded at 198 Mbit/s over a 5 GHz link.
-- To start an AP, disable 802.11n: pure `hw_mode=g` on 2.4 GHz and pure `hw_mode=a` on 5 GHz. With `ieee80211n=1` the iPhone fails to associate and shows "wrong password".
-- WPA3 requires `sae_pwe=0`; with `sae_pwe=2` the iPhone 7 Plus could not connect.
-- 5 GHz per-client injection response rate was not measured (broadcast injection works).
+- Single-antenna 1×1 card (AC600 class). We did not benchmark it against the ACM; the STA+AP VIF test downloaded at 198 Mbit/s over a 5 GHz link (round 1).
+- USB link as tested: 480M (the MT7610U is a USB 2.0 chip).
+- `hcxdumptool` passive capture works when the adapter was just re-plugged; after many monitor / AP rounds in one plug-in, capture can stop — re-plug to restore it.
+- AP: round 2 ran a 2.4 GHz HT20 AP and a 5 GHz VHT80 (80 MHz) AP, and the phone completed the WPA2 and WPA3 handshakes on both. Round 1 had needed 802.11n disabled (pure `hw_mode=g` / `hw_mode=a`); round 2 supersedes that.
+- WPA3: with `sae_pwe=2` the iPhone 7 Plus could not connect; `sae_pwe=0` worked (round 1).
 - 6 GHz: not applicable. Kali and NetHunter: not tested on real hardware.
 
 ## Overview
@@ -93,7 +94,7 @@ iw dev
 ```text
 Bus 003 Device 005: ID 0e8d:7610 MediaTek Inc. WiFi
 phy#0
-	Interface wlx00c0cababcd2
+	Interface wlx00c0caxxxxxx
 		ifindex 3
 		type managed
 ```
@@ -103,7 +104,7 @@ flowchart LR
     A["AWUS036ACHM"] --> B["In-kernel driver (nothing to do)"]
     B --> C["iw dev shows the interface"]
     C --> D["iw set type monitor"]
-    D --> E["monitor + 2.4 GHz injection"]
+    D --> E["monitor + injection (2.4 / 5 GHz)"]
 ```
 
 ## Advanced usage
@@ -122,7 +123,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**Expected output**: `Injection is working!` (measured 96–100 % on 2.4 GHz).
+**Expected output**: `Injection is working!` (measured 100 % on 2.4 and 5 GHz in round 2).
 
 ### Antenna upgrade
 
@@ -147,8 +148,8 @@ The RP-SMA ports accept [ALFA antennas](/alfa-network/products/apa-m25/) if you 
 | No interface | Driver not loaded (rare) | `sudo modprobe mt76x0u` |
 | Lower throughput than 2×2 cards | 1×1 hardware (AC600 class) | Not a bug; we did not benchmark throughput |
 | Injection fails | Empty channel | `sudo iw $IF set channel 6` |
-| iPhone cannot join your AP ("wrong password") | 802.11n enabled | Use pure `hw_mode=g` / `hw_mode=a` |
-| iPhone 7 Plus cannot join WPA3 AP | `sae_pwe=2` | Set `sae_pwe=0` |
+| iPhone cannot join your AP ("wrong password") | 802.11n enabled (seen in round 1; round 2 HT20 / VHT80 APs worked) | Check the hostapd config; as a fallback use pure `hw_mode=g` / `hw_mode=a` |
+| iPhone 7 Plus cannot join WPA3 AP | `sae_pwe=2` (round 1) | Set `sae_pwe=0` |
 
 ## Related resources
 

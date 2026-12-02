@@ -9,7 +9,7 @@ keywords: [AWUS036ACM, MT7612U, recommended Kali adapter, AC1200 USB adapter]
 
 # ALFA AWUS036ACM — The Classic All-Rounder (MT7612U)
 
-> **Quick Summary**: The **AWUS036ACM** is the community's default recommendation: a **high-power MT7612U AC1200** dual-band adapter whose driver (`mt76x2u`) is **built into the Linux kernel**. No DKMS, no compilation — plug it in on Kali or Ubuntu and monitor mode just works. Verified on ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17): monitor and injection on 2.4 and 5 GHz, AP mode, a WPA3-SAE AP (AP side only; WPA3 client not tested) and an end-to-end WPA handshake capture all passed. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036ACM** is the community's default recommendation: a **high-power MT7612U AC1200** dual-band adapter whose driver (`mt76x2u`) is **built into the Linux kernel**. No DKMS, no compilation — plug it in on Kali or Ubuntu and monitor mode just works. Verified on ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17, round 2): monitor and injection on 2.4 and 5 GHz, a 5 GHz 80 MHz AP with WPA2 and WPA3, and a 2.4 GHz WPA3 AP (on 2.4 GHz the phone did not connect to the WPA2 AP). An end-to-end WPA handshake capture passed in round 1. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -23,11 +23,11 @@ keywords: [AWUS036ACM, MT7612U, recommended Kali adapter, AC1200 USB adapter]
 | TX power | 19–23 dBm depending on mode (about 100–200 mW), per ALFA's spec sheet |
 | Linux driver | `mt76x2u` — **in-kernel since 4.19** |
 | Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 2.4 GHz 63–83 %, 5 GHz 76 % (tested on GX10) |
+| Packet injection | ✅ 2.4 GHz 73 %, 5 GHz 90 % (tested on GX10) |
 
 ## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, tested 2026-11-16 to 2026-11-19 against an iPhone 7 Plus (WPA3 also with an iPhone 15 Pro).
+**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -40,17 +40,17 @@ keywords: [AWUS036ACM, MT7612U, recommended Kali adapter, AC1200 USB adapter]
 | Feature | 2.4 GHz | 5 GHz |
 |---|---|---|
 | Monitor | ✅ | ✅ |
-| Injection | ✅ 63–83 % | ✅ 76 % |
-| AP | ✅ | ✅ (80 MHz) |
-| WPA3-SAE (AP side) | ✅ | Not tested |
+| Injection | ✅ 73 % | ✅ 90 % |
+| AP | 🟡 WPA3 ✅; WPA2: phone did not connect | ✅ (80 MHz, WPA2 + WPA3) |
+| WPA3-SAE (AP side) | ✅ | ✅ (80 MHz) |
 
 | Advanced feature | Result |
 |---|---|
-| WPA handshake capture | ✅ end-to-end on our own network (deauth own iPhone 7 Plus, full 4-way M1–M4, converted to hashcat `.22000`) |
-| VIF | ✅ STA+AP / AP+monitor |
-| Active monitor | 🟡 can be configured, ACKs not verified |
-| IBSS (ad-hoc) | 🟡 single-device only |
-| Mesh (802.11s) | 🟡 single-device only |
+| WPA handshake capture | ✅ end-to-end (round 1; round 2 did not capture handshakes) — deauth of our own phone, full 4-way M1–M4, converted to hashcat `.22000` |
+| VIF | ✅ STA+AP (same channel; a client joining the VIF AP not tested), ✅ STA+monitor; AP+monitor ✅ (round 1) |
+| Active monitor | 🟡 can be configured, ACKs not verified (round 1) |
+| IBSS (ad-hoc) | ❌ the mode can be set, but it did not join a network |
+| Mesh (802.11s) | 🟡 single-node start (ch1); two-node not tested |
 | Wi-Fi Direct (P2P) | Not tested (needs a second device) |
 
 Verify on your own machine:
@@ -65,9 +65,10 @@ iw dev
 Full test report: [AWUS036ACM on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036acm-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
-- Known quirk: if you connected the adapter to Wi-Fi first and then switched to monitor mode, only the last-used channel was received. Unplug and replug before switching to monitor mode.
-- AP on 2.4 GHz works at 20 MHz; HT40 failed to connect in testing.
-- On the GX10, `hcxdumptool` 8.x failed to arm (it needs active monitor) — use `airodump-ng` + `aireplay-ng`.
+- Known quirk (round 1): if you connected the adapter to Wi-Fi first and then switched to monitor mode, only the last-used channel was received. Unplug and replug before switching to monitor mode.
+- AP on 2.4 GHz works at 20 MHz; HT40 failed to connect in testing (round 1).
+- `hcxdumptool` passive capture works when the adapter was just re-plugged; after many monitor / AP rounds in one plug-in, capture can stop — re-plug to restore it.
+- USB link as tested: 480M through a USB-A to USB-C adapter; USB 3 not verified.
 - 6 GHz: not applicable (2.4/5 GHz card). Kali and NetHunter: not tested on real hardware.
 
 ## Overview
@@ -94,13 +95,13 @@ iw dev
 ```text
 Bus 003 Device 003: ID 0e8d:7612 MediaTek Inc. MT7612U 802.11a/b/g/n/ac Wireless Adapter
 phy#0
-	Interface wlx00c0cabf874c
+	Interface wlx00c0caxxxxxx
 		ifindex 3
 		addr 00:c0:ca:xx:xx:xx
 		type managed
 ```
 
-(The `00:c0:ca` prefix is ALFA's MAC OUI — a handy lab-identification trick. On the GX10 the interface is named `wlx` + MAC, e.g. `wlx00c0cabf874c`.)
+(The `00:c0:ca` prefix is ALFA's MAC OUI — a handy lab-identification trick. On the GX10 the interface is named `wlx` + MAC, e.g. `wlx00c0caxxxxxx`.)
 
 ```mermaid
 flowchart LR
@@ -126,7 +127,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**Expected output**: `Injection is working!` (measured 63–83 % on 2.4 GHz, 76 % on 5 GHz).
+**Expected output**: `Injection is working!` (measured 73 % on 2.4 GHz, 90 % on 5 GHz in round 2).
 
 ### Antenna upgrades
 
@@ -164,5 +165,5 @@ Combine with the [Raspberry Pi guide](/alfa-network/hardware/raspberry-pi/) to b
 - [Kali setup guide](/alfa-network/linux-setup-kali/)
 - [Ubuntu setup guide](/alfa-network/linux-setup-ubuntu/)
 - [NetHunter setup guide](/alfa-network/linux-setup-nethunter/)
-- [AWUS036AXM](/alfa-network/products/awus036axm/) — the Wi-Fi 6 upgrade (no injection on the tested kernel; Bluetooth not tested)
+- [AWUS036AXM](/alfa-network/products/awus036axm/) — the Wi-Fi 6E upgrade (monitor and injection unverified on GX10 / kernel 6.17; Bluetooth 5.2 tested)
 - [Adapter comparison](/alfa-network/wifi-adapter-comparison/)

@@ -21,10 +21,11 @@ With kernel 6.17+ the mainline `rtw89_8852bu` driver (firmware `rtw89/rtw8852b_f
 
 ### Tested on ASUS GX10 / Ubuntu 24.04 ARM64
 
-- Platform: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, 2026-11-16 to 2026-11-19.
-- USB ID `0bda:b832`, driver `rtw89_8852bu` (in-kernel), firmware `rtw8852b_fw` 0.29.29.5. No Bluetooth interface on our units.
-- AWUS036AX: monitor 2.4/5 GHz ✅ (strong), injection 96 % (2.4 GHz) and ✅ on 5 GHz, AP 2.4/5 GHz ✅, WPA3-SAE ✅, handshake ✅, VIF STA+AP ✅.
-- AWUS036AXER: same chip and behavior; monitor 2.4/5 GHz ✅ (63 APs + 12 clients in one hop scan), injection 73 % (2.4 GHz) and ✅ on 5 GHz, AP ✅, WPA3 ✅, handshake ✅.
+- Platform: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, round 2: 2026-11-23 to 2026-12-01.
+- USB ID `0bda:b832`, driver `rtw89_8852bu` (in-kernel), firmware `rtw8852b_fw` (0.29.29.5 in round 1; `rtw89` did not report a version in round 2). No Bluetooth interface on our units.
+- USB: ALFA's spec is USB 3.2 Gen 1. Measured: the device reports bcdUSB 2.00, tested through a USB 2.0 OTG cable. USB 3 is not verified; a retest is pending.
+- AWUS036AX: monitor 2.4/5 GHz ✅, injection 100 % on 2.4 and 5 GHz, AP 2.4/5 GHz ✅ (80 MHz), WPA3-SAE ✅, Wi-Fi 6 (HE) AP ✅ including WPA3 + HE, VIF STA+AP ✅; handshake ✅ (round 1; round 2 did not capture handshakes).
+- AWUS036AXER: same chip; monitor 2.4/5 GHz ✅ (63 APs + 12 clients in one hop scan, round 1), injection 100 % on 2.4 and 5 GHz, AP ✅ (80 MHz), WPA3 ✅, 2.4 GHz HE client ✅ (5 GHz HE client unverified); handshake ✅ (round 1; round 2 did not capture handshakes).
 - IBSS, mesh and active monitor are not offered by this driver (N/A). P2P: not tested.
 
 ```mermaid
@@ -96,7 +97,7 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 sudo aireplay-ng --test $IF
 ```
 
-Do **not** run `airmon-ng check kill` (it stops NetworkManager). For 5 GHz injection run `sudo iw reg set US` first and restore your region afterwards. `hcxdumptool` 8.x failed to arm (it needs active monitor, which this driver does not offer); use `airodump-ng` + `aireplay-ng`. Use only on your own or authorized networks.
+Do **not** run `airmon-ng check kill` (it stops NetworkManager). For 5 GHz injection run `sudo iw reg set US` first and restore your region afterwards. `hcxdumptool` passive capture works when the adapter was just re-plugged; after many monitor / AP rounds in one plug-in, capture can stop — re-plug to restore it. Use only on your own or authorized networks.
 
 ## Troubleshooting
 
