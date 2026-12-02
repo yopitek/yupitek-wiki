@@ -25,7 +25,7 @@ keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡
 | [AWUS036ACHM](/alfa-network/products/awus036achm/) | MT7610U | AC600 | USB 2.0 | 2.4 + 5 GHz | 150 + 433 Mbps | ✅ 监听 / 注入两频段皆 100 %（`mt76x0u` 内置） | 1 × 可拆卸 5 dBi，RP-SMA（单天线） |
 | [AWUS036ACM](/alfa-network/products/awus036acm/) | MT7612U | AC1200 | USB 3.0 | 2.4 + 5 GHz | 300 + 867 Mbps | ✅ 监听 / 注入 2.4 GHz 73 %、5 GHz 90 %（`mt76x2u` 内置） | 2 × 外置 5 dBi，RP-SMA |
 | [AWUS036ACS](/alfa-network/products/awus036acs/) | RTL8811AU | AC600 | USB 2.0 | 2.4 + 5 GHz | 150 + 433 Mbps | ✅ 监听 / 注入 2.4 GHz 100%、5 GHz 96%（仅第一轮；`rtw88_8821au` 内置，kernel ≥ 6.14） | 1 × 外置 2 dBi，RP-SMA（55 mm 机身） |
-| [AWUS036AX](/alfa-network/products/awus036ax/) | RTL8832BU | AX1800 | USB 3.2 | 2.4 + 5 GHz | 574 + 1201 Mbps | ✅ 监听 / 注入两频段皆 100 %（`rtw89_8852bu` 内置，kernel ≥ 6.17） | 2 × 外置 6 dBi，RP-SMA |
+| [AWUS036AX](/alfa-network/products/awus036ax/) | RTL8832BU | AX1800 | USB 3.2 | 2.4 + 5 GHz | 574 + 1201 Mbps | ✅ 监听 / 注入两频段皆 100 %（`rtw89_8852bu` 内置，kernel ≥ 6.17） | 2 × 外置 5 dBi，RP-SMA |
 | [AWUS036AXER](/alfa-network/products/awus036axer/) | RTL8832BU | AX1800 | USB 3.2 | 2.4 + 5 GHz | 574 + 1201 Mbps | ✅ 监听 / 注入两频段皆 100 %（`rtw89_8852bu` 内置，kernel ≥ 6.17） | 内置（10.5 g 纳米机身） |
 | [AWUS036AXM](/alfa-network/products/awus036axm/) | MT7921AUN（`mt7921u`） | Wi-Fi 6E，AXE3000 | USB 3.2 | 2.4 + 5 + 6 GHz（6 GHz HE20 AP 已验证） | 最高 600 + 1200 + 1200 Mbps | 监听与注入在 GX10 / kernel 6.17 上未验证 | 2 × 外置 5 dBi，RP-SMA + BT 5.2 |
 | [AWUS036AXML](/alfa-network/products/awus036axml/) | MT7921AUN（`mt7921u`） | Wi-Fi 6E，AXE3000 | USB-C | 2.4 + 5 + 6 GHz（6 GHz 于第一轮实测可用） | 最高 600 + 1200 + 1200 Mbps | 监听与注入在 GX10 / kernel 6.17 上未验证；第二轮待测 | 2 × 外置 5 dBi，RP-SMA + BT 5.2 |
