@@ -9,7 +9,7 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 Bluetooth adapter, nano W
 
 # ALFA AWUS036EACS — Nano WiFi + Bluetooth Combo
 
-> **Quick Summary**: The **AWUS036EACS** is ALFA's **nano WiFi + Bluetooth combo** — an **RTL8821CU AC600** dual-band dongle with integrated **BT 4.2**. On **kernel 6.2 or newer** the in-kernel `rtw88_8821cu` driver supports it and, in our ASUS GX10 / Ubuntu 24.04 ARM64 tests, it delivered monitor mode, injection at 100 % on both bands, AP, a WPA3 AP (2.4 GHz, AP side only), end-to-end handshake capture and working Bluetooth. Plug-and-play on Windows is the vendor's claim; we did not test it. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036EACS** is ALFA's **nano WiFi + Bluetooth combo** — an **RTL8821CU AC600** dual-band dongle with integrated **BT 4.2**. On **kernel 6.2 or newer** the in-kernel `rtw88_8821cu` driver supports it and, in our ASUS GX10 / Ubuntu 24.04 ARM64 tests, it delivered monitor mode, injection at 100 % on both bands, a 2.4 GHz HT20 and 5 GHz 80 MHz AP with WPA2 and WPA3, and working Bluetooth 4.2 (round 2); end-to-end handshake capture passed in round 1. Plug-and-play on Windows is the vendor's claim; we did not test it. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -28,7 +28,7 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 Bluetooth adapter, nano W
 
 ## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, tested 2026-11-16 to 2026-11-19 against an iPhone 7 Plus (WPA3 also with an iPhone 15 Pro).
+**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -42,18 +42,18 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 Bluetooth adapter, nano W
 |---|---|---|
 | Monitor | ✅ | ✅ |
 | Injection | ✅ 100 % | ✅ 100 % |
-| AP | ✅ | ✅ (802.11a, 20 MHz tested; VHT80 not tested) |
-| WPA3-SAE (AP side) | ✅ | Not tested |
+| AP | ✅ (HT20) | ✅ (80 MHz, ch149) |
+| WPA3-SAE (AP side) | ✅ | ✅ (80 MHz) |
 
 | Advanced feature | Result |
 |---|---|
-| WPA handshake capture | ✅ end-to-end (79 deauth ACKs, converted to `.22000`) |
-| VIF | 🟡 a passive monitor VIF runs alongside the station on the same channel (software monitor); the driver advertises no interface combinations |
-| Active monitor | ❌ `Operation not supported (-95)` |
-| IBSS (ad-hoc) | ❌ listed by `iw` but join failed |
-| Mesh (802.11s) | ❌ `-95` |
-| Wi-Fi Direct (P2P) | ❌ `-95` |
-| Bluetooth | ✅ works: firmware loads, the controller comes up, BR/EDR and LE scans found devices; WiFi + BT coexist (BR/EDR scan worked while WiFi was connected; an LE scan in that window found 0 devices) |
+| WPA handshake capture | ✅ end-to-end (round 1; round 2 did not capture handshakes) — 79 deauth ACKs, converted to `.22000` |
+| VIF | ✅ STA + monitor (50 packets, ping 3/3); ❌ STA + AP (`interface combinations are not supported`) |
+| Active monitor | ❌ `Operation not supported (-95)` (round 1) |
+| IBSS (ad-hoc) | ❌ `-95` |
+| Mesh (802.11s) | ❌ not listed by `iw` |
+| Wi-Fi Direct (P2P) | ❌ `-95` (round 1) |
+| Bluetooth | ✅ Bluetooth 4.2 (HCI version 8; the name string `RTK_BT_4.1` is not the version). Round 1 detail: firmware loads, the controller comes up, BR/EDR and LE scans found devices; WiFi + BT coexist (BR/EDR scan worked while WiFi was connected; an LE scan in that window found 0 devices) |
 
 Verify on your own machine:
 
@@ -70,7 +70,8 @@ Full test report: [AWUS036EACS on ASUS GX10 / Ubuntu](https://yupitek.com/en/blo
 **Notes**:
 - Composite device: after re-plugging, WiFi probing can hang and no `wlx` interface appears. Try a different USB port.
 - After repeated mode switches the WiFi side can stall (RX stops, `ip link set up` returns `Operation already in progress`). Unplug and replug, ideally into another port, and run the next test first thing after plugging in.
-- Do not run `airmon-ng check kill`; `hcxdumptool` 8.x failed to arm on 5 GHz (a 2.4 GHz run armed in a later retest) — use `airodump-ng` + `aireplay-ng`.
+- Do not run `airmon-ng check kill`. `hcxdumptool` was not run on the EACS in round 2 (in round 1 it armed on 2.4 GHz but not on 5 GHz); on other adapters round 2 showed passive capture works when the adapter was just re-plugged.
+- USB link as tested: 480M (the EACS is a USB 2.0 device).
 - For 5 GHz injection run `sudo iw reg set US` first and restore your region afterwards.
 - 6 GHz: not applicable. Kali and NetHunter: not tested on real hardware.
 

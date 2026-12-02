@@ -12,7 +12,7 @@ keywords: [OpenWrt, GL.iNet, AWUS036AXML, AWUS036ACM, kmod-mt7921u, mt76, active
 
 > **Quick Summary**: Adding an external ALFA USB adapter to an OpenWrt router (or GL.iNet travel router) creates a dedicated second WAN (WISP repeater), high-gain hotspot AP, or wireless sniffer node. This guide covers package installation and openly discloses **upstream GitHub Issue #839 (Active Monitor Driver Crash)** with workarounds.
 
-> **Test scope**: Yupitek's ALFA compatibility testing was done only on ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17. **OpenWrt / GL.iNet routers have not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17), not verified on the hardware. On the GX10 test platform the AWUS036AXML showed weak monitor mode and failed packet injection, so it is suitable for client / AP use and passive capture only. Only test networks you own or are authorized to test.
+> **Test scope**: Yupitek's ALFA compatibility testing was done only on ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17. **OpenWrt / GL.iNet routers have not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.14, AX / AXER 6.17), not verified on the hardware. On the GX10 test platform monitor mode and packet injection on the AWUS036AXML are unverified, so plan on client / AP use. Only test networks you own or are authorized to test.
 
 ## Is This Guide for You?
 

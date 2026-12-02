@@ -82,13 +82,15 @@ iw dev wlan0 link
 
 | 项目 | AWUS036AX | AWUS036AXER |
 |---|---|---|
-| Monitor 2.4 GHz / 5 GHz | ✅（强） / ✅（强） | ✅（强） / ✅（强） |
-| 注入 2.4 GHz | ✅ 96% | ✅ 73% |
-| 注入 5 GHz | ✅ 可用 | ✅ 可用 |
-| WPA handshake 抓取 | ✅ 端到端（`.22000`） | ✅ 端到端（`.22000`） |
-| IBSS / Mesh / Active monitor | N/A | N/A |
+| Monitor 2.4 GHz / 5 GHz | ✅ / ✅ | ✅ / ✅ |
+| 注入 2.4 GHz | ✅ 100 % | ✅ 100 % |
+| 注入 5 GHz | ✅ 100 % | ✅ 100 % |
+| AP | ✅ 2.4 GHz / 5 GHz 80 MHz；Wi-Fi 6（HE）热点含 WPA3 + HE | ✅ 2.4 GHz / 5 GHz 80 MHz；2.4 GHz HE 客户端 ✅（5 GHz HE 客户端未验证） |
+| WPA handshake 抓取 | ✅ 端到端（第一轮；第二轮未抓 handshake） | ✅ 端到端（第一轮；第二轮未抓 handshake） |
+| IBSS / Mesh | ❌ `iw` 未列出 | ❌ `iw` 未列出 |
+| Active monitor | N/A（第一轮） | N/A（第一轮） |
 
-本机实测没有蓝牙接口；P2P 未测试。监听与注入指令：
+测试平台：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia（第二轮：2026-11-23 至 2026-12-01）。固件版本：第一轮为 0.29.29.5；第二轮 `rtw89` 未回报版本。USB：ALFA 官方规格为 USB 3.2 Gen 1；实测设备宣告 bcdUSB 2.00，测试经 USB 2.0 OTG 线；USB 3 未验证，重测待排。本机实测没有蓝牙接口；P2P 未测试。监听与注入指令：
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -100,7 +102,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-5 GHz 注入前先 `sudo iw reg set US`，测完还原。`hcxdumptool` 8.x 在这两张卡上均 failed to arm，请改用 airodump-ng + aireplay-ng；切勿执行 `airmon-ng check kill`。请参阅[网卡比较](/alfa-network/wifi-adapter-comparison/)。
+5 GHz 注入前先 `sudo iw reg set US`，测完还原。`hcxdumptool` 在网卡刚重插时可以被动捕获；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复；切勿执行 `airmon-ng check kill`。请参阅[网卡比较](/alfa-network/wifi-adapter-comparison/)。
 
 ## 故障排查
 

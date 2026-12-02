@@ -11,7 +11,7 @@ keywords: [MT7610U driver, AWUS036ACHM, mt76x0u, monitor mode Linux]
 
 > **Quick Summary**: The **MediaTek MT7610U** is the 1T1R (one stream) dual-band chipset inside the **AWUS036ACHM** — a budget-friendly AC600 (150 + 433 Mbps) adapter whose `mt76x0u` driver is **in the Linux kernel since 4.19**. Like its big brother the MT7612U, it is plug-and-play on any modern Linux.
 
-> **Tested platform**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia` (2026-11-16 to 2026-11-19). The in-kernel `mt76x0u` driver bound automatically (USB ID `0e8d:7610`, firmware `mt7610u.bin`); no DKMS was needed. Monitor works on 2.4/5 GHz, injection on 2.4 GHz reached 96–100 % (5 GHz: broadcast only), AP and WPA3-SAE work. For an AP use pure 802.11g (2.4 GHz) / pure 802.11a (5 GHz), and for WPA3 set `sae_pwe=0` (with `sae_pwe=2` an iPhone 7 Plus could not connect).
+> **Tested platform**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia` (round 2: 2026-11-23 to 2026-12-01). The in-kernel `mt76x0u` driver bound automatically (USB ID `0e8d:7610`, firmware `mt7610u.bin`); no DKMS was needed. Monitor works on 2.4/5 GHz, injection reached 100 % on both bands, and a 2.4 GHz HT20 and 5 GHz 80 MHz AP worked with WPA2 and WPA3. Round 1 had needed pure 802.11g / 802.11a for the AP (round 2 supersedes that), and WPA3 needed `sae_pwe=0` for an iPhone 7 Plus (round 1).
 
 ## Concept: the "little brother" chipset
 
@@ -50,7 +50,7 @@ sudo dmesg | grep mt76x0u | tail -3
 ```text
 Bus 003 Device 005: ID 0e8d:7610 MediaTek Inc. WiFi
 mt76x0u 3-1:1.0: ASIC revision: 76100002 MAC revision: 76502000
-mt76x0u 3-1:1.0 wlx00c0cababcd2: renamed from wlan0
+mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 If `lsusb` sees the device but there is no `mt76x0u` line: `sudo modprobe mt76x0u`.

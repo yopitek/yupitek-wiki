@@ -12,7 +12,7 @@ keywords: [Jetson Orin ALFA, Jetson Wi-Fi 6E, AWUS036AXML Jetson, robotics wirel
 
 > **Quick Summary**: NVIDIA Jetson Orin Nano and NX developer kits are designed as vision and AI compute modules, meaning their default wireless capability is often basic 2.4/5 GHz with internal PCB antennas. Adding an external ALFA Wi-Fi adapter unlocks **6 GHz (Wi-Fi 6E) low-latency camera streaming for robotics**, high-gain external antenna range, and wireless packet auditing on JetPack.
 
-> **Test scope**: Yupitek's ALFA compatibility testing was done only on ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17. **NVIDIA Jetson has not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17), not verified on the hardware. Only test networks you own or are authorized to test.
+> **Test scope**: Yupitek's ALFA compatibility testing was done only on ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17. **NVIDIA Jetson has not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.14, AX / AXER 6.17), not verified on the hardware. Only test networks you own or are authorized to test.
 
 ## Is This Guide for You?
 
@@ -38,11 +38,11 @@ Jetson Orin carrier boards typically include modest integrated Wi-Fi radios suff
 
 Jetson runs NVIDIA Linux for Tegra (L4T) kernels rather than generic Ubuntu desktop kernels. Compatibility depends on your installed JetPack release:
 
-| JetPack Version | L4T Kernel Version | MediaTek MT7921AUN (AWUS036AXML), `mt7921u` since 5.18 | MediaTek MT7612U (AWUS036ACM), `mt76x2u` since 4.19 | Realtek RTL8812AU (AWUS036ACH), `rtw88_8812au` since 6.13 |
+| JetPack Version | L4T Kernel Version | MediaTek MT7921AUN (AWUS036AXML), `mt7921u` since 5.18 | MediaTek MT7612U (AWUS036ACM), `mt76x2u` since 4.19 | Realtek RTL8812AU (AWUS036ACH), `rtw88_8812au` since 6.14 |
 |---|---|---|---|---|
-| **JetPack 6.x** | Linux 5.15 (check `uname -r`) | In-kernel only if the kernel is 5.18 or newer; on 5.15 it needs a backport / DKMS | ✅ In-kernel | In-kernel only if the kernel is 6.13 or newer; otherwise DKMS |
-| **JetPack 5.x** | Linux 5.10 | ⚠️ Kernel older than 5.18: needs a backport / out-of-tree driver | ✅ In-kernel | ⚠️ DKMS required (kernel older than 6.13) |
-| **JetPack 4.x** | Linux 4.9 | ❌ Kernel older than 5.18: out-of-tree driver only | ⚠️ Kernel older than 4.19: manual driver compile | ⚠️ DKMS required (kernel older than 6.13) |
+| **JetPack 6.x** | Linux 5.15 (check `uname -r`) | In-kernel only if the kernel is 5.18 or newer; on 5.15 it needs a backport / DKMS | ✅ In-kernel | In-kernel only if the kernel is 6.14 or newer; otherwise DKMS |
+| **JetPack 5.x** | Linux 5.10 | ⚠️ Kernel older than 5.18: needs a backport / out-of-tree driver | ✅ In-kernel | ⚠️ DKMS required (kernel older than 6.14) |
+| **JetPack 4.x** | Linux 4.9 | ❌ Kernel older than 5.18: out-of-tree driver only | ⚠️ Kernel older than 4.19: manual driver compile | ⚠️ DKMS required (kernel older than 6.14) |
 
 This matrix is **inferred from kernel versions, not tested on Jetson**. Other Realtek models reached mainline in EACS 6.2 and AX / AXER 6.17; below those versions they need DKMS or a newer kernel. Where the platform kernel is not listed, the answer depends on the platform kernel version.
 
@@ -109,7 +109,7 @@ Connect to a Wi-Fi 6E network via NetworkManager:
 nmcli device wifi connect "Your_6GHz_SSID" password "YourPassword"
 ```
 
-Or enable monitor mode for wireless research (on the GX10 test platform the AWUS036AXML showed weak monitor mode and failed packet injection; use the AWUS036ACM when you need injection):
+Or enable monitor mode for wireless research (on the GX10 test platform monitor mode and injection on the AWUS036AXML are unverified; use the AWUS036ACM when you need injection):
 ```bash
 sudo ip link set wlan1 down
 sudo iw dev wlan1 set type monitor

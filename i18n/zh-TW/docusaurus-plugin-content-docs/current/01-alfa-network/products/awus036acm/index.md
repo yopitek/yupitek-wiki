@@ -9,7 +9,7 @@ keywords: [AWUS036ACM, MT7612U, 推薦 Kali 無線網路卡, AC1200 USB 無線�
 
 # ALFA AWUS036ACM——經典全能款（MT7612U）
 
-> **一句話定位（Quick Summary）**：**AWUS036ACM** 是社群的預設推薦：一支**高功率 MT7612U AC1200** 雙頻無線網路卡，驅動程式（`mt76x2u`）**內建於 Linux 核心**。沒有 DKMS、不需編譯——在 Kali 或 Ubuntu 上插上，監聽模式（monitor mode）就能用。已在 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17）實測：2.4 與 5 GHz 的監聽與封包注入、AP 模式、WPA3-SAE 熱點（僅 AP 端；WPA3 用戶端未測試）以及端到端 WPA handshake 擷取皆通過。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036ACM** 是社群的預設推薦：一支**高功率 MT7612U AC1200** 雙頻無線網路卡，驅動程式（`mt76x2u`）**內建於 Linux 核心**。沒有 DKMS、不需編譯——在 Kali 或 Ubuntu 上插上，監聽模式（monitor mode）就能用。已在 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17，第二輪）實測：2.4 與 5 GHz 的監聽與封包注入、5 GHz 80 MHz 的 WPA2 與 WPA3 熱點，以及 2.4 GHz 的 WPA3 熱點（2.4 GHz 時手機沒有連上 WPA2 熱點）。端到端 WPA handshake 擷取在第一輪通過。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -23,11 +23,11 @@ keywords: [AWUS036ACM, MT7612U, 推薦 Kali 無線網路卡, AC1200 USB 無線�
 | TX 功率 | 依模式而異為 19–23 dBm（約 100–200 mW），依 ALFA 規格表 |
 | Linux 驅動程式 | `mt76x2u`——**自 4.19 起內建於核心** |
 | 監聽模式 | ✅ 2.4 + 5 GHz（GX10 實測） |
-| 封包注入 | ✅ 2.4 GHz 63–83%、5 GHz 76%（GX10 實測） |
+| 封包注入 | ✅ 2.4 GHz 73%、5 GHz 90%（GX10 實測） |
 
 ## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
 
-**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`，測試日期 2026-11-16 至 2026-11-19，測試裝置為 iPhone 7 Plus（WPA3 另用 iPhone 15 Pro）。
+**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
 
 | 項目 | 結果 |
 |---|---|
@@ -40,17 +40,17 @@ keywords: [AWUS036ACM, MT7612U, 推薦 Kali 無線網路卡, AC1200 USB 無線�
 | 功能 | 2.4 GHz | 5 GHz |
 |---|---|---|
 | Monitor | ✅ | ✅ |
-| Injection | ✅ 63–83% | ✅ 76% |
-| AP 熱點 | ✅ | ✅（80 MHz） |
-| WPA3-SAE（AP 端） | ✅ | 未測試 |
+| Injection | ✅ 73% | ✅ 90% |
+| AP 熱點 | 🟡 WPA3 ✅；WPA2：手機沒有連上 | ✅（80 MHz，WPA2 + WPA3） |
+| WPA3-SAE（AP 端） | ✅ | ✅（80 MHz） |
 
 | 進階功能 | 結果 |
 |---|---|
-| WPA handshake 擷取 | ✅ 於自有網路端到端實測（deauth 自有 iPhone 7 Plus、擷取完整 4-way M1–M4、轉出 hashcat `.22000`） |
-| VIF | ✅ STA+AP / AP+monitor |
-| Active monitor | 🟡 可設定，ACK 未驗證 |
-| IBSS（Ad-hoc） | 🟡 僅單機驗證 |
-| Mesh（802.11s） | 🟡 僅單機驗證 |
+| WPA handshake 擷取 | ✅ 端到端（第一輪；第二輪未擷取 handshake）——deauth 自有手機、擷取完整 4-way M1–M4、轉出 hashcat `.22000` |
+| VIF | ✅ STA+AP（同頻道；用戶端連入 VIF AP 未測試）、✅ STA+monitor；AP+monitor ✅（第一輪） |
+| Active monitor | 🟡 可設定，ACK 未驗證（第一輪） |
+| IBSS（Ad-hoc） | ❌ 可切換到此模式，但沒有加入網路 |
+| Mesh（802.11s） | 🟡 單機啟動（ch1）；雙機未測試 |
 | Wi-Fi Direct（P2P） | 未測試（需第二台設備） |
 
 在你自己的機器上驗證：
@@ -65,9 +65,10 @@ iw dev
 完整測試報告：[AWUS036ACM 於 ASUS GX10 / Ubuntu 的實測報告](https://yupitek.com/zh-tw/blog/awus036acm-asus-gx10-ubuntu-test-report/)。
 
 **備註**：
-- 已知問題：若先用這張卡連過 Wi-Fi 再切到監聽模式，只收得到上次連線的那個頻道。切換到監聽模式前請先拔下再插回。
-- 2.4 GHz 開 AP 時以 20 MHz 運作正常；實測 HT40 無法連線。
-- 在 GX10 上，`hcxdumptool` 8.x 無法啟動（arm 失敗，需要 active monitor）——請改用 `airodump-ng` + `aireplay-ng`。
+- 已知問題（第一輪）：若先用這張卡連過 Wi-Fi 再切到監聽模式，只收得到上次連線的那個頻道。切換到監聽模式前請先拔下再插回。
+- 2.4 GHz 開 AP 時以 20 MHz 運作正常；實測 HT40 無法連線（第一輪）。
+- `hcxdumptool` 在網卡剛重新插上時可以被動擷取；同一次插入跑過多輪監聽／AP 測試後可能停止擷取——拔下再插回即可恢復。
+- 實測 USB 連線：經 USB-A 轉 USB-C 轉接頭為 480M；USB 3 未驗證。
 - 6 GHz：不適用（本卡為 2.4/5 GHz 雙頻）。Kali 與 NetHunter：未實機測試。
 
 ## 總覽
@@ -94,13 +95,13 @@ iw dev
 ```text
 Bus 003 Device 003: ID 0e8d:7612 MediaTek Inc. MT7612U 802.11a/b/g/n/ac Wireless Adapter
 phy#0
-	Interface wlx00c0cabf874c
+	Interface wlx00c0caxxxxxx
 		ifindex 3
 		addr 00:c0:ca:xx:xx:xx
 		type managed
 ```
 
-（`00:c0:ca` 字首是 ALFA 的 MAC OUI——一個方便的實驗室識別技巧。在 GX10 上介面名稱為 `wlx` + MAC，例如 `wlx00c0cabf874c`。）
+（`00:c0:ca` 字首是 ALFA 的 MAC OUI——一個方便的實驗室識別技巧。在 GX10 上介面名稱為 `wlx` + MAC，例如 `wlx00c0caxxxxxx`。）
 
 ```mermaid
 flowchart LR
@@ -126,7 +127,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**預期輸出**：`Injection is working!`（實測 2.4 GHz 為 63–83%、5 GHz 為 76%）。
+**預期輸出**：`Injection is working!`（第二輪實測 2.4 GHz 為 73%、5 GHz 為 90%）。
 
 ### 天線升級
 
@@ -164,5 +165,5 @@ sudo aireplay-ng --test $IF
 - [Kali 設定指南](/alfa-network/linux-setup-kali/)
 - [Ubuntu 設定指南](/alfa-network/linux-setup-ubuntu/)
 - [NetHunter 設定指南](/alfa-network/linux-setup-nethunter/)
-- [AWUS036AXM](/alfa-network/products/awus036axm/)——Wi-Fi 6 升級款（實測核心下無法注入；藍牙未測試）
+- [AWUS036AXM](/alfa-network/products/awus036axm/)——Wi-Fi 6E 升級款（監聽與注入在 GX10 / kernel 6.17 上未驗證；藍牙 5.2 已測試）
 - [無線網路卡比較](/alfa-network/wifi-adapter-comparison/)

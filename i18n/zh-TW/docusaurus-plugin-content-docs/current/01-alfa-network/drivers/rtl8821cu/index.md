@@ -13,7 +13,7 @@ keywords: [RTL8821CU 驅動程式, AWUS036EACS, rtw88_8821cu, rtl8821cu Linux, A
 
 ## kernel ≥ 6.2：內建驅動程式（免安裝）
 
-測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（2026-11-16～11-19）。
+測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。
 
 | 項目 | 結果 |
 |---|---|
@@ -22,12 +22,12 @@ keywords: [RTL8821CU 驅動程式, AWUS036EACS, rtw88_8821cu, rtl8821cu Linux, A
 | 韌體 | 24.11.0（H2C version 12） |
 | Monitor 2.4G / 5G | ✅ / ✅ |
 | Injection 2.4G / 5G | ✅ 100% / ✅ 100% |
-| AP 2.4G / 5G | ✅ / ✅（5 GHz 為 802.11a、20 MHz 實測；VHT80 未測） |
-| WPA3-SAE（AP 端） | ✅（2.4 GHz 實測） |
-| WPA handshake 擷取 | ✅ 端到端（79 ACKs） |
-| VIF | 🟡 被動 monitor 可與 managed 在同一頻道並存；不支援獨立的雙 VIF |
-| Active monitor / IBSS / mesh / P2P | 不支援 / 不支援 / 不支援 / 不支援（active monitor、mesh、P2P 回 `-95`） |
-| 藍芽 | ✅ 實測可用（hci 控制器 UP、可掃描 BLE 與傳統藍芽） |
+| AP 2.4G / 5G | ✅ HT20 / ✅ 80 MHz（WPA2 與 WPA3） |
+| WPA3-SAE（AP 端） | ✅（2.4 與 5 GHz） |
+| WPA handshake 擷取 | ✅ 端到端（79 ACKs）（第一輪；第二輪未擷取 handshake） |
+| VIF | ✅ STA + monitor；❌ STA + AP（`interface combinations are not supported`） |
+| Active monitor / IBSS / mesh / P2P | 不支援（第一輪，`-95`）／ 不支援（`-95`）／ 不支援（`iw` 沒有列出）／ 不支援（第一輪，`-95`） |
+| 藍芽 | ✅ 藍芽 4.2（HCI version 8） |
 
 驗證：
 

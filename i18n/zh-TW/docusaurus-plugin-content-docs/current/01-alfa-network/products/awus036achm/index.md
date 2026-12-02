@@ -9,7 +9,7 @@ keywords: [AWUS036ACHM, MT7610U, 平價無線網路卡, AC600 Kali]
 
 # ALFA AWUS036ACHM——平價雙頻 AC600
 
-> **一句話定位（Quick Summary）**：**AWUS036ACHM** 是平價雙頻 ALFA——一支 **MT7610U AC600** 無線網路卡，配一支可拆卸的 5 dBi 雙頻天線，而且關鍵的是**內建於核心的驅動程式**（自 Linux 4.19 起的 `mt76x0u`）。已在 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17）實測：2.4/5 GHz 監聽、2.4 GHz 注入（96–100%）、AP 模式、WPA3 熱點（僅 AP 端；WPA3 用戶端未測試），以及在自有網路上的端到端 WPA handshake 擷取皆可用。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036ACHM** 是平價雙頻 ALFA——一支 **MT7610U AC600** 無線網路卡，配一支可拆卸的 5 dBi 雙頻天線，而且關鍵的是**內建於核心的驅動程式**（自 Linux 4.19 起的 `mt76x0u`）。已在 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17，第二輪）實測：2.4 與 5 GHz 的監聽與注入（兩個頻段皆 100%），以及 2.4 GHz HT20、5 GHz 80 MHz 的 WPA2 與 WPA3 熱點。自有網路上的端到端 WPA handshake 擷取在第一輪通過。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -22,11 +22,11 @@ keywords: [AWUS036ACHM, MT7610U, 平價無線網路卡, AC600 Kali]
 | 天線 | 1 × 可拆卸 5 dBi 雙頻偶極天線，RP-SMA |
 | Linux 驅動程式 | `mt76x0u`——**自 4.19 起內建於核心** |
 | 監聽模式 | ✅ 2.4 + 5 GHz（GX10 實測） |
-| 封包注入 | ✅ 2.4 GHz 96–100%；5 GHz 僅廣播（GX10 實測） |
+| 封包注入 | ✅ 2.4 GHz 100%、5 GHz 100%（GX10 實測） |
 
 ## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
 
-**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`，測試日期 2026-11-16 至 2026-11-19，測試裝置為 iPhone 7 Plus（WPA3 另用 iPhone 15 Pro）。
+**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
 
 | 項目 | 結果 |
 |---|---|
@@ -39,17 +39,17 @@ keywords: [AWUS036ACHM, MT7610U, 平價無線網路卡, AC600 Kali]
 | 功能 | 2.4 GHz | 5 GHz |
 |---|---|---|
 | Monitor | ✅ | ✅ |
-| Injection | ✅ 96–100% | ⚠️ 僅廣播 |
-| AP 熱點 | ✅（純 802.11g） | ✅（純 802.11a，20 MHz） |
-| WPA3-SAE（AP 端） | ✅（`sae_pwe=0`） | 未測試 |
+| Injection | ✅ 100% | ✅ 100% |
+| AP 熱點 | ✅（HT20） | ✅（VHT80，80 MHz） |
+| WPA3-SAE（AP 端） | ✅ | ✅（80 MHz） |
 
 | 進階功能 | 結果 |
 |---|---|
-| WPA handshake 擷取 | ✅ 於自有網路端到端實測（在 5 GHz ch36 擷取：deauth 自有 iPhone 7 Plus、擷取完整 4-way M1–M4、轉出 hashcat `.22000`） |
-| VIF | ✅ |
-| Active monitor | 🟡 可設定，ACK 未驗證 |
-| IBSS（Ad-hoc） | 🟡 僅單機驗證 |
-| Mesh（802.11s） | 🟡 僅單機驗證 |
+| WPA handshake 擷取 | ✅ 端到端（第一輪；第二輪未擷取 handshake）——在 5 GHz ch36 擷取：deauth 自有手機、擷取完整 4-way M1–M4、轉出 hashcat `.22000` |
+| VIF | ✅ STA+AP（同頻道；用戶端連入 VIF AP 未測試）、✅ STA+monitor |
+| Active monitor | 🟡 可設定，ACK 未驗證（第一輪） |
+| IBSS（Ad-hoc） | 未驗證——`iw` 有列出此模式，但沒有加入網路 |
+| Mesh（802.11s） | ✅ 在 2.4 GHz ch1 加入 mesh |
 | Wi-Fi Direct（P2P） | 未測試（需第二台設備） |
 
 在你自己的機器上驗證：
@@ -64,10 +64,11 @@ iw dev
 完整測試報告：[AWUS036ACHM 於 ASUS GX10 / Ubuntu 的實測報告](https://yupitek.com/zh-tw/blog/awus036achm-asus-gx10-ubuntu-test-report/)。
 
 **備註**：
-- 單天線 1×1 無線網路卡（AC600 等級）。我們未將它與 ACM 做吞吐量對比；STA+AP VIF 測試在 5 GHz 連線下的下載速度為 198 Mbit/s。
-- 開 AP 時要停用 802.11n：2.4 GHz 用純 `hw_mode=g`，5 GHz 用純 `hw_mode=a`。若保留 `ieee80211n=1`，iPhone 會關聯失敗並顯示「密碼錯誤」。
-- WPA3 需要 `sae_pwe=0`；使用 `sae_pwe=2` 時 iPhone 7 Plus 連不上。
-- 5 GHz 逐台注入回應率未取得（廣播注入可用）。
+- 單天線 1×1 無線網路卡（AC600 等級）。我們未將它與 ACM 做吞吐量對比；STA+AP VIF 測試在 5 GHz 連線下的下載速度為 198 Mbit/s（第一輪）。
+- 實測 USB 連線：480M（MT7610U 本身是 USB 2.0 晶片）。
+- `hcxdumptool` 在網卡剛重新插上時可以被動擷取；同一次插入跑過多輪監聽／AP 測試後可能停止擷取——拔下再插回即可恢復。
+- AP：第二輪以 2.4 GHz HT20 與 5 GHz VHT80（80 MHz）開 AP，手機在兩個頻段都完成 WPA2 與 WPA3 交握。第一輪曾需要停用 802.11n（純 `hw_mode=g` / `hw_mode=a`），已由第二輪取代。
+- WPA3：使用 `sae_pwe=2` 時 iPhone 7 Plus 連不上；`sae_pwe=0` 可以（第一輪）。
 - 6 GHz：不適用。Kali 與 NetHunter：未實機測試。
 
 ## 總覽
@@ -77,7 +78,7 @@ ACHM 是 [AWUS036ACM](/alfa-network/products/awus036acm/) 的「小弟」。它�
 1. **它在核心裡。** 沒有 DKMS、不需編譯、不會「升級後壞掉」。在 Ubuntu 或 Kali 上插上，介面就存在。
 2. **監聽模式 + 注入可用**，走的是標準 `mac80211` 路徑，要感謝 MediaTek 的主線驅動程式。
 
-如果你的課程作業是「擷取並分析 Wi-Fi 管理訊框」或「示範封包注入」，ACHM 能以 ALFA 產品線中最低的價格完成。若你想要 2×2 無線電，以及有實測數據的逐台 5 GHz 注入回應率（ACM 為 76%；ACHM 未取得），再改買 [ACM](/alfa-network/products/awus036acm/)。
+如果你的課程作業是「擷取並分析 Wi-Fi 管理訊框」或「示範封包注入」，ACHM 能以 ALFA 產品線中最低的價格完成。若你想要 2×2 無線電，再改買 [ACM](/alfa-network/products/awus036acm/)（第二輪兩張卡的 5 GHz 注入都有實測：ACM 90%，ACHM 100%）。
 
 ## 安裝與驅動程式
 
@@ -93,7 +94,7 @@ iw dev
 ```text
 Bus 003 Device 005: ID 0e8d:7610 MediaTek Inc. WiFi
 phy#0
-	Interface wlx00c0cababcd2
+	Interface wlx00c0caxxxxxx
 		ifindex 3
 		type managed
 ```
@@ -103,7 +104,7 @@ flowchart LR
     A["AWUS036ACHM"] --> B["In-kernel driver (nothing to do)"]
     B --> C["iw dev shows the interface"]
     C --> D["iw set type monitor"]
-    D --> E["monitor + 2.4 GHz injection"]
+    D --> E["monitor + injection (2.4 / 5 GHz)"]
 ```
 
 ## 進階使用
@@ -122,7 +123,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**預期輸出**：`Injection is working!`（實測 2.4 GHz 為 96–100%）。
+**預期輸出**：`Injection is working!`（第二輪實測 2.4 與 5 GHz 皆為 100%）。
 
 ### 天線升級
 
@@ -147,8 +148,8 @@ sudo aireplay-ng --test $IF
 | 沒有介面 | 驅動程式未載入（罕見） | `sudo modprobe mt76x0u` |
 | 吞吐量低於 2×2 的卡 | 1×1 硬體（AC600 等級） | 不是故障；我們未做吞吐量對比 |
 | 注入失敗 | 空頻道 | `sudo iw $IF set channel 6` |
-| iPhone 無法加入你的 AP（顯示「密碼錯誤」） | 啟用了 802.11n | 使用純 `hw_mode=g` / `hw_mode=a` |
-| iPhone 7 Plus 無法加入 WPA3 AP | `sae_pwe=2` | 改設 `sae_pwe=0` |
+| iPhone 無法加入你的 AP（顯示「密碼錯誤」） | 啟用了 802.11n（第一輪出現；第二輪 HT20／VHT80 AP 正常） | 檢查 hostapd 設定；備案是使用純 `hw_mode=g` / `hw_mode=a` |
+| iPhone 7 Plus 無法加入 WPA3 AP | `sae_pwe=2`（第一輪） | 改設 `sae_pwe=0` |
 
 ## 相關資源
 

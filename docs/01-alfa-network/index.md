@@ -57,17 +57,17 @@ Here is the simplified map — details in the [comparison page](/alfa-network/wi
 
 | Chipset | Adapters | In-kernel driver? | Monitor mode? | Best for |
 |---|---|---|---|---|
-| **MT7612U** | AWUS036ACM | ✅ `mt76x2u` (mainline since kernel 4.19) | ✅ monitor + injection (63–83 % on 2.4 GHz, 76 % on 5 GHz) | Mesh / IBSS experiments, general monitor mode |
-| **MT7610U** | AWUS036ACHM | ✅ `mt76x0u` (mainline since kernel 4.19) | ✅ monitor; injection 96–100 % on 2.4 GHz, 5 GHz broadcast only | Single-antenna budget adapter, mesh / IBSS experiments |
-| **MT7921AUN** | AWUS036AXM / AWUS036AXML | ✅ `mt7921u` (mainline since kernel 5.18) | 🟡 weak monitor; ❌ injection fails on stock kernel 6.17 | Wi-Fi 6 client / AP hotspot with BT; AXML 6 GHz verified (AXM 6 GHz not tested); not for injection |
-| **RTL8812AU** | AWUS036ACH | ✅ `rtw88_8812au` (mainline since kernel 6.13) | ✅ monitor + injection 100 % on both bands | Injection + handshake capture, long-range monitor |
-| **RTL8811AU** | AWUS036ACS | ✅ `rtw88_8821au` (mainline since kernel 6.13) | ✅ monitor + injection (100 % on 2.4 GHz, 96 % on 5 GHz) | Tiny pocket adapter for injection + handshake capture |
-| **RTL8832BU** | AWUS036AX / AWUS036AXER | ✅ `rtw89_8852bu` (mainline since kernel 6.17) | ✅ strong monitor; injection 96 % (AX) / 73 % (AXER) on 2.4 GHz | Wi-Fi 6 + AP hotspot; AXER for the strongest RX |
+| **MT7612U** | AWUS036ACM | ✅ `mt76x2u` (mainline since kernel 4.19) | ✅ monitor + injection (73 % on 2.4 GHz, 90 % on 5 GHz) | Mesh experiments, general monitor mode |
+| **MT7610U** | AWUS036ACHM | ✅ `mt76x0u` (mainline since kernel 4.19) | ✅ monitor + injection 100 % on both bands | Single-antenna budget adapter, mesh experiments |
+| **MT7921AUN** | AWUS036AXM / AWUS036AXML | ✅ `mt7921u` (mainline since kernel 5.18) | Monitor and injection unverified on GX10 / kernel 6.17 | Wi-Fi 6E client / AP hotspot with BT; 6 GHz AP verified on both (AXML in round 1) |
+| **RTL8812AU** | AWUS036ACH | ✅ `rtw88_8812au` (mainline since kernel 6.14) | ✅ monitor + injection 100 % on both bands | Injection + handshake capture, long-range monitor |
+| **RTL8811AU** | AWUS036ACS | ✅ `rtw88_8821au` (mainline since kernel 6.14) | ✅ monitor + injection (100 % on 2.4 GHz, 96 % on 5 GHz; round 1 only) | Tiny pocket adapter for injection + handshake capture |
+| **RTL8832BU** | AWUS036AX / AWUS036AXER | ✅ `rtw89_8852bu` (mainline since kernel 6.17) | ✅ monitor + injection 100 % on both bands (AX and AXER) | Wi-Fi 6 + AP hotspot; AXER for the strongest RX |
 | **RTL8821CU** | AWUS036EACS | ✅ `rtw88_8821cu` (mainline since kernel 6.2) | ✅ monitor + injection 100 % on both bands | Wi-Fi + Bluetooth combo, 100% injection both bands |
 
 All seven chipsets use in-kernel drivers on our test platform (ASUS GX10, Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) — no DKMS.
 
-> **You might be wondering** — *"What is DKMS?"* It is a system that rebuilds a third-party driver automatically every time your Linux kernel updates. You only need it when your kernel is older than the version in the table above (for example, the RTL8812AU driver is in the kernel from 6.13); on an older kernel DKMS keeps a community driver alive across updates. We explain it step by step in the [Ubuntu guide](/alfa-network/linux-setup-ubuntu/).
+> **You might be wondering** — *"What is DKMS?"* It is a system that rebuilds a third-party driver automatically every time your Linux kernel updates. You only need it when your kernel is older than the version in the table above (for example, the RTL8812AU driver is in the kernel from 6.14); on an older kernel DKMS keeps a community driver alive across updates. We explain it step by step in the [Ubuntu guide](/alfa-network/linux-setup-ubuntu/).
 
 ## Getting started
 

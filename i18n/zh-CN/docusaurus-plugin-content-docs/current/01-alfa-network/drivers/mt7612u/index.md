@@ -11,7 +11,7 @@ keywords: [MT7612U 驱动, AWUS036ACM, mt76x2u, Linux 监听模式]
 
 > **一句话定位（One-liner）**：**MediaTek MT7612U** 是 **AWUS036ACM** 内部的芯片组——它的 `mt76x2u` 驱动**自 Linux 内核 4.19 起内置**。仅此一点就让 ACM 成为 Linux 上摩擦最小的 ALFA 网卡适配器：无需安装、无需 DKMS、无需维护。
 
-**实测平台**：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia；USB ID `0e8d:7612`；固件 `mt7662_rom_patch.bin` / `mt7662.bin`。Monitor 2.4 / 5 GHz ✅；注入 2.4 GHz 63–83%、5 GHz 76%；AP 2.4 / 5 GHz（80 MHz）✅；WPA3-SAE ✅；VIF（STA+AP、AP+monitor）✅；WPA handshake：注入可用，但未实际执行端到端抓取；active monitor 🟡（可设置，ACK 未验证）；IBSS / mesh 🟡（仅单机验证）；P2P 未测试。（kernel ≥ 4.19 同样无需 DKMS——MediaTek mt76 自 4.19 起内置。）
+**实测平台**：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia（第二轮：2026-11-23 至 2026-12-01）；USB ID `0e8d:7612`；固件 `mt7662_rom_patch.bin` / `mt7662.bin`。Monitor 2.4 / 5 GHz ✅；注入 2.4 GHz 73 %、5 GHz 90 %；5 GHz 80 MHz 的 WPA2 与 WPA3 热点 ✅，2.4 GHz 只有 WPA3 热点连上（手机未连上 WPA2 热点）；STA+AP、STA+monitor ✅；IBSS ❌（可切换模式，未加入网络）；mesh 🟡（单机启动，双机未测）。第一轮：AP+monitor VIF ✅、active monitor 🟡（可设置，ACK 未验证）；P2P 未测试。（kernel ≥ 4.19 同样无需 DKMS——MediaTek mt76 自 4.19 起内置。）
 
 ## 概念：「内核内置」对 MT7612U 意味着什么
 
@@ -58,7 +58,7 @@ mt76x2u 3-1:1.0: ROM patch build: 20141115060606a
 mt76x2u 3-1:1.0: Firmware Version: 0.0.00
 mt76x2u 3-1:1.0: Build: 1
 mt76x2u 3-1:1.0: Build Time: 201507311614____
-mt76x2u 3-1:1.0 wlx00c0cabf874c: renamed from wlan0
+mt76x2u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 出现 `mt76x2u` 行说明驱动认领了你的网卡适配器；固件为 `mt7662.bin` 与 `mt7662_rom_patch.bin`。（如果 `lsusb` 能看到设备但没有 `mt76x2u` 行，运行 `sudo modprobe mt76x2u`。）
@@ -118,7 +118,7 @@ phy0	wlan0		mt76x2u		MediaTek Inc. MT7612U
 sudo aireplay-ng --test wlan0mon
 ```
 
-**预期输出**：`Injection is working!`；实测回应率 2.4 GHz 约 63–83%、5 GHz 约 76%（不一定是 30/30）。在 GX10 或任何由 NetworkManager 提供网络的桌面机上，切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）；hcxdumptool 8.x 无法启动（failed to arm），请改用 airodump-ng + aireplay-ng。若先用这张卡连过 Wi-Fi 再切 monitor，请先重新插拔网卡。
+**预期输出**：`Injection is working!`；第二轮实测回应率 2.4 GHz 为 73 %、5 GHz 为 90 %（不一定是 30/30）。在 GX10 或任何由 NetworkManager 提供网络的桌面机上，切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）；`hcxdumptool` 在网卡刚重插时可以被动捕获；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复。若先用这张卡连过 Wi-Fi 再切 monitor，请先重新插拔网卡。
 
 ## 第 5 步：把它关回去
 

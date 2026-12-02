@@ -12,7 +12,7 @@ keywords: [Raspberry Pi ALFA, Raspberry Pi Wi-Fi adapter, AWUS036ACH Raspberry P
 
 > **Quick Summary**: The Raspberry Pi's onboard Wi-Fi is compact but limited by low-gain PCB antennas and fixed regulatory power limits. Adding an ALFA high-power USB adapter turns your Pi into an enterprise-grade wireless probe, field auditor, or long-range IoT gateway.
 
-> **Test scope**: Yupitek's ALFA compatibility testing was done only on ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17. **Raspberry Pi has not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.13, AX / AXER 6.17), not verified on the hardware. Only test networks you own or are authorized to test.
+> **Test scope**: Yupitek's ALFA compatibility testing was done only on ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17. **Raspberry Pi has not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.14, AX / AXER 6.17), not verified on the hardware. Only test networks you own or are authorized to test.
 
 ## Is This Guide for You?
 
@@ -52,8 +52,8 @@ flowchart TD
 | Model | Chipset | Band | Raspberry Pi OS Driver | Recommended Use Case |
 |---|---|---|---|---|
 | **AWUS036ACM** | MediaTek MT7612U | 2.4G + 5G | ✅ In-tree (`mt76x2u`, kernel 4.19+) | **Top Pick**: In-kernel monitor mode and packet injection with no extra drivers |
-| **AWUS036AXML** | MediaTek MT7921AUN | 2.4G + 5G + 6G | ✅ In-tree (`mt7921u`, Kernel ≥5.18) | **Top Pick**: Wi-Fi 6/6E client / AP links (monitor is weak and injection failed on the GX10 test platform) |
-| **AWUS036ACH** | Realtek RTL8812AU | 2.4G + 5G | ⚠️ DKMS required on kernels older than 6.13 (in-kernel `rtw88_8812au` from 6.13) | High-gain dual-antenna long-range audits |
+| **AWUS036AXML** | MediaTek MT7921AUN | 2.4G + 5G + 6G | ✅ In-tree (`mt7921u`, Kernel ≥5.18) | **Top Pick**: Wi-Fi 6/6E client / AP links (monitor and injection unverified on the GX10 test platform) |
+| **AWUS036ACH** | Realtek RTL8812AU | 2.4G + 5G | ⚠️ DKMS required on kernels older than 6.14 (in-kernel `rtw88_8812au` from 6.14) | High-gain dual-antenna long-range audits |
 | **AWUS036NHA** | Atheros AR9271 | 2.4G | ✅ In-tree (`ath9k_htc`) | Classic 2.4 GHz packet injection |
 
 ---
@@ -75,7 +75,7 @@ sudo apt update && sudo apt install -y wireless-tools iw
 ```
 
 #### For Realtek Adapters (AWUS036ACH / AWUS036ACS):
-Realtek drivers are in-kernel only on newer kernels (ACS / ACH from 6.13, EACS from 6.2); on older kernels install kernel headers and the DKMS driver (the repository below covers RTL8812AU, i.e. AWUS036ACH):
+Realtek drivers are in-kernel only on newer kernels (ACS / ACH from 6.14, EACS from 6.2); on older kernels install kernel headers and the DKMS driver (the repository below covers RTL8812AU, i.e. AWUS036ACH):
 ```bash
 sudo apt update
 sudo apt install -y raspberrypi-kernel-headers build-essential dkms git

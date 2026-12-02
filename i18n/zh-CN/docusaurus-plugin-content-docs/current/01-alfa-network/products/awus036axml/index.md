@@ -2,14 +2,14 @@
 id: alfa-product-awus036axml
 title: ALFA AWUS036AXML——Wi-Fi 6E USB-C（6 GHz）
 sidebar_position: 13
-description: ALFA AWUS036AXML——产品线中唯一的三频 Wi-Fi 6E 网卡适配器。MT7921AUN AXE3000、USB-C、双 5 dBi 天线、蓝牙 5.2 与内置于内核的驱动。6 GHz 与蓝牙已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测；数据包注入在 stock kernel 6.17 未通过。
+description: ALFA AWUS036AXML——三频 Wi-Fi 6E 网卡适配器。MT7921AUN AXE3000、USB-C、双 5 dBi 天线、蓝牙 5.2 与内置于内核的驱动。ASUS GX10 / Ubuntu 24.04 ARM64 的第一轮结果（第二轮待测）——6 GHz 与蓝牙已验证；监听模式与注入在 kernel 6.17 上未验证。
 tags: [alfa, 网卡适配器, mt7921aun, mt7921u, wifi-6e, usb-c, 三频]
 keywords: [AWUS036AXML, Wi-Fi 6E 网卡适配器, 6 GHz, USB-C, AXE3000]
 ---
 
 # ALFA AWUS036AXML——Wi-Fi 6E USB-C（6 GHz）
 
-> **一句话定位（Quick Summary）**：**AWUS036AXML** 是 ALFA 产品线中唯一的 **Wi-Fi 6E** 网卡适配器——一支 **MT7921AUN AXE3000 三频**（2.4/5/**6 GHz**）网卡适配器，配 **USB-C**、双 5 dBi 天线与**蓝牙 5.2**，使用**内置于内核的驱动**（自 5.18 起的 `mt7921u`）。已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测：**6 GHz 可用**（AXML 架设了 ch37 / 6135 MHz 的 WPA3-SAE AP，iPhone 15 Pro 以 802.11ax 连入；这张卡未测试作为 6 GHz 客户端）、蓝牙可用、AP 与 WPA3 可用。**数据包注入在 stock kernel 6.17 未通过**，所以请不要为了 deauth 或 handshake 捕获而选它。仅限在自有或已授权的网络使用。
+> **一句话定位（Quick Summary）**：**AWUS036AXML** 是一款 **Wi-Fi 6E** 网卡适配器——一支 **MT7921AUN AXE3000 三频**（2.4/5/**6 GHz**）网卡适配器，配 **USB-C**、双 5 dBi 天线与**蓝牙 5.2**，使用**内置于内核的驱动**（自 5.18 起的 `mt7921u`）。**第一轮结果；第二轮待测。**第一轮已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测：**6 GHz 可用**（AXML 架设了 ch37 / 6135 MHz 的 WPA3-SAE AP，iPhone 15 Pro 以 802.11ax 连入；这张卡未测试作为 6 GHz 客户端）、蓝牙可用、AP 与 WPA3 可用。**监听模式与数据包注入在 GX10 / kernel 6.17 上未验证。**仅限在自有或已授权的网络使用。
 
 ## 规格总览 (Spec overview)
 
@@ -23,12 +23,12 @@ keywords: [AWUS036AXML, Wi-Fi 6E 网卡适配器, 6 GHz, USB-C, AXE3000]
 | 蓝牙 | BT 5.2（实测可用） |
 | MIMO | 2×2 |
 | Linux 驱动 | `mt7921u`——**自 5.18 起内置于内核** |
-| 监听模式 | ✅ 2.4 + 5 GHz，接收较弱（GX10 实测） |
-| 数据包注入 | ❌ 在 stock kernel 6.17 未通过（kernel 6.16 起的 mac80211 chanctx 回归；并非芯片先天限制） |
+| 监听模式 | 在 GX10 / kernel 6.17 上未验证（monitor 只收到少量帧且没有 beacon） |
+| 数据包注入 | 在 GX10 / kernel 6.17 上未验证 |
 
-## 实测：ASUS GX10 / Ubuntu 24.04 ARM64
+## 实测：ASUS GX10 / Ubuntu 24.04 ARM64——第一轮结果，第二轮待测
 
-**测试环境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`，测试日期 2026-11-16 至 2026-11-19，测试设备为 iPhone 7 Plus（WPA3 与 6 GHz 测试使用 iPhone 15 Pro）。
+**测试环境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。**第一轮结果**（2026-11-16 至 2026-11-20）；第二轮测试（2026-11-23 至 2026-12-01）尚未在 AXML 上进行。测试设备为 iPhone 7 Plus（WPA3 与 6 GHz 测试使用 iPhone 15 Pro）。
 
 | 项目 | 结果 |
 |---|---|
@@ -40,8 +40,8 @@ keywords: [AWUS036AXML, Wi-Fi 6E 网卡适配器, 6 GHz, USB-C, AXE3000]
 
 | 功能 | 2.4 GHz | 5 GHz |
 |---|---|---|
-| Monitor | ✅ 弱 | ✅ 弱 |
-| Injection | ❌ 失败（stock kernel 6.17） | ❌ 失败（stock kernel 6.17） |
+| Monitor | 未验证 | 未验证 |
+| Injection | 未验证 | 未验证 |
 | AP 热点 | ✅ | ✅（80 MHz） |
 
 | 高级功能 | 结果 |
@@ -49,11 +49,11 @@ keywords: [AWUS036AXML, Wi-Fi 6E 网卡适配器, 6 GHz, USB-C, AXE3000]
 | WPA3-SAE（AP 端） | ✅ iPhone 15 Pro 在 2.4 GHz 连入（`sae_pwe=0`、`MFP: yes`）；6 GHz 也成功（见下列）；5 GHz 与 WPA3 客户端未测试 |
 | 6 GHz | ✅ 以 AXML 作为 AP 实测：ch37 / 6135 MHz 的 WPA3-SAE（H2E、`sae_pwe=1`）AP，iPhone 15 Pro 以 802.11ax（HE-NSS 2）加入并取得 IP。办公室没有 6 GHz AP（6 GHz 扫描扫到 0 个 BSS），所以 6 GHz 客户端模式与 6 GHz 监听捕获皆未测试 |
 | 蓝牙 | ✅ 实测：控制器可启动（HCI 5.2），扫描到 31 个 BLE + 1 个经典蓝牙设备，WiFi 与蓝牙可共存 |
-| WPA handshake 捕获 | ❌ 无法进行，注入失败 |
+| WPA handshake 捕获 | 未验证（注入未验证） |
 | VIF | ✅ |
 | Active monitor | 🟡 `iw` 接受设置，ACK 未验证 |
-| IBSS（Ad-hoc） | N/A |
-| Mesh（802.11s） | N/A |
+| IBSS（Ad-hoc） | ❌ `iw` 未列出 |
+| Mesh（802.11s） | ❌ `iw` 未列出 |
 | Wi-Fi Direct（P2P） | 未测试（需第二台设备） |
 
 在你自己的机器上验证：
@@ -68,12 +68,10 @@ iw dev
 完整测试报告：[AWUS036AXML 于 ASUS GX10 / Ubuntu 的实测报告](https://yupitek.com/zh-cn/blog/awus036axml-asus-gx10-ubuntu-test-report/)。
 
 **备注**：
-- 注入：`aireplay-ng --test` 与 deauth 回传 `No Answer` / `No such BSSID available`，因此无法 deauth，也无法捕获 handshake。这并非芯片先天限制：主因是 kernel 6.16 起的 mac80211 chanctx 回归（见[驱动页面](/alfa-network/drivers/mt7921aun/)）。社区以 git／patched 驱动可让 active monitor 与注入工作，但固件仍锁定速率（1/6 Mbps，无法注入 HT/VHT）。我们无法在这里重测 patched 驱动，因为 Secure Boot 拒绝加载未签署的模块。
-- 监听接收比 MT7612U／MT7610U 的卡弱；后续重测中，在 2.4 GHz ch6 与 5 GHz ch36 各捕获 8 秒，只收到 4 与 8 个帧，且没有 beacon。
-- `iw` 在监听模式下回报 TX 功率为 3 dBm；这是回报上的假象。
+- 监听模式与注入：`aireplay-ng --test` 与 deauth 回传 `No Answer` / `No such BSSID available`，后续重测中在 2.4 GHz ch6 与 5 GHz ch36 各捕获 8 秒，只收到 4 与 8 个帧，且没有 beacon。两者在 GX10 / kernel 6.17 上皆未验证；这是本机的观察，并不代表这张卡不能做。
 - AP 测试最好在刚插上卡之后进行；做过监听／注入测试后，beacon 可能弱到手机看不到 SSID，需要重新插拔这张卡。
 - 这个 WiFi + 蓝牙复合设备重新插拔后，WiFi probe 可能卡住；请换一个 USB 端口。
-- 6 GHz 的结果是「MT7921 = Wi-Fi 6」通则的例外；是否称为「6E」取决于行销定义。
+- Wi-Fi 6E：ALFA 规格书将 AXML 列为 Wi-Fi 6/6E 三频；第一轮的 6 GHz AP 实测与此一致。
 - Kali 与 NetHunter：未实机测试。
 
 ## 总览
@@ -147,7 +145,7 @@ iw dev $IF info | grep channel   # confirm you are on 6 GHz
 
 **预期输出**：`AP-ENABLED` 与 `channel 37 (6135 MHz)`。在我们的测试中，iPhone 15 Pro 成功加入（`AP-STA-CONNECTED`、4-way handshake 完成、取得 DHCP 租约），关联频率为 6135 MHz，证明连接确实在 6 GHz 频段。请注意，6 GHz 需要 `sae_pwe=1`（H2E），不同于 2.4 GHz 为了旧款 iPhone 而使用的 `sae_pwe=0`。
 
-### 监听模式（在所测试的 kernel 上仅能接收）
+### 监听模式（在所测试的 kernel 上未验证）
 
 ```bash
 sudo nmcli dev set $IF managed no
@@ -158,7 +156,7 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**预期输出**：2.4 与 5 GHz 收到部分 beacon，帧数比 ACM 少很多（某次重测中几乎收不到）。注入在 stock kernel 6.17 上失败。6 GHz 的监听捕获未测试。
+**预期输出**：在 GX10 / kernel 6.17 上只收到少量帧且没有 beacon，因此监听模式与注入在本机未验证。6 GHz 的监听捕获未测试。
 
 ### 以三频面板天线扩大距离
 
@@ -168,7 +166,7 @@ AXML 原厂的偶极天线已经够用，但[三频面板天线](/alfa-network/p
 
 | 平台 | 支持 | 注意事项 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 已实测（AP、WPA3 AP、6 GHz AP、蓝牙、监听接收） | 无法注入；客户端模式未测试 |
+| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 第一轮已实测（AP、WPA3 AP、6 GHz AP、蓝牙） | 监听与注入未验证；客户端模式未测试 |
 | Ubuntu / Kali（其他版本） | ✅ 内置于内核（kernel 5.18+） | 我们未测试 |
 | NetHunter / Android | 未测试 | 手机上需要 5.18+ 的 kernel |
 | Windows | 我们未测试 | ALFA 官方驱动 |
@@ -181,14 +179,14 @@ AXML 原厂的偶极天线已经够用，但[三频面板天线](/alfa-network/p
 | 完全侦测不到 | Kernel < 5.18，或 USB-C 数据线只能充电 | 升级 kernel；使用支持数据传输的线材 |
 | 缺少 6 GHz 频道 | 未设置法规网域 | `sudo iw reg set <CC>`；重启接口 |
 | 重新插拔后没有 `wlx` 接口 | 复合设备的 WiFi probe 卡住 | 换一个 USB 端口 |
-| 手机看不到 AP 的 SSID（beacon 太弱） | 做过监听／注入测试后卡的状态变差，或 `iw` 显示 TX 功率为 3 dBm | 拔下再插回，然后先启动 AP |
-| 注入／deauth 什么都找不到 | stock kernel 6.17 上的 mac80211 chanctx 回归（并非芯片先天限制） | 注入请改用其他卡 |
+| 手机看不到 AP 的 SSID（beacon 太弱） | 做过监听／注入测试后卡的状态变差，或 `iw` 显示 TX 功率为 3 dBm（第一轮） | 拔下再插回，然后先启动 AP |
+| 注入／deauth 什么都找不到 | 在 GX10 / kernel 6.17 上监听收不到 beacon（未验证） | 请改用注入已验证的卡 |
 | 没有蓝牙 | 未加载 `btusb` | `sudo modprobe btusb` |
 
 ## 相关资源
 
 - [MT7921AUN 驱动页面](/alfa-network/drivers/mt7921aun/)
-- [AWUS036AXM](/alfa-network/products/awus036axm/)——同芯片家族（AXM 上未测试 6 GHz）
+- [AWUS036AXM](/alfa-network/products/awus036axm/)——同一颗芯片，采用 USB-A 接头（第二轮已验证 6 GHz HE20 AP）
 - [APA-M25-6E](/alfa-network/products/apa-m25-6e/)——这张卡搭配的三频面板天线
 - [Jetson 指南](/alfa-network/hardware/jetson/)——6 GHz 空间流使用情境（我们未测试）
 - [网卡适配器比较](/alfa-network/wifi-adapter-comparison/)

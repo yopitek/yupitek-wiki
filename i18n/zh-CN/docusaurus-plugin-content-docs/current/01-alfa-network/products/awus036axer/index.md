@@ -9,7 +9,7 @@ keywords: [AWUS036AXER, rtw89_8852bu, RTL8832BU nano, 10.5g 网卡适配器, 内
 
 # ALFA AWUS036AXER——Wi-Fi 6 Nano（内置天线）
 
-> **一句话定位（Quick Summary）**：**AWUS036AXER** 是 ALFA 的 **10.5 g nano** 机种——与大型 AWUS036AX 采用相同的 **RTL8832BU AX1800** Wi-Fi 6 引擎，但配备**内置天线**与 USB 3.2，插入后几乎与端口齐平、毫不显眼。在 **kernel 6.17 或更新版本**使用内置的 `rtw89_8852bu` 驱动（不需 DKMS）。已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测：监听接收极强（60 秒跳频扫描找到 63 个 AP + 12 个客户端）、2.4 GHz 注入 73%、5 GHz 注入可用、AP、WPA3 AP（仅 AP 端；WPA3 客户端未测试）与端到端 handshake 捕获。仅限在自有或已授权的网络使用。
+> **一句话定位（Quick Summary）**：**AWUS036AXER** 是 ALFA 的 **10.5 g nano** 机种——与大型 AWUS036AX 采用相同的 **RTL8832BU AX1800** Wi-Fi 6 引擎，但配备**内置天线**与 USB 3.2，插入后几乎与端口齐平、毫不显眼。在 **kernel 6.17 或更新版本**使用内置的 `rtw89_8852bu` 驱动（不需 DKMS）。已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测（第二轮）：2.4 与 5 GHz 监听、两频段注入皆 100 %、2.4 GHz 与 5 GHz 80 MHz 的 WPA2 与 WPA3 热点，以及 2.4 GHz Wi-Fi 6（HE）客户端连线（5 GHz HE 客户端未验证）。监听接收极强（60 秒跳频扫描找到 63 个 AP + 12 个客户端）与端到端 handshake 捕获为第一轮结果。仅限在自有或已授权的网络使用。
 
 ## 规格总览 (Spec overview)
 
@@ -17,7 +17,7 @@ keywords: [AWUS036AXER, rtw89_8852bu, RTL8832BU nano, 10.5g 网卡适配器, 内
 |---|---|
 | 芯片 | Realtek RTL8832BU |
 | Wi-Fi 等级 | AX1800（574 + 1201 Mbps） |
-| 接口 | USB 3.2 |
+| 接口 | USB 3.2 Gen 1（ALFA 规格；我们实测未验证 USB 3，见备注） |
 | 频段 | 2.4 + 5 GHz |
 | 天线 | **内置**（无外置 RP-SMA） |
 | 重量 | 10.5 g |
@@ -25,34 +25,36 @@ keywords: [AWUS036AXER, rtw89_8852bu, RTL8832BU nano, 10.5g 网卡适配器, 内
 | MIMO | 2×2 |
 | Linux 驱动 | `rtw89_8852bu`——**kernel ≥ 6.17 内置**；较旧的 kernel（< 6.17）：社区 `rtl8852bu` DKMS |
 | 监听模式 | ✅ 2.4 + 5 GHz（GX10 实测） |
-| 数据包注入 | ✅ 2.4 GHz 73%、5 GHz 可用（GX10 实测） |
+| 数据包注入 | ✅ 2.4 GHz 100 %、5 GHz 100 %（GX10 实测） |
 
 ## 实测：ASUS GX10 / Ubuntu 24.04 ARM64
 
-**测试环境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`，测试日期 2026-11-16 至 2026-11-19，测试设备为 iPhone 7 Plus（WPA3 另用 iPhone 15 Pro）。
+**测试环境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二轮：2026-11-23 至 2026-12-01，测试设备为 iPhone。标注（第一轮）的项目来自第一轮探索测试（2026-11-16 至 2026-11-20），第二轮未重测。
 
 | 项目 | 结果 |
 |---|---|
 | 芯片 | Realtek RTL8832BU（与 AWUS036AX 相同） |
 | USB ID | `0bda:b832` |
 | 内核驱动 | `rtw89_8852bu`（内置于内核） |
-| 固件 | `rtw89/rtw8852b_fw-1.bin`（版本 0.29.29.5） |
+| 固件 | `rtw89/rtw8852b_fw-1.bin` |
 | 是否需要 DKMS | 否（kernel ≥ 6.17 不需要） |
 
 | 功能 | 2.4 GHz | 5 GHz |
 |---|---|---|
-| Monitor | ✅ 强 | ✅ 强 |
-| Injection | ✅ 73% | ✅ 可用（指定 AP 逐台测试） |
-| AP 热点 | ✅（含 802.11n） | ✅（80 MHz） |
+| Monitor | ✅ | ✅ |
+| Injection | ✅ 100 % | ✅ 100 % |
+| AP 热点 | ✅ | ✅（80 MHz） |
+| WPA3-SAE（AP 端） | ✅ | ✅（80 MHz） |
+| Wi-Fi 6（HE）客户端 | ✅ | 未验证 |
 
 | 高级功能 | 结果 |
 |---|---|
-| WPA3-SAE（AP 端） | ✅ iPhone 15 Pro 连入，`sae_pwe=0`，于 2.4 GHz 实测（5 GHz 未测试）；WPA3 客户端未测试 |
-| WPA handshake 捕获 | ✅ 端到端（已转出 `.22000`） |
-| VIF | ✅ STA + AP |
-| Active monitor | N/A（驱动未提供） |
-| IBSS（Ad-hoc） | N/A |
-| Mesh（802.11s） | N/A |
+| WPA3 客户端 | 未测试 |
+| WPA handshake 捕获 | ✅ 端到端（第一轮；第二轮未抓 handshake）——已转出 `.22000` |
+| VIF | ✅ STA + AP、✅ STA + monitor |
+| Active monitor | N/A（驱动未提供）（第一轮） |
+| IBSS（Ad-hoc） | ❌ `iw` 未列出 |
+| Mesh（802.11s） | ❌ `iw` 未列出 |
 | Wi-Fi Direct（P2P） | 未测试（需第二台设备） |
 
 在你自己的机器上验证：
@@ -70,15 +72,17 @@ iw dev
 
 **备注**：
 - 我们这一张卡上没有出现蓝牙接口。
-- 尽管是内置天线，60 秒跳频扫描仍找到 63 个 AP 与 12 个客户端，是这次测试中接收表现最好的结果之一。
-- 请勿运行 `airmon-ng check kill`；`hcxdumptool` 8.x 无法启动（arm 失败）——请改用 `airodump-ng` + `aireplay-ng`。
+- 尽管是内置天线，60 秒跳频扫描仍找到 63 个 AP 与 12 个客户端，是这次测试中接收表现最好的结果之一（第一轮）。
+- 工作温度 0–40 °C；ALFA 规格书只列 Windows——在 Linux 上我们报告的是用内置 `rtw89` 驱动实测的结果。
+- 请勿运行 `airmon-ng check kill`。`hcxdumptool` 在网卡刚重插时可以被动捕获（本次只扫到 2.4 GHz）；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复。
+- USB（AX／AXER）：ALFA 官方规格为 USB 3.2 Gen 1。实测：设备宣告 bcdUSB 2.00，测试经 USB 2.0 OTG 线。USB 3 未验证，重测待排。
 - 6 GHz：不适用。Kali 与 NetHunter：未实机测试。
 
 ## 总览
 
 AXER 沿用 AWUS036AX 的射频，并去掉了体积。它不使用两支外置天线，而是把**内置天线**收进 **10.5 g 的机身**——插进笔记本端口后几乎不凸出。你保有 Wi-Fi 6 速度、WPA3 与 2×2 MIMO；代价是失去用外置天线延伸距离的途径，以及升级天线的选项。
 
-对于坐在阶梯教室里的学生，它是一支很适合日常随身携带的 Wi-Fi 6 网卡适配器；在我们的测试中，它在 kernel 6.17+ 上也能做监听模式与注入（注入成功率低于 AWUS036AX：2.4 GHz 为 73% 对 96%）。
+对于坐在阶梯教室里的学生，它是一支很适合日常随身携带的 Wi-Fi 6 网卡适配器；在我们的测试中，它在 kernel 6.17+ 上也能做监听模式与注入（第二轮两频段注入皆 100 %，与 AWUS036AX 相同）。
 
 ## 安装与驱动
 
@@ -128,7 +132,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**预期输出**：`Injection is working!`（2.4 GHz 实测为 73%）。在 5 GHz 请用 `sudo aireplay-ng --test -a <AP-BSSID> $IF` 对指定 AP 测试，实测会显示 `Injection is working!`。
+**预期输出**：`Injection is working!`（第二轮实测 2.4 与 5 GHz 皆为 30/30 = 100 %）。在 5 GHz 请用 `sudo aireplay-ng --test -a <AP-BSSID> $IF` 对指定 AP 测试，实测会显示 `Injection is working!`。
 
 ## 兼容性
 
@@ -156,5 +160,5 @@ sudo aireplay-ng --test $IF
 
 - [RTL8832BU 驱动页面](/alfa-network/drivers/rtl8832bu/)
 - [AWUS036AX](/alfa-network/products/awus036ax/)——相同引擎、外置天线、注入成功率更高
-- [AWUS036AXM](/alfa-network/products/awus036axm/)——采用 MediaTek 芯片的 Wi-Fi 6 款（实测内核下无法注入；蓝牙未测试）
+- [AWUS036AXM](/alfa-network/products/awus036axm/)——采用 MediaTek 芯片的 Wi-Fi 6E 款（在实测内核上监听与注入未验证；蓝牙 5.2 已测试）
 - [网卡适配器比较](/alfa-network/wifi-adapter-comparison/)

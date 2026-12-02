@@ -9,7 +9,7 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 蓝牙网卡适配器, na
 
 # ALFA AWUS036EACS——Nano WiFi + 蓝牙组合
 
-> **一句话定位（Quick Summary）**：**AWUS036EACS** 是 ALFA 的 **nano WiFi + 蓝牙组合**——一支 **RTL8821CU AC600** 双频 dongle，集成 **BT 4.2**。在 **kernel 6.2 或更新版本**由内置的 `rtw88_8821cu` 驱动支持；在我们的 ASUS GX10 / Ubuntu 24.04 ARM64 测试中，监听模式、双频 100% 的数据包注入、AP、WPA3 AP（2.4 GHz，仅 AP 端）、端到端 handshake 捕获与蓝牙皆可用。Windows 上即插即用是原厂的说法，我们未测试。仅限在自有或已授权的网络使用。
+> **一句话定位（Quick Summary）**：**AWUS036EACS** 是 ALFA 的 **nano WiFi + 蓝牙组合**——一支 **RTL8821CU AC600** 双频 dongle，集成 **BT 4.2**。在 **kernel 6.2 或更新版本**由内置的 `rtw88_8821cu` 驱动支持；在我们的 ASUS GX10 / Ubuntu 24.04 ARM64 测试中，监听模式、双频 100 % 的数据包注入、2.4 GHz HT20 与 5 GHz 80 MHz 的 WPA2 与 WPA3 热点，以及蓝牙 4.2 皆可用（第二轮）；端到端 handshake 捕获于第一轮通过。Windows 上即插即用是原厂的说法，我们未测试。仅限在自有或已授权的网络使用。
 
 ## 规格总览 (Spec overview)
 
@@ -28,7 +28,7 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 蓝牙网卡适配器, na
 
 ## 实测：ASUS GX10 / Ubuntu 24.04 ARM64
 
-**测试环境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`，测试日期 2026-11-16 至 2026-11-19，测试设备为 iPhone 7 Plus（WPA3 另用 iPhone 15 Pro）。
+**测试环境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二轮：2026-11-23 至 2026-12-01，测试设备为 iPhone。标注（第一轮）的项目来自第一轮探索测试（2026-11-16 至 2026-11-20），第二轮未重测。
 
 | 项目 | 结果 |
 |---|---|
@@ -42,18 +42,18 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 蓝牙网卡适配器, na
 |---|---|---|
 | Monitor | ✅ | ✅ |
 | Injection | ✅ 100% | ✅ 100% |
-| AP 热点 | ✅ | ✅（802.11a、20 MHz 实测；VHT80 未测） |
-| WPA3-SAE（AP 端） | ✅ | 未测试 |
+| AP 热点 | ✅（HT20） | ✅（80 MHz，ch149） |
+| WPA3-SAE（AP 端） | ✅ | ✅（80 MHz） |
 
 | 高级功能 | 结果 |
 |---|---|
-| WPA handshake 捕获 | ✅ 端到端（deauth 收到 79 个 ACK，已转出 `.22000`） |
-| VIF | 🟡 被动 monitor VIF 可与 station 在同一频道并存（software monitor）；驱动未声明接口组合 |
-| Active monitor | ❌ `Operation not supported (-95)` |
-| IBSS（Ad-hoc） | ❌ `iw` 有列出但加入失败 |
-| Mesh（802.11s） | ❌ `-95` |
-| Wi-Fi Direct（P2P） | ❌ `-95` |
-| 蓝牙 | ✅ 可用：固件可加载、控制器可启动，BR/EDR 与 LE 扫描皆扫到设备；WiFi 与蓝牙可共存（WiFi 连接时 BR/EDR 扫描正常；同时段的 LE 扫描扫到 0 台） |
+| WPA handshake 捕获 | ✅ 端到端（第一轮；第二轮未抓 handshake）——deauth 收到 79 个 ACK，已转出 `.22000` |
+| VIF | ✅ STA + monitor（50 个数据包、ping 3/3）；❌ STA + AP（`interface combinations are not supported`） |
+| Active monitor | ❌ `Operation not supported (-95)`（第一轮） |
+| IBSS（Ad-hoc） | ❌ `-95` |
+| Mesh（802.11s） | ❌ `iw` 未列出 |
+| Wi-Fi Direct（P2P） | ❌ `-95`（第一轮） |
+| 蓝牙 | ✅ 蓝牙 4.2（HCI version 8；名称字符串 `RTK_BT_4.1` 不代表版本）。第一轮细节：固件可加载、控制器可启动，BR/EDR 与 LE 扫描皆扫到设备；WiFi 与蓝牙可共存（WiFi 连接时 BR/EDR 扫描正常；同时段的 LE 扫描扫到 0 台） |
 
 在你自己的机器上验证：
 
@@ -70,7 +70,8 @@ bluetoothctl list
 **备注**：
 - 复合设备：重新插拔后，WiFi 功能的 probe 可能卡住，不会出现 `wlx` 接口。请换一个 USB 端口。
 - 反复切换模式后，WiFi 这一侧可能停摆（RX 收不到数据包，`ip link set up` 回 `Operation already in progress`）。请拔下再插回（最好换一个端口），并在插上后第一件事就运行下一项测试。
-- 请勿运行 `airmon-ng check kill`；`hcxdumptool` 8.x 在 5 GHz 无法启动（arm 失败；后续重测时 2.4 GHz 可以启动）——请改用 `airodump-ng` + `aireplay-ng`。
+- 请勿运行 `airmon-ng check kill`。第二轮未在 EACS 上跑 `hcxdumptool`（第一轮在 2.4 GHz 可以启动、5 GHz 不行）；第二轮在其他网卡上证实刚重插时可以被动捕获。
+- 实测 USB 连接：480M（EACS 本身是 USB 2.0 设备）。
 - 5 GHz 注入前请先运行 `sudo iw reg set US`，测完再还原你原本的区域设置。
 - 6 GHz：不适用。Kali 与 NetHunter：未实机测试。
 

@@ -9,7 +9,7 @@ keywords: [RTL8821CU 驱动, AWUS036EACS, rtw88_8821cu, rtl8821cu Linux, AC600 �
 
 # RTL8821CU 驱动指南（AWUS036EACS）
 
-> **一句话定位（One-liner）**：**Realtek RTL8821CU** 是纳米 **AWUS036EACS** 内部的 WiFi 5 + 蓝牙 4.2 组合芯片组。**kernel ≥ 6.2 起，内核内置 `rtw88_8821cu` 驱动**，插上即用；在 ASUS GX10（Ubuntu 24.04、kernel 6.17.0-1014-nvidia）上实测监听模式、两频注入、AP、WPA3 与蓝牙都可用。只有旧内核（< 6.2）才需要社区驱动。
+> **一句话定位（One-liner）**：**Realtek RTL8821CU** 是纳米 **AWUS036EACS** 内部的 WiFi 5 + 蓝牙 4.2 组合芯片组。**kernel ≥ 6.2 起，内核内置 `rtw88_8821cu` 驱动**，插上即用；在 ASUS GX10（Ubuntu 24.04、kernel 6.17.0-1014-nvidia，第二轮：2026-11-23 至 2026-12-01）上实测监听模式、两频注入、AP、WPA3 与蓝牙都可用。只有旧内核（< 6.2）才需要社区驱动。
 
 ## 内核内置驱动（kernel ≥ 6.2）
 
@@ -18,14 +18,14 @@ keywords: [RTL8821CU 驱动, AWUS036EACS, rtw88_8821cu, rtl8821cu Linux, AC600 �
 | USB ID | `0bda:c820` |
 | 驱动 | `rtw88_8821cu`（内核内置，免安装、免 DKMS） |
 | 固件 | 24.11.0（H2C version 12） |
-| Monitor 2.4 GHz / 5 GHz | ✅ / ✅（强） |
-| 注入 2.4 GHz / 5 GHz | ✅ 100% / ✅ 100%（deauth 实测收到 79 ACKs） |
-| AP 2.4 GHz / 5 GHz | ✅ / ✅（5 GHz 为 802.11a、20 MHz 实测；VHT80 未测） |
-| WPA3-SAE（AP 端） | ✅（2.4 GHz 实测） |
-| WPA handshake 抓取 | ✅ 端到端（`.22000`） |
-| VIF | 🟡 被动 monitor 可与 managed 在同一信道并存；不支持独立的双 VIF |
-| 蓝牙 | ✅ 实测可用 |
-| IBSS / Mesh / Active monitor / P2P | 均不支持（Mesh、Active monitor、P2P 回 `-95`） |
+| Monitor 2.4 GHz / 5 GHz | ✅ / ✅ |
+| 注入 2.4 GHz / 5 GHz | ✅ 100% / ✅ 100% |
+| AP 2.4 GHz / 5 GHz | ✅ HT20 / ✅ 80 MHz（WPA2 与 WPA3） |
+| WPA3-SAE（AP 端） | ✅（2.4 + 5 GHz） |
+| WPA handshake 抓取 | ✅ 端到端（第一轮；第二轮未抓 handshake）——deauth 实测收到 79 ACKs，`.22000` |
+| VIF | ✅ STA + monitor；❌ STA + AP（`interface combinations are not supported`） |
+| 蓝牙 | ✅ 蓝牙 4.2 |
+| IBSS / Mesh / Active monitor / P2P | 均不支持（IBSS 回 `-95`、Mesh `iw` 未列出；Active monitor、P2P 回 `-95`（第一轮）） |
 
 确认方法：
 
@@ -111,7 +111,7 @@ sudo aireplay-ng --test $IF
 
 切勿执行 `airmon-ng check kill`（会关闭 NetworkManager）。
 
-**预期输出**：managed 模式可连接；注入测试在 2.4 / 5 GHz 实测均为 `30/30`（内置驱动）。旧内核上的社区驱动，注入结果则不保证。`hcxdumptool` 8.x 在 EACS 上 2.4 GHz 可启动、5 GHz failed to arm，请改用 airodump-ng + aireplay-ng。
+**预期输出**：managed 模式可连接；注入测试在 2.4 / 5 GHz 实测均为 `30/30`（内置驱动）。旧内核上的社区驱动，注入结果则不保证。第二轮未在 EACS 上跑 `hcxdumptool`（第一轮在 2.4 GHz 可启动、5 GHz 不行）；第二轮在其他网卡上证实刚重插时可以被动捕获。
 
 ## 推荐路径
 

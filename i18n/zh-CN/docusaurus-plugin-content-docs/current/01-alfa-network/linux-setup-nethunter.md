@@ -17,7 +17,7 @@ keywords: [NetHunter ALFA, Android OTG 无线网卡, AWUS036ACM NetHunter, Kali 
 
 NetHunter 是运行在 Android 设备 **chroot** 中的 Kali Linux。真正干活的是手机的内核——而手机内核*不是* Ubuntu 内核：
 
-1. **内核内置驱动**：受主线 Linux 支持的芯片组在手机内核够新时通常能用：MT7612U（ACM）与 MT7610U（ACHM）自 4.19，MT7921AUN(N)（AXM / AXML）自 5.18，RTL8821CU（EACS）自 6.2，RTL8812AU（ACH）与 RTL8811AU（ACS）自 6.13，RTL8832BU（AX / AXER）自 6.17。特定 NetHunter 内核镜像是否包含这些驱动因手机而异，我们未实测。
+1. **内核内置驱动**：受主线 Linux 支持的芯片组在手机内核够新时通常能用：MT7612U（ACM）与 MT7610U（ACHM）自 4.19，MT7921AUN（AXM / AXML）自 5.18，RTL8821CU（EACS）自 6.2，RTL8812AU（ACH）与 RTL8811AU（ACS）自 6.14，RTL8832BU（AX / AXER）自 6.17。特定 NetHunter 内核镜像是否包含这些驱动因手机而异，我们未实测。
 2. **DKMS 驱动**：仅当手机内核低于上述 Realtek 内置版本时才需要；在 Android chroot 内编译 Realtek DKMS 驱动很痛苦——手机内核很少提供构建所需的头文件和工具链。RTL8812AU 在部分设备上*可以*工作，但请把它当作一个项目，而不是一个设置步骤。
 
 > **注意**：Kali/NetHunter 未实机测试，版本判断依 kernel 版本。
@@ -43,7 +43,7 @@ sequenceDiagram
 - [ ] 已 root 且安装了 **Kali NetHunter** 的 Android 手机（官方 NetHunter 镜像，或已 root 设备上的 **NetHunter Store** 应用）
 - [ ] OTG 线缆（USB-C 或 micro-USB，取决于你的手机）——高功率网卡适配器最好带外接供电
 - [ ] 内核内置芯片组的 ALFA 网卡适配器：**AWUS036ACM / AWUS036ACHM / AWUS036AXM / AWUS036AXML**
-- [ ] 内核足够新以支持你的芯片组的手机（ACM / ACHM 需 4.19+，MT7921AUN 型号需 5.18+；Realtek 型号 EACS 需 6.2+、ACH / ACS 需 6.13+、AX / AXER 需 6.17+，否则要 DKMS）
+- [ ] 内核足够新以支持你的芯片组的手机（ACM / ACHM 需 4.19+，MT7921AUN 型号需 5.18+；Realtek 型号 EACS 需 6.2+、ACH / ACS 需 6.14+、AX / AXER 需 6.17+，否则要 DKMS）
 
 ## 第 1 步：检查你的内核
 
@@ -109,7 +109,7 @@ iwconfig
 aireplay-ng --test wlan0mon
 ```
 
-**预期输出**：`30/30: 100%` 和 `Injection is working!`（我们未在 Android 上实测）。MT7921 系列（AWUS036AXM / AXML）在我们的桌面测试中，于 stock kernel 6.17 注入失败，因此使用这两款时不要指望此步骤能通过。
+**预期输出**：`30/30: 100%` 和 `Injection is working!`（我们未在 Android 上实测）。MT7921 系列（AWUS036AXM / AXML）的监听模式与注入在 GX10 / kernel 6.17 上未验证（桌面测试），因此使用这两款时不要指望此步骤。
 
 ## Realtek 芯片组怎么办？
 
