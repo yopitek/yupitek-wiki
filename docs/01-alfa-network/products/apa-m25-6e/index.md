@@ -9,7 +9,7 @@ keywords: [APA-M25-6E, tri-band panel antenna, 6 GHz antenna, Wi-Fi 6E antenna]
 
 # ALFA APA-M25-6E — Tri-Band Panel Antenna (Wi-Fi 6E Ready)
 
-> **Quick Summary**: The **APA-M25-6E** is a **directional panel antenna (up to 10 dBi)** that covers **2.4, 5 and 6 GHz** — the Wi-Fi 6E version of the classic APA-M25. If your adapter has a 6 GHz radio (the [AWUS036AXML](/alfa-network/products/awus036axml/)), this is the antenna that lets it actually reach across a campus.
+> **Quick Summary**: The **APA-M25-6E** is a **directional panel antenna (up to 10 dBi)** that covers **2.4, 5 and 6 GHz** — the Wi-Fi 6E version of the classic APA-M25. If your adapter has a 6 GHz radio (the [AWUS036AXM](/alfa-network/products/awus036axm/) and the [AWUS036AXML](/alfa-network/products/awus036axml/) both do), this is the antenna that lets it actually reach across a campus.
 
 ## Specifications Overview (Spec overview)
 
@@ -96,7 +96,7 @@ The `6135 MHz` line proves you are on the **6 GHz band** — the whole point of 
 
 | Symptom | Diagnosis | Fix |
 |---|---|---|
-| No 6 GHz channels in `iwlist wlan0 freq` | Regulatory domain or driver/band mismatch — not the antenna | `sudo iw reg set <CC>`; verify the adapter is the AXML |
+| No 6 GHz channels in `iwlist wlan0 freq` | Regulatory domain or driver/band mismatch — not the antenna | `sudo iw reg set <CC>`; verify the adapter is a 6 GHz model (AXM or AXML) |
 | Link signal good but slow | Panel aimed at wrong lobe / polarization mismatch | Re-aim; flip the panel 90° and compare signal |
 | Signal worse than stock dipole | Panel pointing 180° off | Pan slowly through 360° while watching `signal` |
 | Connector feels loose | PR-SMA/RP-SMA mismatch with third-party gear | Only pair PR-SMA with RP-SMA; use a proper pigtail otherwise |

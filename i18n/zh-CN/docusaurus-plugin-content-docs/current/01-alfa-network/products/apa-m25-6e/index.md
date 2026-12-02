@@ -9,7 +9,7 @@ keywords: [APA-M25-6E, 三频面板天线, 6 GHz 天线, Wi-Fi 6E 天线]
 
 # ALFA APA-M25-6E——三频面板天线（支持 Wi-Fi 6E）
 
-> **一句话定位（One-liner）**：**APA-M25-6E** 是一款覆盖 **2.4、5 和 6 GHz** 的 **定向面板天线（最高 10 dBi）**——经典 APA-M25 的 Wi-Fi 6E 版本。如果你的网卡适配器有 6 GHz 无线电（[AWUS036AXML](/alfa-network/products/awus036axml/)），这块天线就是让它真正跨校园覆盖的东西。
+> **一句话定位（One-liner）**：**APA-M25-6E** 是一款覆盖 **2.4、5 和 6 GHz** 的 **定向面板天线（最高 10 dBi）**——经典 APA-M25 的 Wi-Fi 6E 版本。如果你的网卡适配器有 6 GHz 无线电（[AWUS036AXM](/alfa-network/products/awus036axm/) 与 [AWUS036AXML](/alfa-network/products/awus036axml/) 都有），这块天线就是让它真正跨校园覆盖的东西。
 
 ## 规格总览（Spec overview）
 
@@ -96,7 +96,7 @@ channel 37 (6135 MHz)
 
 | 症状 | 诊断 | 修复 |
 |---|---|---|
-| `iwlist wlan0 freq` 中没有 6 GHz 信道 | 法规域或驱动/频段不匹配——不是天线问题 | `sudo iw reg set <CC>`；确认网卡适配器是 AXML |
+| `iwlist wlan0 freq` 中没有 6 GHz 信道 | 法规域或驱动/频段不匹配——不是天线问题 | `sudo iw reg set <CC>`；确认网卡适配器是 6 GHz 机型（AXM 或 AXML） |
 | 链路信号好但慢 | 面板瞄准了错误的波瓣 / 极化不匹配 | 重新瞄准；把面板翻转 90° 比较信号 |
 | 信号比原厂偶极子差 | 面板指向偏了 180° | 观察 `signal` 的同时缓慢扫过 360° |
 | 接口感觉松 | 与第三方设备 PR-SMA/RP-SMA 不匹配 | 只把 PR-SMA 与 RP-SMA 配对；否则使用合适的转接引线 |
