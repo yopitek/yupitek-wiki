@@ -12,7 +12,7 @@ keywords: [Unitree ALFA, 宇树 机器狗 无线网卡, Go2 遥测, AWUS036AXML 
 
 > **一句话定位**：Unitree 机器狗（Go2、B2、A1）机载的是 NVIDIA Jetson，但随附的内置 Wi-Fi 天线很弱。装上一支搭配外置天线的 ALFA 无线网卡，能把机器人的无线控制链接范围，从「只能跟着你在房间里走」变成「在场地另一端也能稳定指挥它」。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**Unitree 机器人尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.13、AX／AXER 6.17）推断，并非在该硬件上验证。机器人上的实际距离与延迟都未测量。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**Unitree 机器人尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。机器人上的实际距离与延迟都未测量。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 
@@ -36,7 +36,7 @@ keywords: [Unitree ALFA, 宇树 机器狗 无线网卡, Go2 遥测, AWUS036AXML 
 
 1. **优先用 5 GHz 频段**：机器人上的 2.4 GHz 频段很容易被马达与其他设备干扰，能避开就避开。
 2. **外置天线位置很重要**：无线网卡的外置天线效果比机器人机壳上任何内置天线都好，而且你可以把它摆在金属机壳上方、信号不会被屏蔽的位置。
-3. **依需求选网卡**：入门选 [AWUS036ACM](/alfa-network/products/awus036acm/)（兼容性最广）；想要 Wi-Fi 6 可选 [AWUS036AXM](/alfa-network/products/awus036axm/)（蓝牙未实测；实测蓝牙可用的是 AXML）；想要 6 GHz 频段选 [AWUS036AXML](/alfa-network/products/awus036axml/)。
+3. **依需求选网卡**：入门选 [AWUS036ACM](/alfa-network/products/awus036acm/)（兼容性最广）；想要 Wi-Fi 6E 加蓝牙可选 [AWUS036AXM](/alfa-network/products/awus036axm/)（GX10 第二轮实测 6 GHz HE20 AP 与蓝牙 5.2 可用）；想要 6 GHz 频段也可选 [AWUS036AXML](/alfa-network/products/awus036axml/)。
 
 > 📘 **名词小教室**
 > - **遥测（Telemetry）**：机器人把自己身上的传感器数据（影像、位置、姿态等）即时回传给你的过程，方便你在远程掌握机器人的状态。
@@ -173,14 +173,14 @@ iperf3 -c <机器人IP> -u -b 100M -t 10
 
 ### Q5：连接量测时出现高延迟的尖峰值？
 - **原因**：目前使用的信道壅塞，附近有其他设备在抢同一个信道。
-- **解决方法**：挑一个比较干净的 5 GHz 信道测试；如果你的接入点支持，也可以考虑改用 6 GHz 频段（需搭配 AWUS036AXML）。
+- **解决方法**：挑一个比较干净的 5 GHz 信道测试；如果你的接入点支持，也可以考虑改用 6 GHz 频段（需搭配 AWUS036AXML 或 AWUS036AXM）。
 
 ---
 
 ## 参考数据与延伸阅读
 
 - [ALFA 无线网卡在 NVIDIA Jetson 上（Orin Nano / NX）](/alfa-network/hardware/jetson/)——同样的内核版本判断逻辑，内容更深入
-- [AWUS036AXM 产品页面](/alfa-network/products/awus036axm/)——适合机器人控制链接的 Wi-Fi 6 机型（蓝牙未实测）
+- [AWUS036AXM 产品页面](/alfa-network/products/awus036axm/)——适合机器人控制链接的 Wi-Fi 6E 机型（含蓝牙 5.2，GX10 第二轮实测）
 - [ALFA 无线网卡在 Ubuntu 上的完整设置指南](/alfa-network/linux-setup-ubuntu/)——驱动安装细节
 - [词汇表](/getting-started/glossary)——遥测、EMI 等名词的完整解释
 - MediaTek MT76 系列驱动（社区维护，含 DKMS）：https://github.com/morrownr/mt76

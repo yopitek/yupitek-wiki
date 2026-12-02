@@ -13,7 +13,7 @@ keywords: [MT7612U 驅動程式, AWUS036ACM, mt76x2u, Linux 監聽模式]
 
 ## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
 
-測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（2026-11-16～11-19）。AWUS036ACM（USB ID `0e8d:7612`）由內建的 `mt76x2u` 驅動，插上即可用，不需 DKMS。實測：monitor 2.4G / 5G ✅；injection 2.4G 63–83%、5G 76%；AP 2.4G / 5G（80 MHz）✅；WPA3-SAE ✅；VIF（STA+AP、AP+monitor）✅；WPA handshake：注入可用，但未實際執行端到端擷取；active monitor 🟡（可設定，ACK 未驗證）；IBSS / mesh 🟡（僅單機驗證）；P2P 未測試（需第二台設備）。
+測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。AWUS036ACM（USB ID `0e8d:7612`）由內建的 `mt76x2u` 驅動，插上即可用，不需 DKMS。實測：monitor 2.4G / 5G ✅；injection 2.4G 73%、5G 90%；AP 5G（80 MHz）✅（WPA2 與 WPA3）；2.4G 只有 WPA3 AP 連上（手機沒有連上 WPA2 AP）；STA+AP（同頻道）、STA+monitor ✅；IBSS ❌（可切換模式，但沒有加入網路）；mesh 🟡（單機啟動，雙機未測試）；AP+monitor VIF ✅、active monitor 🟡（可設定，ACK 未驗證）、handshake 端到端（皆為第一輪；第二輪未擷取 handshake）；P2P 未測試（需第二台設備）。
 
 ## 概念：「內建於核心」對 MT7612U 意味著什麼
 
@@ -60,7 +60,7 @@ mt76x2u 3-1:1.0: ROM patch build: 20141115060606a
 mt76x2u 3-1:1.0: Firmware Version: 0.0.00
 mt76x2u 3-1:1.0: Build: 1
 mt76x2u 3-1:1.0: Build Time: 201507311614____
-mt76x2u 3-1:1.0 wlx00c0cabf874c: renamed from wlan0
+mt76x2u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 出現 `mt76x2u` 的行代表驅動程式認領了你的無線網路卡；韌體為 `mt7662.bin` 與 `mt7662_rom_patch.bin`。（如果 `lsusb` 看得到裝置但沒有 `mt76x2u` 行，執行 `sudo modprobe mt76x2u`。）
@@ -122,7 +122,7 @@ phy0	wlan0		mt76x2u		MediaTek Inc. MT7612U
 sudo aireplay-ng --test wlan0mon
 ```
 
-**預期輸出**：`Injection is working!`；本機實測 2.4G 定向回應率 63–83%、5G 76%（依環境而異）。5G 注入前先 `sudo iw reg set US`，測完還原。
+**預期輸出**：`Injection is working!`；第二輪本機實測 2.4G 為 73%、5G 為 90%（依頻道與距離而異）。5G 注入前先 `sudo iw reg set US`，測完還原。
 
 ## 步驟 5：把它關掉
 

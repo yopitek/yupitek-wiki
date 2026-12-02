@@ -2,39 +2,39 @@
 id: alfa-driver-mt7921aun
 title: MT7921AUN 驱动指南（AWUS036AXM / AWUS036AXML）
 sidebar_position: 3
-description: MT7921AUN 芯片组深度解析——AWUS036AXM 与 AWUS036AXML（Wi-Fi 6E）背后的内核内置 mt7921u 驱动，含内核要求、监听模式、蓝牙，以及 stock kernel 6.17 上数据包注入未通过的说明。
+description: MT7921AUN 芯片组深度解析——AWUS036AXM 与 AWUS036AXML（Wi-Fi 6E）背后的内核内置 mt7921u 驱动，含内核要求、6 GHz、蓝牙，以及监听模式与数据包注入在 kernel 6.17 上未验证的说明。
 tags: [alfa, 驱动程序, mt7921aun, wifi-6e, 蓝牙, 内核]
 keywords: [MT7921AUN 驱动, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036AXM]
 ---
 
 # MT7921AUN 驱动指南（AWUS036AXM / AWUS036AXML）
 
-> **一句话定位（One-liner）**：**MediaTek MT7921AU / MT7921AUN** 驱动 **AWUS036AXM**（MT7921AU，AX3000）和 **AWUS036AXML**（MT7921AUN，带 6 GHz 的 AXE3000）；两者同为 `mt7921u` 驱动。它的 `mt7921u` 驱动**自内核 5.18 起进入主线**——是备受喜爱的 MT7612U 的现代继任者，也是本产品线在 Linux 上通往 6 GHz 的路径（实测 AXML 可运作于 6 GHz，AXM 同芯片但未单独实测）。**注意：在 stock kernel 6.17 上，数据包注入测试未通过**——详见下方「数据包注入未通过」一节。
+> **一句话定位（One-liner）**：**MediaTek MT7921AUN** 驱动 **AWUS036AXM** 与 **AWUS036AXML**（两者都是 Wi-Fi 6E 三频 AXE3000）；两者同为 `mt7921u` 驱动。它的 `mt7921u` 驱动**自内核 5.18 起进入主线**——是备受喜爱的 MT7612U 的现代继任者，也是本产品线在 Linux 上通往 6 GHz 的路径（AXM 于第二轮、AXML 于第一轮实测 6 GHz AP 可运作）。**注意：监听模式与数据包注入在 GX10 / kernel 6.17 上未验证**——详见下方说明。
 
-## 实测摘要与数据包注入未通过
+## 实测摘要：监听与注入在 GX10 / kernel 6.17 上未验证
 
-**实测平台**：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia；USB ID `0e8d:7961`。
+**实测平台**：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia；USB ID `0e8d:7961`。AXM：第二轮（2026-11-23 至 2026-12-01）。AXML：第一轮结果（2026-11-16 至 2026-11-20）；第二轮待测。
 
 | 项目 | AXM / AXML 实测 |
 |---|---|
-| Monitor 2.4 GHz / 5 GHz | ✅（接收较弱） / ✅（接收较弱） |
-| 注入 2.4 GHz / 5 GHz | 未通过（stock kernel 6.17，固件限制） |
-| AP 2.4 GHz / 5 GHz | ✅ / ✅（80 MHz） |
-| WPA3-SAE（AP 端） | AXM ✅（2.4 GHz）；AXML ✅（2.4 + 6 GHz） |
-| VIF | ✅ |
-| WPA handshake 抓取 | ❌（注入未通过，无法 deauth） |
-| IBSS / Mesh | N/A；Active monitor 🟡；P2P 未测试 |
-| 6 GHz | AXML ✅ 实测（6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 连上）；AXM 推测同样可用，未测试 |
-| 蓝牙 | AXML ✅ 实测可用（控制器 UP、扫到 31 个 BLE + 1 个经典蓝牙设备，Wi-Fi 与蓝牙可共存）；AXM 未测试 |
+| Monitor 2.4 GHz / 5 GHz | 在 GX10 / kernel 6.17 上未验证（monitor 收得到帧，但收不到 beacon） |
+| 注入 2.4 GHz / 5 GHz | 在 GX10 / kernel 6.17 上未验证（monitor 收不到 beacon，测试无法开始） |
+| AP 2.4 GHz / 5 GHz | ✅ / ✅（80 MHz）；AXM 2.4 GHz 为 HT20 |
+| WPA3-SAE（AP 端） | AXM ✅（2.4 + 5 + 6 GHz；**只有 6 GHz HE20 证实 WPA3 + Wi-Fi 6（HE）**，2.4 与 5 GHz 手机为 HT／VHT 速率）；AXML ✅（2.4 + 6 GHz，第一轮） |
+| VIF | AXM ✅ STA + AP；AXML ✅（第一轮） |
+| WPA handshake 抓取 | 未验证（注入未验证） |
+| IBSS / Mesh | ❌ `iw` 未列出；Active monitor 🟡（第一轮）；P2P 未测试 |
+| 6 GHz | AXM ✅（第二轮：HE20 + WPA3，iPhone 15 Pro HE-MCS 11、2 串流；6 GHz 80 MHz 时 AP 可启动、手机客户端未验证；不宣称 160 MHz）；AXML ✅（第一轮：6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 连上） |
+| 蓝牙 | AXM ✅ 蓝牙 5.2（第二轮：HCI version 11，WiFi 与蓝牙可共存）；AXML ✅（第一轮：控制器 UP、扫到 31 个 BLE + 1 个经典蓝牙设备，Wi-Fi 与蓝牙可共存） |
 
-**注入为何未通过**：`aireplay-ng --test` 回 `No Answer` / `Found 0 APs`。原因是 mt7921 以固件「sniffer 模式」实现 monitor，其接收行为不可靠（送出数据包后收不到 AP 的回应），再加上 kernel 6.16+ mac80211 chanctx 回归；**并非芯片先天限制**。社区在同型号上以 git / patched 驱动可让 active-monitor + 注入运作，但固件仍锁定速率。因此 AXM / AXML 在本平台不适合 deauth、handshake 抓取等注入用途；monitor 模式下 `iw` 回报 txpower 3 dBm 且无法调高；但 AP 模式下手机仍可连上（实际有发射）。若 AP beacon 弱到手机看不到 SSID，拔插网卡可重置功率。
+**监听与注入**：在本机，MT7921 的卡在监听模式收得到帧但**收不到 beacon**，因此 `aireplay-ng --test` 无法开始，`hcxdumptool` 也是 0 个 beacon。所以 AXM 与 AXML 的监听模式、注入、deauth 与 WPA handshake 抓取**在 GX10 / kernel 6.17 上皆未验证**。这是本机在此内核与固件下的观察，并不代表这两张卡不能做监听或注入。监听模式后 `iw` 回报 txpower 3 dBm（第一轮）；若 AP 的 beacon 弱到手机看不到 SSID，请重新插拔网卡。不宣称发射功率。若现在就需要注入／handshake，请改用注入已验证的卡——ACM、ACHM、ACH、ACS、EACS、AX 或 AXER。
 
 ## 概念：MT7921AUN 给你带来什么
 
-这是 ALFA 产品线中 MediaTek 最新的无线电，一款 **2×2:2 802.11ax** 设计，同一适配器上还包含**蓝牙**（AXML 已实测；AXM 未测试）。对 Linux 用户有三件事很重要：
+这是 ALFA 产品线中 MediaTek 最新的无线电，一款 **2×2:2 802.11ax** 设计，同一适配器上还包含**蓝牙 5.2**（AXM 与 AXML 皆已实测）。对 Linux 用户有三件事很重要：
 
 1. **内核内置驱动**（`drivers/net/wireless/mediatek/mt76/mt7921/`），自 **Linux 5.18** 起——无需 DKMS、无需编译。
-2. **Wi-Fi 6E**：AXML 变体打开 **6 GHz 频段**（5 GHz 以上的信道 1–233），这是目前可用频谱中拥塞最少的部分。
+2. **Wi-Fi 6E**：AXM 与 AXML 都打开 **6 GHz 频段**（5 GHz 以上的信道 1–233），这是目前可用频谱中拥塞最少的部分。
 3. **需要固件 blob**——驱动从 `linux-firmware` 加载 `mt7921` 固件，所以请保持该软件包更新。
 
 主要注意事项：由于驱动需要 **5.18+ 内核**，较旧的操作系统版本看不到这款网卡适配器。Ubuntu 22.04+（kernel 5.15 需 HWE）和较新的 Kali 没问题；Ubuntu 20.04 不行；Ubuntu 24.04 + kernel 6.17 已实测。
@@ -87,7 +87,7 @@ sudo dmesg | grep mt7921u | tail -3
 Bus 004 Device 002: ID 0e8d:7961 MediaTek Inc. Wireless_Device
 mt7921u 4-1:1.3: HW/SW Version: 0x8a108a10, Build Time: 20240219110958a
 mt7921u 4-1:1.3: WM Firmware Version: ____010000, Build Time: 20240219111038
-mt7921u 4-1:1.3 wlx00c0cabd65b9: renamed from wlan0
+mt7921u 4-1:1.3 wlx00c0caxxxxxx: renamed from wlan0
 ```
 
 驱动会从 `linux-firmware` 加载 `mediatek/WIFI_MT7961_patch_mcu_1_2_hdr.bin` 和 `mediatek/WIFI_RAM_CODE_MT7961_1.bin`。没有 `dmesg` 行但 `lsusb` 显示设备？更新固件：
@@ -129,13 +129,13 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**预期输出**：2.4 GHz 与 5 GHz 均可收到 beacon，但帧数比 MT7612U / Realtek 网卡少。**`aireplay-ng --test` 在 stock kernel 6.17 上不会得到 `30/30`**，而是 `No Answer` / `Found 0 APs`（见上方说明）。在桌面机／GX10 上切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）；hcxdumptool 8.x 在全部网卡上无法启动（failed to arm）。
+**预期输出**：在 GX10 / kernel 6.17 上收得到帧但收不到 beacon，因此监听模式与注入在本机未验证；`aireplay-ng --test` 无法开始。在桌面机／GX10 上切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）。
 
-> **你可能想知道**——*「监听模式在 6 GHz 上能用吗？」* 在 AXML 上，6 GHz 的客户端／AP 运作已实测；6 GHz 上的监听抓包**未测试**。如果你试了却什么都收不到，先在 5 GHz 上测试，把驱动问题与环境问题区分开。
+> **你可能想知道**——*「监听模式在 6 GHz 上能用吗？」* 6 GHz 的 AP 运作已在 AXM（第二轮）与 AXML（第一轮）上实测，6 GHz 客户端模式未测试；6 GHz 上的监听抓包**未测试**。如果你试了却什么都收不到，先在 5 GHz 上测试，把驱动问题与环境问题区分开。
 
 ## 第 6 步：蓝牙
 
-AXML 的蓝牙已在 GX10 实测（控制器 UP、扫描正常）；AXM 的蓝牙**未测试**，以下命令因两者同芯片而适用。配对：
+蓝牙 5.2 已在 GX10 上两张卡都实测：AXML 于第一轮（控制器 UP、扫描正常），AXM 于第二轮（HCI version 11，WiFi 与蓝牙可共存）。以下命令两者皆适用。配对：
 
 ```bash
 bluetoothctl
@@ -155,9 +155,9 @@ pair <MAC>
 | `dmesg` 显示固件加载失败 | 固件 blob 过旧 | 更新 `linux-firmware`，拔插重试 |
 | 6 GHz 信道缺失（AXML） | 法规域未设置 | `sudo iw reg set <CC>`；让接口 bounce |
 | 找不到 BT 设备 | `btusb` 未加载 | `sudo modprobe btusb` |
-| 注入 `No Answer` / `Found 0 APs` | stock kernel 6.17 上 mt7921u 注入未通过（固件 sniffer 模式 + mac80211 chanctx 回归） | 非信道问题；需要注入请改用 ACM / ACH / EACS 等网卡 |
+| 注入 `No Answer` / `Found 0 APs` | 在 GX10 / kernel 6.17 上监听收不到 beacon（未验证） | 需要注入请改用注入已验证的卡（ACM / ACHM / ACH / EACS 等） |
 | 重新插拔后 Wi-Fi probe 卡死（AXML） | 蓝牙 + Wi-Fi 组合设备 | 换一个 USB 口 |
-| 监听模式在 2.4/5 GHz 正常但 6 GHz 不行 | 6 GHz 监听未测试，或没有 6 GHz 接入点 | 在 5 GHz 重测；确认范围内有 6 GHz 接入点 |
+| 监听模式收得到帧但收不到 beacon | 在 GX10 / kernel 6.17 上出现（监听在本机未验证）；6 GHz 监听未测试 | 确认范围内有接入点；换一台主机或内核再试 |
 
 ## 参考
 

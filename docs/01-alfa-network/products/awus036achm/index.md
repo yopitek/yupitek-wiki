@@ -78,7 +78,7 @@ The ACHM is the "little brother" of the [AWUS036ACM](/alfa-network/products/awus
 1. **It is in the kernel.** No DKMS, no compilation, no "broke after an upgrade." Plug it in on Ubuntu or Kali and the interface exists.
 2. **Monitor mode + injection work** through the standard `mac80211` path, thanks to the MediaTek mainline driver.
 
-If your coursework is "capture and analyze Wi-Fi management frames" or "demonstrate packet injection," the ACHM does it at the lowest price in the ALFA line. Buy the [ACM](/alfa-network/products/awus036acm/) instead if you want a 2×2 radio and a measured per-AP 5 GHz injection rate (76 % on the ACM; not measured on the ACHM).
+If your coursework is "capture and analyze Wi-Fi management frames" or "demonstrate packet injection," the ACHM does it at the lowest price in the ALFA line. Buy the [ACM](/alfa-network/products/awus036acm/) instead if you want a 2×2 radio (in round 2 both injected on 5 GHz: 90 % on the ACM, 100 % on the ACHM).
 
 ## Install & drivers
 

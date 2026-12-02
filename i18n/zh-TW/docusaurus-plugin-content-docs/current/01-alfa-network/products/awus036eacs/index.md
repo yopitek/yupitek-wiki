@@ -9,7 +9,7 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 藍牙無線網路卡, na
 
 # ALFA AWUS036EACS——Nano WiFi + 藍牙組合
 
-> **一句話定位（Quick Summary）**：**AWUS036EACS** 是 ALFA 的 **nano WiFi + 藍牙組合**——一支 **RTL8821CU AC600** 雙頻 dongle，整合 **BT 4.2**。在 **kernel 6.2 或更新版本**由內建的 `rtw88_8821cu` 驅動程式支援；在我們的 ASUS GX10 / Ubuntu 24.04 ARM64 測試中，監聽模式、雙頻 100% 的封包注入、AP、WPA3 AP（2.4 GHz，僅 AP 端）、端到端 handshake 擷取與藍牙皆可用。Windows 上隨插即用是原廠的說法，我們未測試。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036EACS** 是 ALFA 的 **nano WiFi + 藍牙組合**——一支 **RTL8821CU AC600** 雙頻 dongle，整合 **BT 4.2**。在 **kernel 6.2 或更新版本**由內建的 `rtw88_8821cu` 驅動程式支援；在我們的 ASUS GX10 / Ubuntu 24.04 ARM64 測試中，監聽模式、雙頻 100% 的封包注入、2.4 GHz HT20 與 5 GHz 80 MHz 的 WPA2 與 WPA3 AP，以及藍牙 4.2 皆可用（第二輪）；端到端 handshake 擷取在第一輪通過。Windows 上隨插即用是原廠的說法，我們未測試。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -28,7 +28,7 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 藍牙無線網路卡, na
 
 ## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
 
-**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`，測試日期 2026-11-16 至 2026-11-19，測試裝置為 iPhone 7 Plus（WPA3 另用 iPhone 15 Pro）。
+**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
 
 | 項目 | 結果 |
 |---|---|
@@ -42,18 +42,18 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 藍牙無線網路卡, na
 |---|---|---|
 | Monitor | ✅ | ✅ |
 | Injection | ✅ 100% | ✅ 100% |
-| AP 熱點 | ✅ | ✅（802.11a、20 MHz 實測；VHT80 未測） |
-| WPA3-SAE（AP 端） | ✅ | 未測試 |
+| AP 熱點 | ✅（HT20） | ✅（80 MHz，ch149） |
+| WPA3-SAE（AP 端） | ✅ | ✅（80 MHz） |
 
 | 進階功能 | 結果 |
 |---|---|
-| WPA handshake 擷取 | ✅ 端到端（deauth 收到 79 個 ACK，已轉出 `.22000`） |
-| VIF | 🟡 被動 monitor VIF 可與 station 在同一頻道並存（software monitor）；驅動程式未宣告介面組合 |
-| Active monitor | ❌ `Operation not supported (-95)` |
-| IBSS（Ad-hoc） | ❌ `iw` 有列出但加入失敗 |
-| Mesh（802.11s） | ❌ `-95` |
-| Wi-Fi Direct（P2P） | ❌ `-95` |
-| 藍牙 | ✅ 可用：韌體可載入、控制器可啟動，BR/EDR 與 LE 掃描皆掃到裝置；WiFi 與藍牙可共存（WiFi 連線時 BR/EDR 掃描正常；同時段的 LE 掃描掃到 0 台） |
+| WPA handshake 擷取 | ✅ 端到端（第一輪；第二輪未擷取 handshake）——deauth 收到 79 個 ACK，已轉出 `.22000` |
+| VIF | ✅ STA + monitor（50 個封包、ping 3/3）；❌ STA + AP（`interface combinations are not supported`） |
+| Active monitor | ❌ `Operation not supported (-95)`（第一輪） |
+| IBSS（Ad-hoc） | ❌ `-95` |
+| Mesh（802.11s） | ❌ `iw` 沒有列出 |
+| Wi-Fi Direct（P2P） | ❌ `-95`（第一輪） |
+| 藍牙 | ✅ 藍牙 4.2（HCI version 8；名稱字串 `RTK_BT_4.1` 不代表版本）。第一輪細節：韌體可載入、控制器可啟動，BR/EDR 與 LE 掃描皆掃到裝置；WiFi 與藍牙可共存（WiFi 連線時 BR/EDR 掃描正常；同時段的 LE 掃描掃到 0 台） |
 
 在你自己的機器上驗證：
 
@@ -70,7 +70,8 @@ bluetoothctl list
 **備註**：
 - 複合裝置：重新插拔後，WiFi 功能的 probe 可能卡住，不會出現 `wlx` 介面。請換一個 USB 連接埠。
 - 反覆切換模式後，WiFi 這一側可能停擺（RX 收不到封包，`ip link set up` 回 `Operation already in progress`）。請拔下再插回（最好換一個連接埠），並在插上後第一件事就執行下一項測試。
-- 請勿執行 `airmon-ng check kill`；`hcxdumptool` 8.x 在 5 GHz 無法啟動（arm 失敗；後續重測時 2.4 GHz 可以啟動）——請改用 `airodump-ng` + `aireplay-ng`。
+- 請勿執行 `airmon-ng check kill`。第二輪沒有在 EACS 上跑 `hcxdumptool`（第一輪時 2.4 GHz 可以啟動、5 GHz 不行）；第二輪在其他網卡上確認，網卡剛重新插上時可以被動擷取。
+- 實測 USB 連線：480M（EACS 本身是 USB 2.0 裝置）。
 - 5 GHz 注入前請先執行 `sudo iw reg set US`，測完再還原你原本的區域設定。
 - 6 GHz：不適用。Kali 與 NetHunter：未實機測試。
 

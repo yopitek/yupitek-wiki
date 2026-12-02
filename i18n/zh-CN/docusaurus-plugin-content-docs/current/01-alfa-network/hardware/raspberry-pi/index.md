@@ -12,7 +12,7 @@ keywords: [Raspberry Pi ALFA, 树莓派 无线网卡, AWUS036ACH 树莓派, AWUS
 
 > **一句话定位**：Raspberry Pi 内置的 Wi-Fi 只有单天线，信号弱、范围小。装上一支 ALFA 无线网卡，就能把 Pi 变成一台平价的 Wi-Fi 实验室工作站——拿来截取数据包做课堂作业，或当成一个真正有信号范围的无线接入点。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**Raspberry Pi尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.13、AX／AXER 6.17）推断，并非在该硬件上验证。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**Raspberry Pi尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 
@@ -76,7 +76,7 @@ iw dev
 
 **预期结果**：你的网卡会出现在 `lsusb` 清单里，并且在 `iw dev` 里看到一个新接口，通常是 `wlan1`（Pi 内置的无线网卡多半是 `wlan0`）。
 
-如果你的 ALFA 网卡是 Realtek 芯片，是否需要 DKMS 取决于内核版本（EACS 自 6.2、ACH／ACS 自 6.13、AX／AXER 自 6.17 起已内置于 mainline；Pi 的内核版本请以 `uname -r` 为准），内核较旧时再安装 DKMS 驱动程序（下方 repo 适用于 RTL8812AU，即 AWUS036ACH）：
+如果你的 ALFA 网卡是 Realtek 芯片，是否需要 DKMS 取决于内核版本（EACS 自 6.2、ACH／ACS 自 6.14、AX／AXER 自 6.17 起已内置于 mainline；Pi 的内核版本请以 `uname -r` 为准），内核较旧时再安装 DKMS 驱动程序（下方 repo 适用于 RTL8812AU，即 AWUS036ACH）：
 
 ```bash
 sudo apt install -y git dkms build-essential bc libelf-dev linux-headers-$(uname -r)

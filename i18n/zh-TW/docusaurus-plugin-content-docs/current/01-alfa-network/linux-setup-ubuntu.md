@@ -11,20 +11,20 @@ keywords: [ALFA Ubuntu, 安裝 RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, AW
 # ALFA 無線網路卡在 Ubuntu 上的完整設定指南
 
 > **學習目標（Learning goal）**：完成本指南後，你的 ALFA 無線網路卡將能在 Ubuntu 中顯示（`iw dev`）、連上 Wi-Fi，並且——針對支援的晶片——可以切換到監聽模式（monitor mode）。
-> **適用物件**：初學者–中階 ｜ **前置需求**：Ubuntu 24.04（GA kernel 6.8 內建 ACM、ACHM、AXM、AXML、EACS；HWE 6.14 再加上 ACH、ACS；AX 與 AXER 需 **kernel 6.17 以上**；ASUS GX10 + kernel 6.17.0-1014-nvidia 實測）；kernel 低於該卡內建版本時，Realtek 機型另需 DKMS（EACS < 6.2、ACH / ACS < 6.13、AX / AXER < 6.17）。需要網路連線（安裝套件需要它！），以及你的 ALFA 無線網路卡。
+> **適用物件**：初學者–中階 ｜ **前置需求**：Ubuntu 24.04（GA kernel 6.8 內建 ACM、ACHM、AXM、AXML、EACS；HWE 6.14 再加上 ACH、ACS；AX 與 AXER 需 **kernel 6.17 以上**；ASUS GX10 + kernel 6.17.0-1014-nvidia 實測）；kernel 低於該卡內建版本時，Realtek 機型另需 DKMS（EACS < 6.2、ACH / ACS < 6.14、AX / AXER < 6.17）。需要網路連線（安裝套件需要它！），以及你的 ALFA 無線網路卡。
 
 ## 概念：兩種情況（依 kernel 版本）
 
 在碰終端機之前，先了解*為什麼*不同環境的設定會不同。這裡有兩種情況：
 
-1. **kernel ≥ 6.17：全部內建**（各卡最低版本：ACM / ACHM 4.19、AXM / AXML 5.18、EACS 6.2、ACH / ACS 6.13、AX / AXER 6.17）——九款無線網路卡的驅動程式都已編譯進核心，插上 → 即可使用，**不需要 DKMS**。MediaTek：**MT7612U**（AWUS036ACM，`mt76x2u`）、**MT7610U**（AWUS036ACHM，`mt76x0u`）、**MT7921AU / MT7921AUN**（AWUS036AXM / AXML，`mt7921u`，核心 5.18+ 即內建）；Realtek：**RTL8812AU**（ACH，`rtw88_8812au`）、**RTL8811AU**（ACS，`rtw88_8821au`）、**RTL8821CU**（EACS，`rtw88_8821cu`）、**RTL8832BU**（AX / AXER，`rtw89_8852bu`）。ASUS GX10 / Ubuntu 24.04 + kernel 6.17.0-1014-nvidia 實測。
-2. **舊 kernel：只有內建版本高於你 kernel 的 Realtek 機型需要 DKMS**（EACS < 6.2、ACH / ACS < 6.13、AX / AXER < 6.17）——這些驅動程式不在你的核心內，所以你編譯一次社群驅動程式，之後 **DKMS** 會在每次核心更新後自動重新建置。MediaTek 機型不受影響。
+1. **kernel ≥ 6.17：全部內建**（各卡最低版本：ACM / ACHM 4.19、AXM / AXML 5.18、EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）——九款無線網路卡的驅動程式都已編譯進核心，插上 → 即可使用，**不需要 DKMS**。MediaTek：**MT7612U**（AWUS036ACM，`mt76x2u`）、**MT7610U**（AWUS036ACHM，`mt76x0u`）、**MT7921AUN**（AWUS036AXM / AXML，`mt7921u`，核心 5.18+ 即內建）；Realtek：**RTL8812AU**（ACH，`rtw88_8812au`）、**RTL8811AU**（ACS，`rtw88_8821au`）、**RTL8821CU**（EACS，`rtw88_8821cu`）、**RTL8832BU**（AX / AXER，`rtw89_8852bu`）。ASUS GX10 / Ubuntu 24.04 + kernel 6.17.0-1014-nvidia 實測。
+2. **舊 kernel：只有內建版本高於你 kernel 的 Realtek 機型需要 DKMS**（EACS < 6.2、ACH / ACS < 6.14、AX / AXER < 6.17）——這些驅動程式不在你的核心內，所以你編譯一次社群驅動程式，之後 **DKMS** 會在每次核心更新後自動重新建置。MediaTek 機型不受影響。
 
 ```mermaid
 flowchart TD
     A["Plug ALFA adapter into USB port"] --> B{"Which chipset is inside?"}
-    B -->|"MT7612U / MT7610U / MT7921AU(N)"| C["Driver is in the kernel"]
-    B -->|"RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU"| D{"kernel new enough? EACS 6.2 / ACH, ACS 6.13 / AX, AXER 6.17"}
+    B -->|"MT7612U / MT7610U / MT7921AUN"| C["Driver is in the kernel"]
+    B -->|"RTL8812AU / RTL8811AU / RTL8821CU / RTL8832BU"| D{"kernel new enough? EACS 6.2 / ACH, ACS 6.14 / AX, AXER 6.17"}
     D -->|"Yes"| C
     D -->|"No"| G["Install build tools: build-essential dkms git"]
     C --> E["Check with iw dev"]
@@ -57,7 +57,7 @@ Bus 001 Device 005: ID 0bda:8812 Realtek Semiconductor Corp. RTL8812AU 802.11a/b
 ```
 
 - `0e8d` = MediaTek（內建於核心）
-- `0bda` = Realtek（kernel 夠新時內建：EACS ≥ 6.2、ACH / ACS ≥ 6.13、AX / AXER ≥ 6.17；較舊 kernel 才走 DKMS 路徑）
+- `0bda` = Realtek（kernel 夠新時內建：EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17；較舊 kernel 才走 DKMS 路徑）
 - 不確定？在[相容性矩陣](/alfa-network/linux-compatibility-matrix/)中交叉比對晶片表。
 
 ## 步驟 2：內建於核心的路徑（kernel 不低於該卡內建版本：隨插即用）
@@ -97,7 +97,7 @@ nmcli device wifi connect "MySSID" password "my-passphrase"
 
 ## 步驟 3：DKMS 路徑（僅適用 kernel 低於該卡內建版本的 Realtek 機型）
 
-> **僅適用 kernel 低於該卡內建版本時（ACH / ACS < 6.13、EACS < 6.2、AX / AXER < 6.17）。** kernel 夠新（例如 Ubuntu 24.04 + 6.17）請跳過本步驟，驅動程式已內建。
+> **僅適用 kernel 低於該卡內建版本時（ACH / ACS < 6.14、EACS < 6.2、AX / AXER < 6.17）。** kernel 夠新（例如 Ubuntu 24.04 + 6.17）請跳過本步驟，驅動程式已內建。
 
 針對舊 kernel 上的 RTL8812AU（AWUS036ACH）、RTL8811AU（AWUS036ACS）、RTL8821CU（AWUS036EACS，社群 `brektrou/rtl8821CU`，詳見[驅動程式頁面](/alfa-network/drivers/rtl8821cu/)）與 RTL8832BU（AWUS036AX / AXER），建置一次驅動程式。遵循相同模式——安裝工具、複製 repo、執行安裝程式。
 
@@ -110,7 +110,7 @@ sudo apt install -y build-essential dkms git
 
 **預期輸出**：以 `Setting up dkms ...` 結尾且沒有錯誤。DKMS 就是在核心更新後負責重新編譯驅動程式的元件。
 
-### 3.2 RTL8812AU（AWUS036ACH）— 僅 kernel < 6.13
+### 3.2 RTL8812AU（AWUS036ACH）— 僅 kernel < 6.14
 
 最經得起考驗的 repo 由 aircrack-ng 專案維護：
 
@@ -129,7 +129,7 @@ DKMS: install completed.
 
 模組現在是 `8812au`，DKMS 會在每次核心更新時重新建置它——你可以當它不存在。
 
-### 3.3 RTL8811AU（AWUS036ACS）— 僅 kernel < 6.13
+### 3.3 RTL8811AU（AWUS036ACS）— 僅 kernel < 6.14
 
 ```bash
 cd /opt
@@ -197,7 +197,7 @@ iw dev
 
 **預期輸出**：`type monitor` 取代 `type managed`。
 
-實測結果（ASUS GX10 / Ubuntu 24.04）：九款在 2.4 / 5 GHz 皆可進入 monitor（AX / AXER 接收強，AXM / AXML 接收弱）；封包注入除 AXM / AXML 外其餘七款皆通過（ACHM 在 5 GHz 僅廣播封包），AXM / AXML 的注入在 stock kernel 6.17 未通過。**請勿執行 `airmon-ng check kill`**（會關閉 NetworkManager）；5 GHz 注入前先 `sudo iw reg set US`，測完還原；ARM64 的 aircrack-ng 需自原始碼編譯；hcxdumptool 8.x 除 EACS（2.4 GHz 可啟動、5 GHz 失敗）外，其餘卡都 `failed to arm`，請改用 airodump-ng + aireplay-ng。
+實測結果（ASUS GX10 / Ubuntu 24.04，第二輪：2026-11-23 至 2026-12-01）：ACM、ACHM、ACH、EACS、AX、AXER 在 2.4 / 5 GHz 皆可進入 monitor 並通過封包注入（ACS 僅第一輪，同樣通過）；AXM / AXML 的監聽模式與注入在 GX10 / kernel 6.17 上未驗證（收得到訊框、收不到 beacon）。**請勿執行 `airmon-ng check kill`**（會關閉 NetworkManager）；5 GHz 注入前先 `sudo iw reg set US`，測完還原；ARM64 的 aircrack-ng 需自原始碼編譯；hcxdumptool 在網卡剛重新插上時可以被動擷取（第二輪：ACM、ACHM、ACH、AX、AXER），同一次插入跑過多輪監聽／AP 測試後可能停止擷取——拔下再插回即可恢復。
 
 > ⚠️ **重要**：`type managed`（預設值）表示驅動程式會過濾掉所有不是傳送給你的流量。`type monitor` 會停用該過濾器——突然之間會有大量流量變得可見。只能在你自己擁有或已明確授權測試的網路上執行。完整的封包注入工作流程請見 [Kali 指南](/alfa-network/linux-setup-kali/)。
 

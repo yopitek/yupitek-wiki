@@ -12,7 +12,7 @@ keywords: [WiFi Pineapple, Hak5, AWUS036ACM, MT7612U, 5GHz 监听模式, PineAP,
 
 > **一句话定位**：Hak5 WiFi Pineapple Mark VII 出厂只涵盖 2.4 GHz 频段，要涵盖 5 GHz 频段（现在大部分设备都会用到）就需要外置网卡。ALFA AWUS036ACM 用的芯片跟 Hak5 原厂扩充卡完全同款，但外接两支 RP-SMA 天线，可自行换上增益更高的天线，是 Hak5 文档指定的 MT7612U 方案。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**WiFi Pineapple尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.13、AX／AXER 6.17）推断，并非在该硬件上验证。在 GX10 的实测中，ACM 的 2.4／5 GHz 监听可用、注入成功率 2.4 GHz 63–83%／5 GHz 76%，两个频段的 AP 模式也可用。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**WiFi Pineapple尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。在 GX10 的实测中（第二轮），ACM 的 2.4／5 GHz 监听可用、注入成功率 2.4 GHz 73%／5 GHz 90%，5 GHz 80 MHz 的 WPA2 与 WPA3 热点，以及 2.4 GHz 的 WPA3 热点也可用（手机未连上 2.4 GHz WPA2 热点）。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 
@@ -30,7 +30,7 @@ keywords: [WiFi Pineapple, Hak5, AWUS036ACM, MT7612U, 5GHz 监听模式, PineAP,
 
 WiFi Pineapple Mark VII 这台设备本身内置了两组 2.4 GHz 无线电模块（一组用来当管理连接，另外一到两组负责扫描附近的 Wi-Fi 信号并广播）。但如果你的实验或课程需要涵盖 **5 GHz 频段**（802.11a/n/ac），内置的无线电就不够用了，必须通过机身上的 USB 端口外置一张支持 5 GHz 的网卡。
 
-Hak5 官方文档明确指出，**MediaTek MT7612U** 芯片是唯一保证能在 WiFi Pineapple 上稳定运作的 5 GHz 网卡芯片。原因跟软件架构有关：WiFi Pineapple 使用的是 OpenWrt 这套嵌入式系统，在较旧的 OpenWrt 内核上（内核低于 6.13 时 ACH／ACS 需外部驱动，EACS 为 6.2、AX／AXER 为 6.17），Realtek 系列芯片需要额外的驱动程序；而 MediaTek 的 `mt76x2u` 驱动自内核 4.19 起就在 mainline，OpenWrt 内核可直接使用。
+Hak5 官方文档明确指出，**MediaTek MT7612U** 芯片是唯一保证能在 WiFi Pineapple 上稳定运作的 5 GHz 网卡芯片。原因跟软件架构有关：WiFi Pineapple 使用的是 OpenWrt 这套嵌入式系统，在较旧的 OpenWrt 内核上（内核低于 6.14 时 ACH／ACS 需外部驱动，EACS 为 6.2、AX／AXER 为 6.17），Realtek 系列芯片需要额外的驱动程序；而 MediaTek 的 `mt76x2u` 驱动自内核 4.19 起就在 mainline，OpenWrt 内核可直接使用。
 
 **ALFA AWUS036ACM** 使用的正是同一颗 MT7612U 芯片，跟 Hak5 官方扩充卡 MK7AC 系统辨识起来完全一样，差别在于 ALFA 网卡用的是标准 RP-SMA 天线接头（可以自己换天线）。
 

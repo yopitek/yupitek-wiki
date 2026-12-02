@@ -11,20 +11,20 @@ keywords: [ALFA Ubuntu, 安装 RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, AW
 # ALFA 网卡适配器在 Ubuntu 上——完整设置指南
 
 > **学习目标（Learning goal）**：学完本指南，你的 ALFA 网卡适配器将在 Ubuntu 中可见（`iw dev`）、能连接 Wi-Fi，并且——对于受支持的芯片组——能够切换进监听模式。
-> **适用对象**：初学者–中级 ｜ **前置需求**：Ubuntu 24.04（GA 内核 6.8 涵盖 ACM、ACHM、AXM、AXML、EACS；HWE 6.14 再加上 ACH、ACS；AX 和 AXER 需要 kernel 6.17 或更新；实测：Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia）；内核低于该型号内置版本时（EACS < 6.2、ACH / ACS < 6.13、AX / AXER < 6.17）另需为 Realtek 型号安装 DKMS；以及你的 ALFA 网卡适配器。
+> **适用对象**：初学者–中级 ｜ **前置需求**：Ubuntu 24.04（GA 内核 6.8 涵盖 ACM、ACHM、AXM、AXML、EACS；HWE 6.14 再加上 ACH、ACS；AX 和 AXER 需要 kernel 6.17 或更新；实测：Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia；第二轮：2026-11-23 至 2026-12-01）；内核低于该型号内置版本时（EACS < 6.2、ACH / ACS < 6.14、AX / AXER < 6.17）另需为 Realtek 型号安装 DKMS；以及你的 ALFA 网卡适配器。
 
 ## 概念：两类驱动程序
 
 在碰终端之前，先理解*为什么*设置取决于你的内核版本。现在是这样的两个世界：
 
-1. **kernel ≥ 6.17：全部内置**（各型号最低版本：ACM / ACHM 4.19、AXM / AXML 5.18、EACS 6.2、ACH / ACS 6.13、AX / AXER 6.17）——9 款网卡的驱动程序都已经在内核里，插上 → 就能用，不需要 DKMS（本指南在 ASUS GX10、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia 上实测）。MediaTek 系列更早就内置：**MT7612U**（AWUS036ACM）、**MT7610U**（AWUS036ACHM）自 4.19，**MT7921AU / MT7921AUN**（AWUS036AXM / AWUS036AXML）自 5.18（需 Ubuntu 22.04 HWE 或更新版本）。
-2. **旧内核：只有内核低于内置版本的 Realtek 才需要 DKMS**——**RTL8812AU**（AWUS036ACH）、**RTL8811AU**（AWUS036ACS）在 kernel < 6.13，**RTL8832BU**（AWUS036AX / AWUS036AXER）在 kernel < 6.17，**RTL8821CU**（AWUS036EACS）在 kernel < 6.2 时没有内置驱动，需要编译一次，之后 **DKMS** 会在每次内核更新后保持重建。
+1. **kernel ≥ 6.17：全部内置**（各型号最低版本：ACM / ACHM 4.19、AXM / AXML 5.18、EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）——9 款网卡的驱动程序都已经在内核里，插上 → 就能用，不需要 DKMS（本指南在 ASUS GX10、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia 上实测）。MediaTek 系列更早就内置：**MT7612U**（AWUS036ACM）、**MT7610U**（AWUS036ACHM）自 4.19，**MT7921AUN**（AWUS036AXM / AWUS036AXML）自 5.18（需 Ubuntu 22.04 HWE 或更新版本）。
+2. **旧内核：只有内核低于内置版本的 Realtek 才需要 DKMS**——**RTL8812AU**（AWUS036ACH）、**RTL8811AU**（AWUS036ACS）在 kernel < 6.14，**RTL8832BU**（AWUS036AX / AWUS036AXER）在 kernel < 6.17，**RTL8821CU**（AWUS036EACS）在 kernel < 6.2 时没有内置驱动，需要编译一次，之后 **DKMS** 会在每次内核更新后保持重建。
 
 ```mermaid
 flowchart TD
     A["Plug ALFA adapter into USB port"] --> B{"Which chipset is inside?"}
-    B -->|"MT7612U / MT7610U / MT7921AU(N)"| C["Driver is in the kernel"]
-    B -->|"Realtek RTL88xx / RTL8821CU"| K{"Kernel new enough?<br/>EACS 6.2 / ACH, ACS 6.13 / AX, AXER 6.17"}
+    B -->|"MT7612U / MT7610U / MT7921AUN"| C["Driver is in the kernel"]
+    B -->|"Realtek RTL88xx / RTL8821CU"| K{"Kernel new enough?<br/>EACS 6.2 / ACH, ACS 6.14 / AX, AXER 6.17"}
     K -->|"Yes"| C
     K -->|"No"| D["Driver is NOT in the kernel"]
     C --> E["Check with iw dev"]
@@ -58,7 +58,7 @@ Bus 001 Device 005: ID 0bda:8812 Realtek Semiconductor Corp. RTL8812AU 802.11a/b
 ```
 
 - `0e8d` = MediaTek（内核内置路径）
-- `0bda` = Realtek（内核够新时内置：EACS ≥ 6.2、ACH / ACS ≥ 6.13、AX / AXER ≥ 6.17；更旧的内核走 DKMS 路径）
+- `0bda` = Realtek（内核够新时内置：EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17；更旧的内核走 DKMS 路径）
 - 不确定？对照[兼容性矩阵](/alfa-network/linux-compatibility-matrix/)中的芯片组表。
 
 ## 第 2 步：内核内置路径（内核不低于你的网卡的内置版本；MediaTek 更早即可）
@@ -98,7 +98,7 @@ nmcli device wifi connect "MySSID" password "my-passphrase"
 
 ## 第 3 步：DKMS 路径（**仅适用内核低于该网卡内置版本的 Realtek**——一次性构建）
 
-**内核够新请跳过本步骤**。仅当你的内核低于该网卡的内置版本（`uname -r` 确认；ACH / ACS < 6.13、AX / AXER < 6.17）时，才需要为 RTL8812AU（AWUS036ACH）、RTL8811AU（AWUS036ACS）和 RTL8832BU（AWUS036AX / AXER）构建一次驱动程序（RTL8821CU / AWUS036EACS 的社区驱动不稳定，建议直接升级内核）。三者遵循相同模式——安装工具、克隆仓库、运行安装程序。
+**内核够新请跳过本步骤**。仅当你的内核低于该网卡的内置版本（`uname -r` 确认；ACH / ACS < 6.14、AX / AXER < 6.17）时，才需要为 RTL8812AU（AWUS036ACH）、RTL8811AU（AWUS036ACS）和 RTL8832BU（AWUS036AX / AXER）构建一次驱动程序（RTL8821CU / AWUS036EACS 的社区驱动不稳定，建议直接升级内核）。三者遵循相同模式——安装工具、克隆仓库、运行安装程序。
 
 ### 3.1 安装构建工具
 
@@ -187,7 +187,7 @@ phy#1
 
 监听模式让网卡适配器捕获信道上的每一个数据包，而不仅仅是自己的连接。在内核内置驱动上，这是两条命令的事（请勿执行 `airmon-ng check kill`，会关闭 NetworkManager）：
 
-> 实测注意：九款在 2.4 / 5 GHz 均可进监听模式（AX / AXER 接收强）；AXM / AXML（mt7921u）接收较弱，且在 stock kernel 6.17 上封包注入未通过（ACHM 在 5 GHz 仅广播帧）；hcxdumptool 8.x 除 EACS（2.4 GHz 可启动、5 GHz 失败）外，其余网卡均 failed to arm，请改用 airodump-ng + aireplay-ng；ARM64 的 aircrack-ng 需自原始码编译；5 GHz 注入前先 `sudo iw reg set US`，测完还原。
+> 实测注意：GX10 上在 2.4 / 5 GHz 验证过监听模式的有 ACM、ACHM、ACH、EACS、AX、AXER（第二轮）与 ACS（仅第一轮）；AXM / AXML（mt7921u）的监听模式在 GX10 / kernel 6.17 上未验证（monitor 收得到帧但收不到 beacon）；`hcxdumptool` 在网卡刚重插时可以被动捕获（第二轮：ACM、ACHM、ACH、AX、AXER）；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复；ARM64 的 aircrack-ng 需自原始码编译；5 GHz 注入前先 `sudo iw reg set US`，测完还原。
 
 ```bash
 sudo ip link set wlan1 down

@@ -10,7 +10,7 @@ keywords: [ALFA 疑難排解, 無線網路卡偵測不到, 監聽模式無法運
 
 # ALFA 無線網路卡——疑難排解索引
 
-> **排查鐵律（Diagnosis iron rule）**：**先硬體 → 再驅動程式 → 最後設定。**多數「我的 ALFA 壞了」的回報其實是電源問題、kernel 版本過舊（Realtek 機型需 EACS ≥ 6.2、ACH / ACS ≥ 6.13、AX / AXER ≥ 6.17 才有內建驅動程式），或舊 kernel 上 DKMS 重建失敗——而不是無線網路卡壞了。在責怪硬體之前，先依照下方的決策樹。
+> **排查鐵律（Diagnosis iron rule）**：**先硬體 → 再驅動程式 → 最後設定。**多數「我的 ALFA 壞了」的回報其實是電源問題、kernel 版本過舊（Realtek 機型需 EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17 才有內建驅動程式），或舊 kernel 上 DKMS 重建失敗——而不是無線網路卡壞了。在責怪硬體之前，先依照下方的決策樹。
 
 ```mermaid
 flowchart TD
@@ -18,11 +18,11 @@ flowchart TD
     B -->|"No"| C["Hardware / power path:<br/>try another port, powered hub,<br/>another cable, another PC"]
     C -->|"Still invisible"| D["Return / RMA the adapter"]
     B -->|"Yes"| E{"Does iw dev list an interface?"}
-    E -->|"No"| F["Driver problem:<br/>check uname -r (Realtek needs EACS 6.2 / ACH, ACS 6.13 / AX, AXER 6.17, else DKMS),<br/>check dmesg for firmware errors"]
+    E -->|"No"| F["Driver problem:<br/>check uname -r (Realtek needs EACS 6.2 / ACH, ACS 6.14 / AX, AXER 6.17, else DKMS),<br/>check dmesg for firmware errors"]
     E -->|"Yes"| G{"Works in managed mode?"}
     G -->|"No"| H["Config problem:<br/>NetworkManager, rfkill, reg domain"]
     G -->|"Yes"| I{"Monitor mode is the goal?"}
-    I -->|"Yes, but fails"| J["Check channel and RF environment first;<br/>MT7921 cards: injection not supported on stock 6.17;<br/>on an older kernel Realtek DKMS driver may lack monitor support"]
+    I -->|"Yes, but fails"| J["Check channel and RF environment first;<br/>MT7921 cards: injection unverified on GX10 / kernel 6.17;<br/>on an older kernel Realtek DKMS driver may lack monitor support"]
     I -->|"All fine"| K["You are done — enjoy!"]
 ```
 
@@ -45,7 +45,7 @@ flowchart TD
 |---|---|---|
 | MT7612U | AWUS036ACM | [mt7612u](/alfa-network/drivers/mt7612u/) |
 | MT7610U | AWUS036ACHM | [mt7610u](/alfa-network/drivers/mt7610u/) |
-| MT7921AU / MT7921AUN | AWUS036AXM / AWUS036AXML | [mt7921aun](/alfa-network/drivers/mt7921aun/) |
+| MT7921AUN | AWUS036AXM / AWUS036AXML | [mt7921aun](/alfa-network/drivers/mt7921aun/) |
 | RTL8812AU | AWUS036ACH | [rtl8812au](/alfa-network/drivers/rtl8812au/) |
 | RTL8811AU | AWUS036ACS | [rtl8811au](/alfa-network/drivers/rtl8811au/) |
 | RTL8832BU | AWUS036AX / AWUS036AXER | [rtl8832bu](/alfa-network/drivers/rtl8832bu/) |
@@ -90,12 +90,12 @@ lsmod | grep -iE "mt76|8812|8811|88x2|8821"
 
 ### 根本原因
 幾個常見原因：
-- **Realtek 晶片**：kernel 低於內建版本時沒有內建驅動程式（EACS ≥ 6.2、ACH / ACS ≥ 6.13、AX / AXER ≥ 6.17 才內建 rtw88 / rtw89）；舊 kernel 上則是 DKMS 模組從未載入（或核心更新後建置失敗）。
+- **Realtek 晶片**：kernel 低於內建版本時沒有內建驅動程式（EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17 才內建 rtw88 / rtw89）；舊 kernel 上則是 DKMS 模組從未載入（或核心更新後建置失敗）。
 - **MediaTek Wi-Fi 6 / 6E**：核心比 5.18 舊（缺少 `mt7921u`）或韌體 blob 不存在。
 - **BT+WiFi 複合裝置（EACS、AXML）重插**：WiFi probe 卡死，`lsusb` 有裝置但沒有 `wlx` 介面。
 
 ### 修復
-- Realtek：先 `uname -r`。**kernel 夠新（EACS ≥ 6.2、ACH / ACS ≥ 6.13、AX / AXER ≥ 6.17）**：驅動程式已內建，確認 `dmesg | grep -iE 'rtw88|rtw89'`，並嘗試拔插網路卡。**僅適用舊 kernel**：`sudo modprobe 8812au`（對應你的晶片），並把它加入 `/etc/modules-load.d/alfa.conf` 讓它開機時自動載入；如果 `modprobe` 顯示 `Module not found`，重建：`sudo dkms autoinstall`；或升級到該機型的內建 kernel 版本以上改用內建驅動程式。
+- Realtek：先 `uname -r`。**kernel 夠新（EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17）**：驅動程式已內建，確認 `dmesg | grep -iE 'rtw88|rtw89'`，並嘗試拔插網路卡。**僅適用舊 kernel**：`sudo modprobe 8812au`（對應你的晶片），並把它加入 `/etc/modules-load.d/alfa.conf` 讓它開機時自動載入；如果 `modprobe` 顯示 `Module not found`，重建：`sudo dkms autoinstall`；或升級到該機型的內建 kernel 版本以上改用內建驅動程式。
 - EACS / AXML 重插後沒有 `wlx` 介面：**換一個 USB 孔重插**（`modprobe -r` 或手動 `bind` 多半無效）。
 - MediaTek：`sudo apt install linux-firmware` 然後重新開機。核心太舊？升級作業系統——請見[相容性矩陣](/alfa-network/linux-compatibility-matrix/)。
 
@@ -103,7 +103,7 @@ lsmod | grep -iE "mt76|8812|8811|88x2|8821"
 
 ## 問題 3：核心更新後 DKMS 建置失敗（僅適用舊 kernel 的 DKMS 安裝）
 
-> kernel 夠新（EACS ≥ 6.2、ACH / ACS ≥ 6.13、AX / AXER ≥ 6.17）時使用內建驅動程式，不會有 DKMS 問題。以下僅適用於舊 kernel 上安裝了社群 DKMS 驅動程式的情況。
+> kernel 夠新（EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17）時使用內建驅動程式，不會有 DKMS 問題。以下僅適用於舊 kernel 上安裝了社群 DKMS 驅動程式的情況。
 
 ### 症狀
 `apt upgrade` 後「無線網路卡不能用了」；`dmesg` 顯示 `8812au: version magic ... should be ...`。
@@ -141,7 +141,7 @@ sudo iw dev wlan0mon info   # confirm it really is type monitor
 
 ### 根本原因
 - 你在一個沒有 AP 使用的頻道上（注入需要 AP beacon 來回覆），或 RF 環境是空的（隔離的實驗室）。
-- **AWUS036AXM / AXML（`mt7921u`）**：在 stock kernel 6.17 上封包注入測試未通過（主因是 kernel 6.16 起的 mac80211 chanctx 回歸，並非晶片先天限制；韌體另把注入速率鎖在 1/6 Mbps），這不是設定問題；請改用 ACM / ACHM / ACH / ACS / EACS / AX / AXER 等型號做注入（2.4 GHz 皆通過）。
+- **AWUS036AXM / AXML（`mt7921u`）**：在 GX10 / kernel 6.17 上，監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始，監聽與注入在該處未驗證，這不是設定問題；請改用已驗證注入的 ACM / ACHM / ACH / ACS / EACS / AX / AXER 等型號做注入。
 - **5 GHz 注入**：需先 `sudo iw reg set US` 解鎖 TX，測完還原（例如 `sudo iw reg set TW`）。
 - 僅適用舊 kernel 的 Realtek DKMS 驅動程式：驅動程式建置時可能沒有正確的監聽/注入支援。
 
@@ -159,7 +159,7 @@ sudo iw dev wlan0mon info   # confirm it really is type monitor
 2. **RX stall**：反覆切換 monitor / AP 後掃不到東西 → **拔插網路卡**復原（USB 重新列舉）。
 3. **BT+WiFi 複合裝置（EACS / AXML）**：重插後若 WiFi probe 卡死、沒有 `wlx` 介面 → **換一個 USB 孔**。
 4. **5 GHz 注入 / deauth**：先 `sudo iw reg set US`，測完還原（`sudo iw reg set TW`）。
-5. **hcxdumptool 8.x**：除 EACS 外，其餘卡都 `failed to arm`（需要 active monitor；EACS 在 2.4 GHz 可啟動、5 GHz 失敗）→ 改用 airodump-ng + aireplay-ng。
+5. **hcxdumptool**：網卡剛重新插上時可以被動擷取（第二輪：ACM、ACHM、ACH、AX、AXER）；同一次插入跑過多輪監聽／AP 測試後可能停止擷取——拔下再插回即可恢復。
 6. **ARM64**：aircrack-ng 需自原始碼編譯；wifite 請用 git 版。
 7. 本頁所有監聽 / 注入操作僅限在自有或已授權的網路使用。
 

@@ -9,24 +9,25 @@ keywords: [RTL8832BU 驅動程式, RTL8852BU, rtw89_8852bu, AWUS036AX, Linux Wi-
 
 # RTL8832BU 驅動程式指南（AWUS036AX / AWUS036AXER）
 
-> **一句話摘要**：**Realtek RTL8832BU** 是 **AWUS036AX** 及其 nano 版兄弟機種 **AWUS036AXER** 內部的 Wi-Fi 6（802.11ax）晶片。在 **kernel ≥ 6.17** 由核心內建的 **`rtw89_8852bu`** 驅動程式支援，插上即可用；ASUS GX10 / Ubuntu 24.04 實測 **monitor 2.4G / 5G 皆可用、封包注入可用**（AX 2.4G 96%、AXER 2.4G 73%，5G 亦可注入）。只有 **kernel < 6.17** 的舊系統才需要社群 `rtl8852bu` DKMS 驅動程式。
+> **一句話摘要**：**Realtek RTL8832BU** 是 **AWUS036AX** 及其 nano 版兄弟機種 **AWUS036AXER** 內部的 Wi-Fi 6（802.11ax）晶片。在 **kernel ≥ 6.17** 由核心內建的 **`rtw89_8852bu`** 驅動程式支援，插上即可用；ASUS GX10 / Ubuntu 24.04 實測 **monitor 2.4G / 5G 皆可用、封包注入可用**（第二輪 AX 與 AXER 的 2.4G／5G 注入皆為 100%）。只有 **kernel < 6.17** 的舊系統才需要社群 `rtl8852bu` DKMS 驅動程式。
 
 ## kernel ≥ 6.17：內建驅動程式（免安裝）
 
-測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（2026-11-16～11-19）。
+測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。
 
 | 項目 | AWUS036AX | AWUS036AXER |
 |---|---|---|
 | USB ID | `0bda:b832` | `0bda:b832` |
 | 驅動程式 | `rtw89_8852bu`（in-kernel） | `rtw89_8852bu`（in-kernel） |
-| 韌體 | `rtw89/rtw8852b_fw-1.bin`（rtw8852b_fw 0.29.29.5） | 同左（rtw8852b_fw 0.29.29.5） |
-| Monitor 2.4G / 5G | ✅ 強 / ✅ 強 | ✅ 強 / ✅ 強 |
-| Injection 2.4G / 5G | ✅ 96% / ✅ | ✅ 73% / ✅ |
+| 韌體 | `rtw89/rtw8852b_fw-1.bin`（第一輪 rtw8852b_fw 0.29.29.5；第二輪 `rtw89` 未回報版本） | `rtw89/rtw8852b_fw-1.bin` |
+| Monitor 2.4G / 5G | ✅ / ✅ | ✅ / ✅（第一輪跳頻掃描找到 63 個 AP + 12 個用戶端） |
+| Injection 2.4G / 5G | ✅ 100% / ✅ 100% | ✅ 100% / ✅ 100% |
 | AP 2.4G / 5G | ✅ / ✅（80 MHz） | ✅ / ✅（80 MHz） |
-| WPA3-SAE（AP 端） | ✅（2.4 GHz） | ✅（2.4 GHz） |
-| WPA handshake 擷取 | ✅ 端到端 | ✅ 端到端 |
-| VIF | ✅ STA+AP | ✅ STA+AP |
-| Active monitor / IBSS / mesh | N/A | N/A |
+| WPA3-SAE（AP 端） | ✅（2.4 與 5 GHz；5 GHz HE80 證實 WPA3 + HE） | ✅（2.4 與 5 GHz） |
+| Wi-Fi 6（HE） | ✅ HE AP | ✅ 2.4G HE 用戶端；5G HE 用戶端未驗證 |
+| WPA handshake 擷取 | ✅ 端到端（第一輪；第二輪未擷取 handshake） | ✅ 端到端（第一輪；第二輪未擷取 handshake） |
+| VIF | ✅ STA+AP、✅ STA+monitor | ✅ STA+AP、✅ STA+monitor |
+| Active monitor / IBSS / mesh | N/A（第一輪）／ ❌ ／ ❌（`iw` 沒有列出） | N/A（第一輪）／ ❌ ／ ❌（`iw` 沒有列出） |
 | 藍芽 | 本機實測無 BT 介面 | 本機實測無 BT 介面 |
 
 驗證：
@@ -96,7 +97,7 @@ iw dev wlan0 link
 
 ## 監聽模式與封包注入 {#monitor-mode-and-injection}
 
-kernel ≥ 6.17 的內建驅動程式 `rtw89_8852bu` **支援 monitor mode 與封包注入**（本機實測：monitor 2.4G / 5G ✅；注入 AX 2.4G 96%、AXER 2.4G 73%，5G 亦可）。早期文件稱此驅動程式不支援監聽模式，是指舊 kernel 上的社群 DKMS 驅動程式，與實測不符。
+kernel ≥ 6.17 的內建驅動程式 `rtw89_8852bu` **支援 monitor mode 與封包注入**（第二輪本機實測：monitor 2.4G / 5G ✅；AX 與 AXER 的 2.4G／5G 注入皆為 100%）。早期文件稱此驅動程式不支援監聽模式，是指舊 kernel 上的社群 DKMS 驅動程式，與實測不符。
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -108,7 +109,7 @@ sudo iw dev $IF set channel 6          # 5 GHz 改用 channel 36
 sudo aireplay-ng --test $IF
 ```
 
-請勿使用 `airmon-ng check kill`（會關閉 NetworkManager）；5G 注入前先 `sudo iw reg set US`，測完還原。不支援 active monitor、IBSS、mesh；hcxdumptool 8.x 在這兩張卡上都 `failed to arm`，請改用 airodump-ng + aireplay-ng。請參閱[無線網路卡比較](/alfa-network/wifi-adapter-comparison/)。
+請勿使用 `airmon-ng check kill`（會關閉 NetworkManager）；5G 注入前先 `sudo iw reg set US`，測完還原。不支援 active monitor、IBSS、mesh；hcxdumptool 在網卡剛重新插上時可以被動擷取；同一次插入跑過多輪監聽／AP 測試後可能停止擷取——拔下再插回即可恢復。USB：ALFA 規格為 USB 3.2 Gen 1；實測裝置宣告 bcdUSB 2.00（測試路徑為 USB 2.0 OTG 線），USB 3 未驗證，重測待排。請參閱[無線網路卡比較](/alfa-network/wifi-adapter-comparison/)。
 
 ## 疑難排解
 

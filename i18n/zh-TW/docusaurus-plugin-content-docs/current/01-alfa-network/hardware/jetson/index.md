@@ -12,7 +12,7 @@ keywords: [Jetson Orin ALFA, Jetson Wi-Fi 6E, AWUS036AXML Jetson, 機器人無�
 
 > **一句話定位**：Jetson 內建的 Wi-Fi 天線很弱，做機器人或電腦視覺專案時常常撐不住。裝上一支 ALFA 無線網路卡，就能讓 Jetson 用 6 GHz 頻段（Wi-Fi 6E）低延遲串流影像，或啟用監聽模式做無線研究。
 
-> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上進行，**NVIDIA Jetson尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.13、AX／AXER 6.17）推論，並非在該硬體上驗證。實際請以 `uname -r` 為準。請僅在您自己擁有或已獲授權的網路上測試。
+> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上進行，**NVIDIA Jetson尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。實際請以 `uname -r` 為準。請僅在您自己擁有或已獲授權的網路上測試。
 
 ## 這篇文章適合你嗎？
 
@@ -31,7 +31,7 @@ keywords: [Jetson Orin ALFA, Jetson Wi-Fi 6E, AWUS036AXML Jetson, 機器人無�
 Jetson Orin Nano / NX 主機板（含它的載板）出廠就帶了一顆無線網路卡，但那顆網路卡的設計目標只是「能上網、能 `apt update`」，不是為了機器人或電腦視覺這種對頻寬、延遲要求更高的應用設計的。如果你的專案需要下面任何一項，內建網路卡通常不夠用：
 
 - **6 GHz（Wi-Fi 6E）頻段**：Jetson 載板的內建網路卡只有 2.4 GHz 和 5 GHz。6 GHz 是一個相對「空曠」、雜訊少的頻段，很適合拿來即時傳攝影機畫面或光達（LiDAR）點雲資料，不用跟同一間實驗室裡一堆人的 2.4 GHz 裝置搶頻寬。
-- **穩定的高吞吐量連線**：目前實測確認 6 GHz 可用的 ALFA 無線網路卡是 **AWUS036AXML**（晶片 MT7921AUN；AXM 的 6 GHz 未實測），而且它的驅動程式從 Linux 核心 5.18 版之後就已經內建，不用自己編譯。
+- **穩定的高吞吐量連線**：實測確認 6 GHz 可用的 ALFA 無線網路卡包括 **AWUS036AXML**（晶片 MT7921AUN），而且它的驅動程式從 Linux 核心 5.18 版之後就已經內建，不用自己編譯。
 - **監聽模式（Monitor Mode）**：如果你的專案是做無線網路研究（例如分析封包），可以透過標準的 `mac80211` 驅動路徑，在支援的晶片上直接啟用監聽模式。
 
 > 📘 **名詞小教室**
@@ -47,7 +47,7 @@ Jetson 能用哪種驅動路徑，關鍵在於你的 **JetPack 版本**（決定
 | JetPack 5.x  | 5.10         | ❌ 核心早於 5.18，需自行 backport／DKMS | ✅ 核心已內建                        |
 | JetPack 6.x  | 5.15         | ❌ 核心早於 5.18，需自行 backport／DKMS | ✅ 核心已內建                        |
 
-上表是**依核心版本推論，並未在 Jetson 上實測**。Realtek 機型的 mainline 起始版本為：EACS 6.2、ACH／ACS 6.13、AX／AXER 6.17；核心低於該版本時需要 DKMS 或更新核心，實際依平台核心版本而定。
+上表是**依核心版本推論，並未在 Jetson 上實測**。Realtek 機型的 mainline 起始版本為：EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17；核心低於該版本時需要 DKMS 或更新核心，實際依平台核心版本而定。
 
 **記住這條規則**：AWUS036AXML 的驅動 `mt7921u` 需要核心 5.18 以上，請用 `uname -r` 確認；依 NVIDIA 公布的核心版本，JetPack 5（5.10）與 JetPack 6（5.15）都早於 5.18，核心不含主線 `mt7921u`，需要 backport／DKMS 驅動（推論，未實測；可用 `modinfo mt7921u` 確認）。經典款 **AWUS036ACM** 的 `mt76x2u` 自核心 4.19 起內建，JetPack 5 或 6 都可以用。
 
@@ -161,7 +161,7 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert ! \
 
 ### 步驟 4：Realtek 機型的安裝路徑（如果你的網路卡不是 MediaTek 晶片）
 
-如果 `lsusb` 抓不到 MediaTek 裝置，代表你的網路卡可能是 Realtek 晶片，需要額外編譯安裝驅動程式（也就是前面提到的 DKMS）。Realtek 機型是否需要 DKMS 取決於核心版本：EACS 自 6.2、ACH／ACS 自 6.13、AX／AXER 自 6.17 起已內建於 mainline，低於該版本才需要（依平台核心版本而定，未於 Jetson 實測）；下方 aircrack-ng 的驅動僅適用 RTL8812AU（AWUS036ACH）。
+如果 `lsusb` 抓不到 MediaTek 裝置，代表你的網路卡可能是 Realtek 晶片，需要額外編譯安裝驅動程式（也就是前面提到的 DKMS）。Realtek 機型是否需要 DKMS 取決於核心版本：EACS 自 6.2、ACH／ACS 自 6.14、AX／AXER 自 6.17 起已內建於 mainline，低於該版本才需要（依平台核心版本而定，未於 Jetson 實測）；下方 aircrack-ng 的驅動僅適用 RTL8812AU（AWUS036ACH）。
 
 Jetson 的 ARM64（aarch64）架構也可以編譯 DKMS 驅動，只是編譯時間會比一般桌機 Linux 慢一些，尤其在 Orin Nano 上請耐心等待：
 
@@ -191,7 +191,7 @@ sudo airmon-ng start wlan0
 sudo aireplay-ng --test wlan0mon
 ```
 
-**預期結果**：介面會變成 `wlan0mon`，代表監聽模式已啟用。`aireplay-ng --test` 的注入成功率因網路卡而異：在 ASUS GX10／kernel 6.17 的實測中，ACM 在 2.4 GHz 約 63–83%；**AXM／AXML 的注入測試會失敗**（顯示 `Found 0 APs`／`No Answer`，主因是 kernel 6.16 起 mac80211 chanctx 的退化，並非晶片限制），且監聽表現偏弱。以上在 Jetson 上尚未實測。
+**預期結果**：介面會變成 `wlan0mon`，代表監聽模式已啟用。`aireplay-ng --test` 的注入成功率因網路卡而異：在 ASUS GX10／kernel 6.17 的第二輪實測中，ACM 在 2.4 GHz 為 73%；**AXM／AXML 的監聽與注入在該處未驗證**（監聽收不到 beacon，注入測試無法開始）。以上在 Jetson 上尚未實測。
 
 > ⚠️ **供電提醒**：Orin Nano 的 USB 連接埠在高負載下可能供電不穩。如果你的網路卡是高功率型號，建議搭配**有獨立供電的 USB Hub**。另外也留意 Jetson 的電源模式（`nvpmodel`）——如果目前是降頻的省電模式，也可能影響 USB 供電穩定度，可以嘗試切換到較高效能的電源模式。
 
