@@ -2,14 +2,14 @@
 id: alfa-driver-mt7921aun
 title: MT7921AUN Driver Guide (AWUS036AXM / AWUS036AXML)
 sidebar_position: 3
-description: MT7921AUN chipset deep-dive — the in-kernel mt7921u driver behind the AWUS036AXM and AWUS036AXML (Wi-Fi 6E). Tested on ASUS GX10 / Ubuntu 24.04 - AP on 2.4 / 5 / 6 GHz, WPA3 and Bluetooth work; monitor mode and injection are unverified on kernel 6.17.
+description: MT7921AUN chipset deep-dive — the in-kernel mt7921u driver behind the AWUS036AXM and AWUS036AXML (Wi-Fi 6E). Tested on ASUS GX10 / Ubuntu 24.04 - AP on 2.4 / 5 / 6 GHz, WPA3 and Bluetooth work. Monitor mode and injection — unverified on the ARM platform (kernel 6.17), passed on Ubuntu 24.04 x86 (kernel 7.0).
 tags: [alfa, drivers, mt7921aun, wifi-6e, bluetooth, kernel]
 keywords: [MT7921AU driver, MT7921AUN driver, mt7921u, AWUS036AXML, Wi-Fi 6E Linux, AWUS036AXM]
 ---
 
 # MT7921AUN Driver Guide (AWUS036AXM / AWUS036AXML)
 
-> **Quick Summary**: The **MediaTek MT7921AUN** — the chip in both the AWUS036AXM and the AWUS036AXML — uses one in-kernel driver, `mt7921u`, **mainline since kernel 5.18** — no DKMS. Tested on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): AP on 2.4 / 5 / 6 GHz, WPA3-SAE and Bluetooth 5.2 work on the AXM (round 2), and the AXML's 6 GHz AP and Bluetooth were verified in round 1. **Monitor mode and packet injection are unverified on GX10 / kernel 6.17** (monitor received frames but no beacons).
+> **Quick Summary**: The **MediaTek MT7921AUN** — the chip in both the AWUS036AXM and the AWUS036AXML — uses one in-kernel driver, `mt7921u`, **mainline since kernel 5.18** — no DKMS. Tested on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia): AP on 2.4 / 5 / 6 GHz, WPA3-SAE and Bluetooth 5.2 work on the AXM (round 2), and the AXML's 6 GHz AP and Bluetooth were verified in round 1. **Monitor mode and packet injection are unverified on GX10 / kernel 6.17** (monitor received frames but no beacons). **On Ubuntu 24.04 x86 (kernel 7.0) both passed** for the AXM and the AXML (injection 30/30 on 2.4 and 5 GHz; see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/)).
 
 ## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
 
@@ -18,12 +18,12 @@ keywords: [MT7921AU driver, MT7921AUN driver, mt7921u, AWUS036AXML, Wi-Fi 6E Lin
 - AXML (round 1): AP 2.4 GHz and 5 GHz (80 MHz), WPA3-SAE, VIF; **6 GHz AP verified** (WPA3-SAE AP on ch37 / 6135 MHz, iPhone 15 Pro joined at 802.11ax); **Bluetooth verified** (controller up, 31 BLE + 1 classic device scanned, WiFi + BT coexist).
 - IBSS and mesh are not listed by `iw`; active monitor 🟡 (round 1); P2P not tested.
 
-### Monitor mode and injection: unverified on GX10 / kernel 6.17
+### Monitor mode and injection: unverified on ARM (kernel 6.17), passed on x86 (kernel 7.0)
 
-On this host the MT7921 cards received frames in monitor mode but **no beacons**, so `aireplay-ng --test` could not start and `hcxdumptool` saw 0 beacons. Monitor mode, injection, deauth and WPA handshake capture are therefore **unverified on GX10 / kernel 6.17** for both the AXM and the AXML. This is an observation on this host with this kernel and firmware, not a statement that the adapters cannot do monitor mode or injection.
+On this host the MT7921 cards received frames in monitor mode but **no beacons**, so `aireplay-ng --test` could not start and `hcxdumptool` saw 0 beacons. Monitor mode, injection, deauth and WPA handshake capture are therefore **unverified on GX10 / kernel 6.17** for both the AXM and the AXML. This is an observation on this host with this kernel and firmware, not a statement that the adapters cannot do monitor mode or injection. On Ubuntu 24.04 x86 (kernel 7.0) both cards passed monitor mode (2.4 and 5 GHz beacons received) and injection (`aireplay-ng --test` 30/30 on 2.4 and 5 GHz).
 
 - `iw` reported 3 dBm TX power after monitor mode (round 1). If the AP beacon becomes too weak for phones to see the SSID, replug the adapter. Transmit power is not claimed.
-- If you need injection / handshake work today, use a card with verified injection — the ACM, ACHM, ACH, ACS, EACS, AX or AXER (see the [adapter comparison](/alfa-network/wifi-adapter-comparison/)).
+- On ARM hosts, if you need injection / handshake work today, use a card with verified injection — the ACM, ACHM, ACH, ACS, EACS, AX or AXER (see the [adapter comparison](/alfa-network/wifi-adapter-comparison/)).
 
 ## Concept: what you get with MT7921AUN
 
@@ -125,7 +125,7 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**Expected output**: beacons are received on 2.4 and 5 GHz, with fewer frames than the MT7612U/Realtek cards. **Injection (`aireplay-ng --test`) failed on stock kernel 6.17** — see the section above. Do not run `airmon-ng check kill` on a desktop/GX10 (it stops NetworkManager).
+**Expected output**: on Ubuntu 24.04 x86 (kernel 7.0) beacons are received on 2.4 and 5 GHz and injection (`aireplay-ng --test`) passed (30/30 on both bands). On the ARM platform (kernel 6.17) monitor mode received frames but no beacons, so injection is unverified there — see the section above. Do not run `airmon-ng check kill` on a desktop/GX10 (it stops NetworkManager).
 
 > **You might be wondering** — *"Does monitor mode work on 6 GHz?"* 6 GHz AP operation was verified on the AXM (round 2) and the AXML (round 1); 6 GHz client mode was not tested. Monitor capture on 6 GHz was **not tested**; if you try it and see nothing, test on 5 GHz first to isolate the driver from the environment.
 
@@ -151,8 +151,8 @@ pair <MAC>
 | `dmesg` shows firmware load failure | Stale firmware blob | Update `linux-firmware`, unplug/replug |
 | 6 GHz channels missing (AXML) | Regulatory domain unset | `sudo iw reg set <CC>`; bounce the interface |
 | BT devices not found | `btusb` not loaded | `sudo modprobe btusb` |
-| Monitor mode receives frames but no beacons | Seen on GX10 / kernel 6.17 (monitor unverified there); 6 GHz monitor not tested | Verify an AP is in range; try another host or kernel |
-| Injection / deauth finds 0 APs | Monitor saw no beacons on GX10 / kernel 6.17 (unverified) | Use a card with verified injection |
+| Monitor mode receives frames but no beacons | Seen on GX10 / kernel 6.17 (monitor unverified there; passed on Ubuntu 24.04 x86, kernel 7.0); 6 GHz monitor not tested | Verify an AP is in range; try another host or kernel |
+| Injection / deauth finds 0 APs | Monitor saw no beacons on GX10 / kernel 6.17 (unverified); passed on Ubuntu 24.04 x86 (kernel 7.0) | On ARM hosts, use a card with verified injection |
 | No `wlx` interface after re-plug (AXML) | Composite WiFi + BT probe stuck | Use a different USB port |
 
 ## References

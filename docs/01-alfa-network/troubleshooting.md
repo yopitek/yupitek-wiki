@@ -22,7 +22,7 @@ flowchart TD
     E -->|"Yes"| G{"Works in managed mode?"}
     G -->|"No"| H["Config problem:<br/>NetworkManager, rfkill, reg domain"]
     G -->|"Yes"| I{"Monitor mode is the goal?"}
-    I -->|"Yes, but fails"| J["Replug (RX stall), check channel and reg domain,<br/>MT7921 cards: injection unverified on GX10 / kernel 6.17"]
+    I -->|"Yes, but fails"| J["Replug (RX stall), check channel and reg domain,<br/>MT7921 cards: injection unverified on ARM (kernel 6.17),<br/>passed on Ubuntu 24.04 x86 (kernel 7.0)"]
     I -->|"All fine"| K["You are done — enjoy!"]
 ```
 
@@ -140,12 +140,12 @@ sudo iw dev <monitor-interface> info   # confirm it really is type monitor
 ```
 
 ### Root cause
-You are on a channel no AP is using (injection needs an AP to reply to), **or** the RF environment is empty (isolated lab), **or** (5 GHz) the regulatory domain blocks TX, **or** the adapter is an **AWUS036AXM / AXML**: on GX10 / kernel 6.17 the MT7921 cards received no beacons in monitor mode, so `aireplay-ng --test` could not start and monitor / injection are unverified there. On older kernels with a community DKMS driver, a driver built without monitor/injection support is another possible cause.
+You are on a channel no AP is using (injection needs an AP to reply to), **or** the RF environment is empty (isolated lab), **or** (5 GHz) the regulatory domain blocks TX, **or** the adapter is an **AWUS036AXM / AXML**: on GX10 / kernel 6.17 the MT7921 cards received no beacons in monitor mode, so `aireplay-ng --test` could not start and monitor / injection are unverified there. On Ubuntu 24.04 x86 (kernel 7.0) both cards passed monitor mode and injection (30/30 on 2.4 and 5 GHz); see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/). On older kernels with a community DKMS driver, a driver built without monitor/injection support is another possible cause.
 
 ### Fix
 1. Lock a channel with active APs: `sudo iw dev <monitor-interface> set channel 6`
 2. 5 GHz: run `sudo iw reg set US` before the test, and restore your region afterwards (on the GX10 we restored with `sudo iw reg set TW`).
-3. Retest. Still 0/30 on an MT7921 card (AXM / AXML)? That is the known stock-6.17 limitation — use another card (ACM, ACHM, ACH, ACS, EACS, AX, AXER passed on 2.4 GHz). On a kernel older than your card's in-kernel version with a Realtek card, see the DKMS driver pages: [rtl8812au](/alfa-network/drivers/rtl8812au/), [rtl8811au](/alfa-network/drivers/rtl8811au/), [rtl8832bu](/alfa-network/drivers/rtl8832bu/).
+3. Retest. Still 0/30 on an MT7921 card (AXM / AXML)? On the ARM platform (kernel 6.17) that is the known stock-6.17 limitation — use another card (ACM, ACHM, ACH, ACS, EACS, AX, AXER passed on 2.4 GHz). On Ubuntu 24.04 x86 (kernel 7.0) the AXM / AXML passed (30/30 on 2.4 and 5 GHz). On a kernel older than your card's in-kernel version with a Realtek card, see the DKMS driver pages: [rtl8812au](/alfa-network/drivers/rtl8812au/), [rtl8811au](/alfa-network/drivers/rtl8811au/), [rtl8832bu](/alfa-network/drivers/rtl8832bu/).
 4. In a dead RF zone, create your own AP with a phone hotspot on the same channel.
 
 ---

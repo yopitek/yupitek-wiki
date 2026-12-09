@@ -20,7 +20,7 @@ Ubuntu treats Wi-Fi adapters as *polite clients*: they only capture their own tr
 1. **Monitor mode** — capture *every* frame on a channel, not just your connection.
 2. **Packet injection** — transmit raw crafted frames (deauth, probe requests, handshake replays).
 
-Not every chipset can do both. On our GX10 tests (kernel 6.17) seven of the nine adapters did both (the ACS in round 1 only); on the **AWUS036AXM / AXML** monitor mode and injection are **unverified on GX10 / kernel 6.17** (monitor received frames but no beacons). When your kernel is new enough every adapter uses its in-kernel driver, so no driver installation is needed. DKMS is only for older kernels.
+Not every chipset can do both. On our GX10 tests (kernel 6.17) seven of the nine adapters did both (the ACS in round 1 only); on the **AWUS036AXM / AXML** monitor mode and injection are **unverified on GX10 / kernel 6.17** (monitor received frames but no beacons). On Ubuntu 24.04 x86 (kernel 7.0) both cards passed monitor mode and injection (30/30 on 2.4 and 5 GHz); see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/). When your kernel is new enough every adapter uses its in-kernel driver, so no driver installation is needed. DKMS is only for older kernels.
 
 > **Note**: Kali/NetHunter were not tested on real hardware. The driver advice here is decided by kernel version only.
 
@@ -155,7 +155,7 @@ sudo aireplay-ng --test wlan0mon
 12:34:56  30/30:  100%
 ```
 
-**`30/30: 100%`** — that is the magic line. It means the adapter injected 30 probe requests and heard all 30, proving both TX and RX work on monitor mode. If you see `Failed` or a low percentage, the adapter is not actually injecting — see the common errors table below. On the MT7921 cards (AWUS036AXM / AXML) this test could not start on GX10 / kernel 6.17 because monitor mode received no beacons: monitor mode and injection are unverified there, and it is not a mistake in your setup.
+**`30/30: 100%`** — that is the magic line. It means the adapter injected 30 probe requests and heard all 30, proving both TX and RX work on monitor mode. If you see `Failed` or a low percentage, the adapter is not actually injecting — see the common errors table below. On the MT7921 cards (AWUS036AXM / AXML) this test could not start on GX10 / kernel 6.17 because monitor mode received no beacons: monitor mode and injection are unverified there, and it is not a mistake in your setup. On Ubuntu 24.04 x86 (kernel 7.0) both cards passed this test (30/30 on 2.4 and 5 GHz).
 
 ## Step 6: Point your tools at it
 
@@ -184,7 +184,7 @@ sudo nmcli dev set wlan0 managed yes
 | DKMS build fails with "No rule to make target" | Kali kernel too new for the repo snapshot | `cd /opt/rtl8812au && sudo git pull && sudo make dkms_install` |
 | Monitor mode dies after a few minutes | USB power saving / thermal throttle | Use a powered USB hub or USB 3.0 port; `sudo iwconfig wlan0mon txpower 20` |
 | `airmon-ng` warns that processes "could cause trouble" | NetworkManager / wpa_supplicant are running | Do **not** run `airmon-ng check kill` (it kills NetworkManager and your network); use `sudo nmcli dev set wlan0 managed no` instead |
-| `aireplay-ng --test` shows `Found 0 APs` / `No Answer` on an AWUS036AXM / AXML | On GX10 / kernel 6.17 the MT7921 cards received no beacons in monitor mode, so monitor and injection are unverified there | Use a card with verified injection (ACM, ACHM, ACH, ACS, EACS, AX, AXER); AXM / AXML are fine as AP or client |
+| `aireplay-ng --test` shows `Found 0 APs` / `No Answer` on an AWUS036AXM / AXML | On GX10 / kernel 6.17 the MT7921 cards received no beacons in monitor mode, so monitor and injection are unverified there; on Ubuntu 24.04 x86 (kernel 7.0) both passed | On ARM hosts, use a card with verified injection (ACM, ACHM, ACH, ACS, EACS, AX, AXER); AXM / AXML are fine as AP or client. On Ubuntu 24.04 x86 (kernel 7.0) the AXM / AXML passed |
 | Adapter works in managed mode but `monitor` not listed in `iw` | Driver built without monitor support | Rebuild with aircrack-ng repos (they enable monitor + VIF) |
 
 > **You might be wondering** — *"Is it legal to capture this stuff?"* Monitor mode and injection are technical capabilities, not a license. In most jurisdictions, capturing or injecting on networks you do not own or lack permission to test is illegal. Every course lab assumes you test on **your own AP or a lab network**. Keep it there.

@@ -2,14 +2,14 @@
 id: alfa-driver-mt7921aun
 title: MT7921AUN 驅動程式指南（AWUS036AXM / AWUS036AXML）
 sidebar_position: 3
-description: MT7921AUN 晶片深入探討——AWUS036AXM 與 AWUS036AXML（Wi-Fi 6E）背後的內建於核心 mt7921u 驅動程式，含核心需求、2.4／5／6 GHz AP、藍芽，以及監聽模式與封包注入在 kernel 6.17 上未驗證的說明。
+description: MT7921AUN 晶片深入探討——AWUS036AXM 與 AWUS036AXML（Wi-Fi 6E）背後的內建於核心 mt7921u 驅動程式，含核心需求、2.4／5／6 GHz AP、藍芽，以及監聽模式與封包注入在 ARM 平台（kernel 6.17）上未驗證、在 Ubuntu 24.04 x86（kernel 7.0）上實測通過的說明。
 tags: [alfa, 驅動程式, mt7921aun, wifi-6e, 藍芽, 核心]
 keywords: [MT7921AUN 驅動程式, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036AXM]
 ---
 
 # MT7921AUN 驅動程式指南（AWUS036AXM / AWUS036AXML）
 
-> **一句話定位（One-liner）**：**MediaTek MT7921AUN** 驅動 **AWUS036AXM** 與 **AWUS036AXML**（兩者皆為 Wi-Fi 6E、含 6 GHz 頻段的 AXE3000），共用 `mt7921u` 驅動程式。它的 `mt7921u` 驅動程式**自核心 5.18 起進入主線**——備受喜愛的 MT7612U 的現代繼任者，也是這個產品線在 Linux 上通往 6 GHz 的路徑。在 ASUS GX10（kernel 6.17）上，AXM 的 2.4／5／6 GHz AP、WPA3 與藍芽 5.2 已實測（第二輪），AXML 的 6 GHz AP 與藍芽在第一輪實測；**監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證**（monitor 收得到訊框，但收不到 beacon）。
+> **一句話定位（One-liner）**：**MediaTek MT7921AUN** 驅動 **AWUS036AXM** 與 **AWUS036AXML**（兩者皆為 Wi-Fi 6E、含 6 GHz 頻段的 AXE3000），共用 `mt7921u` 驅動程式。它的 `mt7921u` 驅動程式**自核心 5.18 起進入主線**——備受喜愛的 MT7612U 的現代繼任者，也是這個產品線在 Linux 上通往 6 GHz 的路徑。在 ASUS GX10（kernel 6.17）上，AXM 的 2.4／5／6 GHz AP、WPA3 與藍芽 5.2 已實測（第二輪），AXML 的 6 GHz AP 與藍芽在第一輪實測；**監聽模式與封包注入：ARM 平台（kernel 6.17）未驗證**（monitor 收得到訊框，但收不到 beacon）；**Ubuntu 24.04 x86（kernel 7.0）：實測通過**（2.4／5 GHz 注入皆 30/30，見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)）。
 
 ## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
 
@@ -29,9 +29,9 @@ keywords: [MT7921AUN 驅動程式, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036
 | P2P | 未測試（需第二台設備） | 未測試（需第二台設備） |
 | 藍芽 | ✅ 藍芽 5.2（HCI version 11），Wi-Fi 與藍芽可共存 | ✅ 實測可用（控制器 UP、掃到 31 個 BLE + 1 個經典藍芽裝置，Wi-Fi 與藍芽可共存） |
 
-### 監聽模式與注入：在 GX10 / kernel 6.17 上未驗證
+### 監聽模式與注入：ARM 平台（kernel 6.17）未驗證；Ubuntu 24.04 x86（kernel 7.0）實測通過
 
-在這台主機上，MT7921 的卡在監聽模式收得到訊框但**收不到 beacon**，因此 `aireplay-ng --test` 無法開始，`hcxdumptool` 也只看到 0 個 beacon。所以 AXM 與 AXML 的監聽模式、注入、deauth 與 WPA handshake 擷取在 **GX10 / kernel 6.17 上都未驗證**。這是本機在這個 kernel 與韌體下的觀察，不代表這兩張卡不能做監聽或注入。`iw` 切過監聽模式後曾回報 TX 功率 3 dBm（第一輪）；不宣稱發射功率。若你目前就需要注入或滲透測試用途，請改選已驗證注入的 [AWUS036ACM](/alfa-network/products/awus036acm/)、[AWUS036ACH](/alfa-network/products/awus036ach/) 等型號。
+在這台主機上，MT7921 的卡在監聽模式收得到訊框但**收不到 beacon**，因此 `aireplay-ng --test` 無法開始，`hcxdumptool` 也只看到 0 個 beacon。所以 AXM 與 AXML 的監聽模式、注入、deauth 與 WPA handshake 擷取在 **GX10 / kernel 6.17 上都未驗證**。這是本機在這個 kernel 與韌體下的觀察，不代表這兩張卡不能做監聽或注入。`iw` 切過監聽模式後曾回報 TX 功率 3 dBm（第一輪）；不宣稱發射功率。若你目前需要在 ARM 平台上做注入或滲透測試，請改選已驗證注入的 [AWUS036ACM](/alfa-network/products/awus036acm/)、[AWUS036ACH](/alfa-network/products/awus036ach/) 等型號。在 Ubuntu 24.04 x86（kernel 7.0）上，AXM 與 AXML 的監聽模式（2.4 與 5 GHz 都收得到 beacon）與封包注入（`aireplay-ng --test` 2.4 與 5 GHz 皆 30/30）都實測通過，見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)。
 
 ## 概念：MT7921AUN 給你什麼
 
@@ -130,7 +130,7 @@ sudo ip link set $IF up
 sudo iw dev $IF set channel 36
 ```
 
-**預期輸出**：`iw dev $IF info` 顯示 `type monitor`，請勿使用 `airmon-ng check kill`（會關閉 NetworkManager）。在 GX10 / kernel 6.17 上 monitor 收不到 beacon，因此監聽與 `aireplay-ng --test` 注入在本機上未驗證（見上方說明）。
+**預期輸出**：`iw dev $IF info` 顯示 `type monitor`，請勿使用 `airmon-ng check kill`（會關閉 NetworkManager）。在 GX10 / kernel 6.17 上 monitor 收不到 beacon，因此監聽與 `aireplay-ng --test` 注入在本機上未驗證（見上方說明）。在 Ubuntu 24.04 x86（kernel 7.0）上兩者都實測通過。
 
 > **你可能會想問**——*「監聽模式在 6 GHz 上可用嗎？」* 6 GHz 監聽未測試；6 GHz AP 已在 AXM（第二輪）與 AXML（第一輪）實測，6 GHz 用戶端模式未測試。
 
@@ -156,8 +156,8 @@ pair <MAC>
 | `dmesg` 顯示韌體載入失敗 | 韌體 blob 過期 | 更新 `linux-firmware`，拔下/重新插上 |
 | 6 GHz 頻道消失（AXML） | 法規領域未設定 | `sudo iw reg set <CC>`；重新啟動介面 |
 | 找不到 BT 裝置 | `btusb` 未載入 | `sudo modprobe btusb` |
-| 監聽模式收得到訊框但收不到 beacon | 在 GX10 / kernel 6.17 上觀察到（該處監聽未驗證）；6 GHz 監聽未測試 | 確認附近有 AP；改用其他主機或 kernel 測試 |
-| 注入 0/30 / Found 0 APs / deauth 無效 | 在 GX10 / kernel 6.17 上 monitor 收不到 beacon（未驗證） | 非設定問題；請改用已驗證注入的型號（如 ACM / ACH） |
+| 監聽模式收得到訊框但收不到 beacon | 在 GX10 / kernel 6.17 上觀察到（該處監聽未驗證）；在 Ubuntu 24.04 x86（kernel 7.0）上監聽實測通過；6 GHz 監聽未測試 | 確認附近有 AP；改用其他主機或 kernel 測試 |
+| 注入 0/30 / Found 0 APs / deauth 無效 | 在 GX10 / kernel 6.17 上 monitor 收不到 beacon（未驗證）；在 Ubuntu 24.04 x86（kernel 7.0）上注入實測通過 | 非設定問題；在 ARM 平台上請改用已驗證注入的型號（如 ACM / ACH） |
 | 重插後 `lsusb` 有裝置但沒有 `wlx` 介面（AXML） | BT+WiFi 複合裝置重插競態 | 換一個 USB 孔重插 |
 
 ## 參考資料

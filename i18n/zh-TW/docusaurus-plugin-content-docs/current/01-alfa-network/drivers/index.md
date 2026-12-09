@@ -29,7 +29,7 @@ flowchart LR
 |---------|----------|----------------|------------|-------|
 | MT7612U | AWUS036ACM | `mt76x2u` | ✅ 內建（4.19+） | [MT7612U 指南](/alfa-network/drivers/mt7612u/) |
 | MT7610U | AWUS036ACHM | `mt76x0u` | ✅ 內建（4.19+） | [MT7610U 指南](/alfa-network/drivers/mt7610u/) |
-| MT7921AUN | AWUS036AXM、AWUS036AXML | `mt7921u` | ✅ 內建（5.18+）；監聽模式與封包注入在 kernel 6.17 上未驗證 | [MT7921AUN 指南](/alfa-network/drivers/mt7921aun/) |
+| MT7921AUN | AWUS036AXM、AWUS036AXML | `mt7921u` | ✅ 內建（5.18+）；監聽模式與封包注入：ARM（kernel 6.17）未驗證；x86（kernel 7.0）實測通過 | [MT7921AUN 指南](/alfa-network/drivers/mt7921aun/) |
 | RTL8812AU | AWUS036ACH | `rtw88_8812au` | ✅ 內建（6.14+） | [RTL8812AU 指南](/alfa-network/drivers/rtl8812au/) |
 | RTL8811AU | AWUS036ACS | `rtw88_8821au` | ✅ 內建（6.14+） | [RTL8811AU 指南](/alfa-network/drivers/rtl8811au/) |
 | RTL8832BU | AWUS036AX、AWUS036AXER | `rtw89_8852bu` | ✅ 內建（6.17+） | [RTL8832BU 指南](/alfa-network/drivers/rtl8832bu/) |
@@ -41,6 +41,6 @@ flowchart LR
 2. **MediaTek 晶片？** 你完成了——驅動程式在核心內（MT7612U、MT7610U 自 4.19，MT7921AUN 自 5.18）。直接前往指南，用 `dmesg` / `iw dev` 確認並啟用監聽模式（monitor mode）。
 3. **Realtek 晶片？** 先用 `uname -r` 確認 kernel：kernel 夠新時驅動程式已內建，不需 DKMS（RTL8821CU ≥ 6.2、RTL8812AU / RTL8811AU ≥ 6.14、RTL8832BU ≥ 6.17；Ubuntu 24.04 對應 GA 6.8、HWE 6.14、6.17）；低於該版本的舊系統才需依照對應指南建置社群 DKMS 模組（核心更新後需要 `sudo dkms autoinstall`）。
 
-4. **需要封包注入？** MT7921 系列無線網路卡（AWUS036AXM / AXML）的監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證；請見[無線網路卡比較](/alfa-network/wifi-adapter-comparison/)。
+4. **需要封包注入？** MT7921 系列無線網路卡（AWUS036AXM / AXML）的監聽模式與封包注入在 ARM 平台（kernel 6.17）上未驗證，在 Ubuntu 24.04 x86（kernel 7.0）上實測通過（見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)）；請見[無線網路卡比較](/alfa-network/wifi-adapter-comparison/)。
 
 完整的系統教學在 [Linux 設定指南](/alfa-network/linux-setup-ubuntu/) 與[相容性矩陣](/alfa-network/linux-compatibility-matrix/) 中。

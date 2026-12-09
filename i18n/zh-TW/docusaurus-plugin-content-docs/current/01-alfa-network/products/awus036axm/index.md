@@ -2,14 +2,14 @@
 id: alfa-product-awus036axm
 title: ALFA AWUS036AXM——Wi-Fi 6E AXE3000 + 藍牙 5.2
 sidebar_position: 12
-description: ALFA AWUS036AXM——Wi-Fi 6E MT7921AUN AXE3000 三頻無線網路卡，含藍牙 5.2、USB 3.2 與內建於核心的 mt7921u 驅動程式。已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測——2.4／5／6 GHz AP、WPA3 與藍牙 5.2 可用；監聽模式與封包注入在 kernel 6.17 上未驗證。
+description: ALFA AWUS036AXM——Wi-Fi 6E MT7921AUN AXE3000 三頻無線網路卡，含藍牙 5.2、USB 3.2 與內建於核心的 mt7921u 驅動程式。已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測——2.4／5／6 GHz AP、WPA3 與藍牙 5.2 可用；監聽模式與封包注入在 ARM 平台（kernel 6.17）上未驗證，在 Ubuntu 24.04 x86（kernel 7.0）上實測通過。
 tags: [alfa, 無線網路卡, mt7921au, wifi-6, 藍牙, ax3000]
 keywords: [AWUS036AXM, MT7921AUN, AX3000, 藍牙 5.2 無線網路卡, 內建於核心 WiFi 6]
 ---
 
 # ALFA AWUS036AXM——Wi-Fi 6E AXE3000 + 藍牙 5.2
 
-> **一句話定位（Quick Summary）**：**AWUS036AXM** 是 ALFA 的 **Wi-Fi 6E** 三頻 dongle——一支 **MT7921AUN AXE3000** 無線網路卡（2.4 / 5 / 6 GHz，與 AXML 使用相同的 `mt7921u` 驅動程式），含 **藍牙 5.2**、USB 3.2、兩支天線，以及**內建於核心的驅動程式**（自 Linux 5.18 起的 `mt7921u`）。已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測（第二輪）：2.4 GHz、5 GHz（80 MHz）與 6 GHz（HE20）AP、三個頻段的 WPA3 交握、藍牙 5.2 與 STA + AP 皆可用。**只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）**——2.4 與 5 GHz 時手機以 HT／VHT 速率連線。**監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證**（monitor 收得到訊框，但收不到 beacon）。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036AXM** 是 ALFA 的 **Wi-Fi 6E** 三頻 dongle——一支 **MT7921AUN AXE3000** 無線網路卡（2.4 / 5 / 6 GHz，與 AXML 使用相同的 `mt7921u` 驅動程式），含 **藍牙 5.2**、USB 3.2、兩支天線，以及**內建於核心的驅動程式**（自 Linux 5.18 起的 `mt7921u`）。已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測（第二輪）：2.4 GHz、5 GHz（80 MHz）與 6 GHz（HE20）AP、三個頻段的 WPA3 交握、藍牙 5.2 與 STA + AP 皆可用。**只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）**——2.4 與 5 GHz 時手機以 HT／VHT 速率連線。**監聽模式與封包注入：ARM 平台（kernel 6.17）未驗證**（monitor 收得到訊框，但收不到 beacon）；**Ubuntu 24.04 x86（kernel 7.0）：實測通過**（見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)）。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -23,8 +23,8 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 藍牙 5.2 無線網路卡, 內建於�
 | 藍牙 | **BT 5.2**（已測試：HCI version 11） |
 | MIMO | 2×2 |
 | Linux 驅動程式 | `mt7921u`——**自 5.18 起內建於核心** |
-| 監聽模式 | 在 GX10 / kernel 6.17 上未驗證（monitor 收得到訊框，但收不到 beacon） |
-| 封包注入 | 在 GX10 / kernel 6.17 上未驗證（monitor 收不到 beacon，測試無法開始） |
+| 監聽模式 | ARM 平台（kernel 6.17）：未驗證（monitor 收得到訊框，但收不到 beacon）；Ubuntu 24.04 x86（kernel 7.0）：實測通過（2.4／5 GHz 皆收得到 beacon） |
+| 封包注入 | ARM 平台（kernel 6.17）：未驗證（monitor 收不到 beacon，測試無法開始）；Ubuntu 24.04 x86（kernel 7.0）：實測通過（2.4／5 GHz 皆 30/30） |
 
 ## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
 
@@ -44,7 +44,6 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 藍牙 5.2 無線網路卡, 內建於�
 | Injection | 未驗證 | 未驗證 | — |
 | AP 熱點 | ✅（HT20） | ✅（80 MHz） | ✅ HE20（iPhone 15 Pro，HE-MCS 11，2 串流）；HE80：AP 可啟動，手機用戶端未驗證 |
 | WPA3-SAE（AP 端） | ✅（用戶端為 HT 速率） | ✅（用戶端為 VHT 速率） | ✅ HE20——**唯一證實 WPA3 + Wi-Fi 6（HE）的頻段** |
-| AP 熱點 | ✅ | ✅（80 MHz） |
 
 | 進階功能 | 結果 |
 |---|---|
@@ -72,7 +71,7 @@ iw dev
 完整測試報告：[AWUS036AXM 於 ASUS GX10 / Ubuntu 的實測報告](https://yupitek.com/zh-tw/blog/awus036axm-asus-gx10-ubuntu-test-report/)。
 
 **備註**：
-- 監聽模式與注入：在 GX10 / kernel 6.17 上，這張卡在監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始。這是本機上的觀察，**不代表**這張卡不能做監聽或注入；兩者在此都未驗證。`hcxdumptool` 的情況相同（0 個 beacon）。
+- 監聽模式與注入：在 GX10 / kernel 6.17 上，這張卡在監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始。這是本機上的觀察，**不代表**這張卡不能做監聽或注入；兩者在此都未驗證。`hcxdumptool` 的情況相同（0 個 beacon）。在 Ubuntu 24.04 x86（kernel 7.0）上，監聽模式與注入都實測通過（`aireplay-ng --test` 2.4 與 5 GHz 皆 30/30）。
 - WPA3：2.4、5、6 GHz 都完成交握。2.4 與 5 GHz 即使 AP 開啟 HE，手機仍以 HT／VHT 速率連線，所以不能解讀為「WPA3 全頻段 HE」。
 - 6 GHz：已驗證 HE20 搭配 WPA3（iPhone 15 Pro，HE-MCS 11，2 串流）。6 GHz 80 MHz 時 AP 可啟動，但手機用戶端未驗證。不宣稱 160 MHz。
 - 實測 USB 連線：經 USB-A 母轉 USB-C 公 OTG 線為 480M；這張卡是 USB 3 接頭，USB 3 未驗證。不宣稱吞吐量數字與發射功率。
@@ -83,7 +82,7 @@ iw dev
 
 就速度與功能而言，AXM 是備受喜愛的 [AWUS036ACM](/alfa-network/products/awus036acm/) 的現代接班人——MediaTek 無線電、內建驅動程式、沒有 DKMS 的麻煩——但整整升級了一個世代：**AX3000** 速度（5 GHz 最高 1200 Mbps，依 ALFA 規格表）、同一支 USB 裝置上的**藍牙 5.2**，以及更新的無線電。
 
-就日常 Linux 使用而言，它的吸引力和 ACM 相同：作為用戶端或 AP 無線網路卡，**它就是能用**。驅動程式在核心裡（5.18+）、三個頻段的 AP、WPA3 與藍牙 5.2 都已測試，而且 WiFi 與藍牙共用同一個 USB 連接埠。不過，若你的資安課程需要注入，請注意監聽模式與注入在所測試的 kernel 上未驗證——請改用已驗證注入的卡，例如 ACM 或 Realtek 的卡。
+就日常 Linux 使用而言，它的吸引力和 ACM 相同：作為用戶端或 AP 無線網路卡，**它就是能用**。驅動程式在核心裡（5.18+）、三個頻段的 AP、WPA3 與藍牙 5.2 都已測試，而且 WiFi 與藍牙共用同一個 USB 連接埠。不過，若你的資安課程需要注入，請注意監聽模式與注入在 ARM 平台（kernel 6.17）上未驗證——在 ARM 平台上請改用已驗證注入的卡，例如 ACM 或 Realtek 的卡；在 Ubuntu 24.04 x86（kernel 7.0）上，AXM 的監聽與注入已實測通過。
 
 ## 安裝與驅動程式
 
@@ -118,7 +117,7 @@ pair <MAC>
 
 **預期輸出**：Wi-Fi 已啟用；你的藍牙裝置顯示 `Pairing successful`。AXM 上的用戶端連線與藍牙配對都未測試（第二輪測試了藍牙控制器與 WiFi + 藍牙共存）。
 
-### 監聽模式（在所測試的 kernel 上未驗證）
+### 監聽模式（ARM 平台 kernel 6.17 未驗證；Ubuntu 24.04 x86 kernel 7.0 實測通過）
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -130,17 +129,18 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**預期輸出**：在 GX10 / kernel 6.17 上收得到訊框但收不到 beacon，因此監聽模式與注入在本機上未驗證。
+**預期輸出**：在 GX10 / kernel 6.17 上收得到訊框但收不到 beacon，因此監聽模式與注入在本機上未驗證。在 Ubuntu 24.04 x86（kernel 7.0）上，2.4 與 5 GHz 都收得到 beacon，監聽與注入皆實測通過。
 
 ## 相容性
 
 | 平臺 | 支援 | 注意事項 |
 |---|---|---|
 | Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ AP（2.4 / 5 / 6 GHz）／ WPA3 ／藍牙已實測 | 監聽與注入未驗證 |
+| Ubuntu 24.04 x86（kernel 7.0） | ✅ 監聽與注入實測通過 | 監聽：2.4／5 GHz 皆收得到 beacon；注入：2.4／5 GHz 皆 30/30；見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/) |
 | Ubuntu / Kali（其他版本） | ✅ 內建於核心（kernel 5.18+） | 我們未測試 |
 | NetHunter / Android | 未測試 | 手機上需要 5.18+ 的 kernel |
 | Windows | 我們未測試 | ALFA 官方驅動程式 |
-| Raspberry Pi / Jetson（JetPack 6） | 我們未測試 | 內建於核心驅動；僅在 GX10 上實測 |
+| Raspberry Pi / Jetson（JetPack 6） | 我們未測試 | 內建於核心驅動；僅在 Ubuntu 24.04（ARM 測試平台與 x86 筆電）上實測 |
 
 ## 疑難排解
 
@@ -150,7 +150,7 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 | 看得到裝置但沒有介面 | 缺少韌體 | `sudo apt install linux-firmware`；重新插拔 |
 | 沒有藍牙 | 未載入 `btusb` | `sudo modprobe btusb` |
 | 手機看不到 AP 的 SSID | 切過監聽模式後 `iw` 回報 TX 功率為 3 dBm（第一輪） | 拔下再插回，或把手機靠近 |
-| 注入／deauth 找到 0 個 AP | 在 GX10 / kernel 6.17 上 monitor 收不到 beacon（未驗證） | 注入請改用已驗證注入的卡（ACM、ACHM、ACH、ACS、EACS、AX、AXER） |
+| 注入／deauth 找到 0 個 AP | 在 GX10 / kernel 6.17 上 monitor 收不到 beacon（未驗證）；在 Ubuntu 24.04 x86（kernel 7.0）上注入實測通過 | 在 ARM 平台上注入請改用已驗證注入的卡（ACM、ACHM、ACH、ACS、EACS、AX、AXER） |
 
 ## 相關資源
 

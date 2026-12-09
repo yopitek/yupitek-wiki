@@ -22,7 +22,7 @@ flowchart TD
     E -->|"Yes"| G{"Works in managed mode?"}
     G -->|"No"| H["Config problem:<br/>NetworkManager, rfkill, reg domain"]
     G -->|"Yes"| I{"Monitor mode is the goal?"}
-    I -->|"Yes, but fails"| J["Check channel and RF environment first;<br/>MT7921 cards: injection unverified on GX10 / kernel 6.17;<br/>on an older kernel Realtek DKMS driver may lack monitor support"]
+    I -->|"Yes, but fails"| J["Check channel and RF environment first;<br/>MT7921 cards: injection unverified on ARM kernel 6.17,<br/>passed on Ubuntu 24.04 x86 kernel 7.0;<br/>on an older kernel Realtek DKMS driver may lack monitor support"]
     I -->|"All fine"| K["You are done — enjoy!"]
 ```
 
@@ -141,7 +141,7 @@ sudo iw dev wlan0mon info   # confirm it really is type monitor
 
 ### 根本原因
 - 你在一個沒有 AP 使用的頻道上（注入需要 AP beacon 來回覆），或 RF 環境是空的（隔離的實驗室）。
-- **AWUS036AXM / AXML（`mt7921u`）**：在 GX10 / kernel 6.17 上，監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始，監聽與注入在該處未驗證，這不是設定問題；請改用已驗證注入的 ACM / ACHM / ACH / ACS / EACS / AX / AXER 等型號做注入。
+- **AWUS036AXM / AXML（`mt7921u`）**：在 GX10 / kernel 6.17 上，監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始，監聽與注入在該處未驗證，這不是設定問題；在 ARM 平台上請改用已驗證注入的 ACM / ACHM / ACH / ACS / EACS / AX / AXER 等型號做注入。在 Ubuntu 24.04 x86（kernel 7.0）上，AXM / AXML 的監聽與注入都實測通過（2.4／5 GHz 注入皆 30/30，見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)）。
 - **5 GHz 注入**：需先 `sudo iw reg set US` 解鎖 TX，測完還原（例如 `sudo iw reg set TW`）。
 - 僅適用舊 kernel 的 Realtek DKMS 驅動程式：驅動程式建置時可能沒有正確的監聽/注入支援。
 

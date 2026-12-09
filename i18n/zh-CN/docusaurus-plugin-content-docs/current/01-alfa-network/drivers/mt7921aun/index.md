@@ -2,23 +2,23 @@
 id: alfa-driver-mt7921aun
 title: MT7921AUN 驱动指南（AWUS036AXM / AWUS036AXML）
 sidebar_position: 3
-description: MT7921AUN 芯片组深度解析——AWUS036AXM 与 AWUS036AXML（Wi-Fi 6E）背后的内核内置 mt7921u 驱动，含内核要求、6 GHz、蓝牙，以及监听模式与数据包注入在 kernel 6.17 上未验证的说明。
+description: MT7921AUN 芯片组深度解析——AWUS036AXM 与 AWUS036AXML（Wi-Fi 6E）背后的内核内置 mt7921u 驱动，含内核要求、6 GHz、蓝牙，以及监听模式与数据包注入的实测说明（ARM 平台 kernel 6.17 未验证；Ubuntu 24.04 x86 kernel 7.0 实测通过）。
 tags: [alfa, 驱动程序, mt7921aun, wifi-6e, 蓝牙, 内核]
 keywords: [MT7921AUN 驱动, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036AXM]
 ---
 
 # MT7921AUN 驱动指南（AWUS036AXM / AWUS036AXML）
 
-> **一句话定位（One-liner）**：**MediaTek MT7921AUN** 驱动 **AWUS036AXM** 与 **AWUS036AXML**（两者都是 Wi-Fi 6E 三频 AXE3000）；两者同为 `mt7921u` 驱动。它的 `mt7921u` 驱动**自内核 5.18 起进入主线**——是备受喜爱的 MT7612U 的现代继任者，也是本产品线在 Linux 上通往 6 GHz 的路径（AXM 于第二轮、AXML 于第一轮实测 6 GHz AP 可运作）。**注意：监听模式与数据包注入在 GX10 / kernel 6.17 上未验证**——详见下方说明。
+> **一句话定位（One-liner）**：**MediaTek MT7921AUN** 驱动 **AWUS036AXM** 与 **AWUS036AXML**（两者都是 Wi-Fi 6E 三频 AXE3000）；两者同为 `mt7921u` 驱动。它的 `mt7921u` 驱动**自内核 5.18 起进入主线**——是备受喜爱的 MT7612U 的现代继任者，也是本产品线在 Linux 上通往 6 GHz 的路径（AXM 于第二轮、AXML 于第一轮实测 6 GHz AP 可运作）。**注意：监听模式与数据包注入：ARM 平台（kernel 6.17）：未验证；Ubuntu 24.04 x86（kernel 7.0）：实测通过**——详见下方说明。
 
-## 实测摘要：监听与注入在 GX10 / kernel 6.17 上未验证
+## 实测摘要：监听与注入（ARM 平台 kernel 6.17 未验证；x86 kernel 7.0 实测通过）
 
 **实测平台**：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia；USB ID `0e8d:7961`。AXM：第二轮（2026-11-23 至 2026-12-01）。AXML：第一轮结果（2026-11-16 至 2026-11-20）；第二轮待测。
 
 | 项目 | AXM / AXML 实测 |
 |---|---|
-| Monitor 2.4 GHz / 5 GHz | 在 GX10 / kernel 6.17 上未验证（monitor 收得到帧，但收不到 beacon） |
-| 注入 2.4 GHz / 5 GHz | 在 GX10 / kernel 6.17 上未验证（monitor 收不到 beacon，测试无法开始） |
+| Monitor 2.4 GHz / 5 GHz | 在 GX10 / kernel 6.17 上未验证（monitor 收得到帧，但收不到 beacon）；Ubuntu 24.04 x86（kernel 7.0）：实测通过 |
+| 注入 2.4 GHz / 5 GHz | 在 GX10 / kernel 6.17 上未验证（monitor 收不到 beacon，测试无法开始）；Ubuntu 24.04 x86（kernel 7.0）：实测通过（30/30） |
 | AP 2.4 GHz / 5 GHz | ✅ / ✅（80 MHz）；AXM 2.4 GHz 为 HT20 |
 | WPA3-SAE（AP 端） | AXM ✅（2.4 + 5 + 6 GHz；**只有 6 GHz HE20 证实 WPA3 + Wi-Fi 6（HE）**，2.4 与 5 GHz 手机为 HT／VHT 速率）；AXML ✅（2.4 + 6 GHz，第一轮） |
 | VIF | AXM ✅ STA + AP；AXML ✅（第一轮） |
@@ -27,7 +27,7 @@ keywords: [MT7921AUN 驱动, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036AXM]
 | 6 GHz | AXM ✅（第二轮：HE20 + WPA3，iPhone 15 Pro HE-MCS 11、2 串流；6 GHz 80 MHz 时 AP 可启动、手机客户端未验证；不宣称 160 MHz）；AXML ✅（第一轮：6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 连上） |
 | 蓝牙 | AXM ✅ 蓝牙 5.2（第二轮：HCI version 11，WiFi 与蓝牙可共存）；AXML ✅（第一轮：控制器 UP、扫到 31 个 BLE + 1 个经典蓝牙设备，Wi-Fi 与蓝牙可共存） |
 
-**监听与注入**：在本机，MT7921 的卡在监听模式收得到帧但**收不到 beacon**，因此 `aireplay-ng --test` 无法开始，`hcxdumptool` 也是 0 个 beacon。所以 AXM 与 AXML 的监听模式、注入、deauth 与 WPA handshake 抓取**在 GX10 / kernel 6.17 上皆未验证**。这是本机在此内核与固件下的观察，并不代表这两张卡不能做监听或注入。监听模式后 `iw` 回报 txpower 3 dBm（第一轮）；若 AP 的 beacon 弱到手机看不到 SSID，请重新插拔网卡。不宣称发射功率。若现在就需要注入／handshake，请改用注入已验证的卡——ACM、ACHM、ACH、ACS、EACS、AX 或 AXER。
+**监听与注入**：在本机，MT7921 的卡在监听模式收得到帧但**收不到 beacon**，因此 `aireplay-ng --test` 无法开始，`hcxdumptool` 也是 0 个 beacon。所以 AXM 与 AXML 的监听模式、注入、deauth 与 WPA handshake 抓取**在 GX10 / kernel 6.17 上皆未验证**。这是本机在此内核与固件下的观察，并不代表这两张卡不能做监听或注入。监听模式后 `iw` 回报 txpower 3 dBm（第一轮）；若 AP 的 beacon 弱到手机看不到 SSID，请重新插拔网卡。不宣称发射功率。在 Ubuntu 24.04 x86（kernel 7.0）上，AXM 与 AXML 的监听模式（2.4 与 5 GHz 都收得到 beacon）与注入（`aireplay-ng --test` 2.4 与 5 GHz 皆 30/30）都实测通过（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)）。若在 ARM 平台上需要注入／handshake，请改用注入已验证的卡——ACM、ACHM、ACH、ACS、EACS、AX 或 AXER。
 
 ## 概念：MT7921AUN 给你带来什么
 
@@ -129,7 +129,7 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**预期输出**：在 GX10 / kernel 6.17 上收得到帧但收不到 beacon，因此监听模式与注入在本机未验证；`aireplay-ng --test` 无法开始。在桌面机／GX10 上切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）。
+**预期输出**：在 GX10 / kernel 6.17 上收得到帧但收不到 beacon，因此监听模式与注入在本机未验证；`aireplay-ng --test` 无法开始。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过。在桌面机／GX10 上切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）。
 
 > **你可能想知道**——*「监听模式在 6 GHz 上能用吗？」* 6 GHz 的 AP 运作已在 AXM（第二轮）与 AXML（第一轮）上实测，6 GHz 客户端模式未测试；6 GHz 上的监听抓包**未测试**。如果你试了却什么都收不到，先在 5 GHz 上测试，把驱动问题与环境问题区分开。
 
@@ -155,9 +155,9 @@ pair <MAC>
 | `dmesg` 显示固件加载失败 | 固件 blob 过旧 | 更新 `linux-firmware`，拔插重试 |
 | 6 GHz 信道缺失（AXML） | 法规域未设置 | `sudo iw reg set <CC>`；让接口 bounce |
 | 找不到 BT 设备 | `btusb` 未加载 | `sudo modprobe btusb` |
-| 注入 `No Answer` / `Found 0 APs` | 在 GX10 / kernel 6.17 上监听收不到 beacon（未验证） | 需要注入请改用注入已验证的卡（ACM / ACHM / ACH / EACS 等） |
+| 注入 `No Answer` / `Found 0 APs` | 在 GX10 / kernel 6.17 上监听收不到 beacon（未验证）；在 Ubuntu 24.04 x86（kernel 7.0）上实测通过 | 在 ARM 平台上需要注入请改用注入已验证的卡（ACM / ACHM / ACH / EACS 等） |
 | 重新插拔后 Wi-Fi probe 卡死（AXML） | 蓝牙 + Wi-Fi 组合设备 | 换一个 USB 口 |
-| 监听模式收得到帧但收不到 beacon | 在 GX10 / kernel 6.17 上出现（监听在本机未验证）；6 GHz 监听未测试 | 确认范围内有接入点；换一台主机或内核再试 |
+| 监听模式收得到帧但收不到 beacon | 在 GX10 / kernel 6.17 上出现（监听在本机未验证）；在 Ubuntu 24.04 x86（kernel 7.0）上 2.4 与 5 GHz 监听实测通过；6 GHz 监听未测试 | 确认范围内有接入点；换一台主机或内核再试 |
 
 ## 参考
 
