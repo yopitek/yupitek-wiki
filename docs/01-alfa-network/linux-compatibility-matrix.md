@@ -12,6 +12,8 @@ keywords: [ALFA compatibility, Kali Linux adapter, Ubuntu Wi-Fi adapter, NetHunt
 
 > **Bottom Line Up Front**: All nine ALFA adapters are supported by **in-kernel drivers**. The MediaTek models (AWUS036ACM, ACHM, AXM, AXML) have been in the kernel since 4.19 / 5.18; the Realtek models are supported by the in-kernel `rtw88` / `rtw89` drivers from **kernel 6.2 (EACS), 6.14 (ACH, ACS) and 6.17 (AX, AXER)**. We tested all nine on an ASUS GX10 (Ubuntu 24.04 LTS ARM64, kernel 6.17.0-1014-nvidia): plug in and use, **no DKMS**. The community DKMS drivers are only needed for the Realtek models on kernels older than the version above for that card (ACM, ACHM, AXM and AXML never need DKMS). One caveat: the MT7921 models (AXM, AXML) did **not** pass packet injection on the stock 6.17 kernel.
 
+> **x86 test results**: For our results on an x86 laptop with Ubuntu 24.04 (kernel 7.0), see [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](./ubuntu-x86-compatibility.md).
+
 ```mermaid
 flowchart TD
     A["Your ALFA adapter's chipset?"] --> B{"MediaTek or Realtek?"}

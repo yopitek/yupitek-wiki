@@ -12,6 +12,8 @@ keywords: [ALFA adapter comparison, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E adapter, 
 
 > **Bottom Line Up Front**: If you are a university student using Kali Linux for coursework or lab exercises, buy the **AWUS036ACM** — its MediaTek MT7612U chipset is built into the Linux kernel, monitor mode and injection just work, and it costs less than the flagship models. (For the highest injection rates, the **AWUS036ACHM / AWUS036EACS / AWUS036ACH / AWUS036AX / AWUS036AXER** measured 100 % on both bands in round 2, see below.) All nine adapters were tested on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17) and work with in-kernel drivers (Realtek models need kernel 6.2+ for EACS, 6.14+ for ACH / ACS, 6.17+ for AX / AXER; older kernels need DKMS). **Do not rely on the AWUS036AXM / AXML for injection, deauth or handshake work yet** — on the MT7921 cards monitor mode and injection are unverified on GX10 / kernel 6.17. If you need Wi-Fi 6E, both were verified as a 6 GHz AP (the AXM in round 2, the AXML in round 1). The **AWUS036EACS** is a WiFi + Bluetooth nano adapter that works in-kernel on Linux kernel 6.2+ (we did not test it on Windows).
 
+> **x86 test results**: For our results on an x86 laptop with Ubuntu 24.04 (kernel 7.0), see [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](./ubuntu-x86-compatibility.md).
+
 
 ![ALFA Wi-Fi adapter lineup — four use-case lanes](/img/wifi-adapter-comparison/wifi-adapter-comparison-lineup.svg)
 
