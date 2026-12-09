@@ -197,7 +197,7 @@ iw dev
 
 **預期輸出**：`type monitor` 取代 `type managed`。
 
-實測結果（ASUS GX10 / Ubuntu 24.04，第二輪：2026-11-23 至 2026-12-01）：ACM、ACHM、ACH、EACS、AX、AXER 在 2.4 / 5 GHz 皆可進入 monitor 並通過封包注入（ACS 僅第一輪，同樣通過）；AXM / AXML 的監聽模式與注入在 GX10 / kernel 6.17 上未驗證（收得到訊框、收不到 beacon）。**請勿執行 `airmon-ng check kill`**（會關閉 NetworkManager）；5 GHz 注入前先 `sudo iw reg set US`，測完還原；ARM64 的 aircrack-ng 需自原始碼編譯；hcxdumptool 在網卡剛重新插上時可以被動擷取（第二輪：ACM、ACHM、ACH、AX、AXER），同一次插入跑過多輪監聽／AP 測試後可能停止擷取——拔下再插回即可恢復。
+實測結果（ASUS GX10 / Ubuntu 24.04，第二輪：2026-11-23 至 2026-12-01）：ACM、ACHM、ACH、EACS、AX、AXER 在 2.4 / 5 GHz 皆可進入 monitor 並通過封包注入（ACS 僅第一輪，同樣通過）；AXM / AXML 的監聽模式與注入在 GX10 / kernel 6.17 上未驗證（收得到訊框、收不到 beacon），在 Ubuntu 24.04 x86（kernel 7.0）上實測通過（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。**請勿執行 `airmon-ng check kill`**（會關閉 NetworkManager）；5 GHz 注入前先 `sudo iw reg set US`，測完還原；ARM64 的 aircrack-ng 需自原始碼編譯；hcxdumptool 在網卡剛重新插上時可以被動擷取（第二輪：ACM、ACHM、ACH、AX、AXER），同一次插入跑過多輪監聽／AP 測試後可能停止擷取——拔下再插回即可恢復。
 
 > ⚠️ **重要**：`type managed`（預設值）表示驅動程式會過濾掉所有不是傳送給你的流量。`type monitor` 會停用該過濾器——突然之間會有大量流量變得可見。只能在你自己擁有或已明確授權測試的網路上執行。完整的封包注入工作流程請見 [Kali 指南](/alfa-network/linux-setup-kali/)。
 

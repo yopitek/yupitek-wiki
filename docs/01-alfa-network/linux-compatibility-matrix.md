@@ -10,7 +10,7 @@ keywords: [ALFA compatibility, Kali Linux adapter, Ubuntu Wi-Fi adapter, NetHunt
 
 # ALFA Linux Compatibility Matrix
 
-> **Bottom Line Up Front**: All nine ALFA adapters are supported by **in-kernel drivers**. The MediaTek models (AWUS036ACM, ACHM, AXM, AXML) have been in the kernel since 4.19 / 5.18; the Realtek models are supported by the in-kernel `rtw88` / `rtw89` drivers from **kernel 6.2 (EACS), 6.14 (ACH, ACS) and 6.17 (AX, AXER)**. We tested all nine on an ASUS GX10 (Ubuntu 24.04 LTS ARM64, kernel 6.17.0-1014-nvidia): plug in and use, **no DKMS**. The community DKMS drivers are only needed for the Realtek models on kernels older than the version above for that card (ACM, ACHM, AXM and AXML never need DKMS). One caveat: the MT7921 models (AXM, AXML) did **not** pass packet injection on the stock 6.17 kernel.
+> **Bottom Line Up Front**: All nine ALFA adapters are supported by **in-kernel drivers**. The MediaTek models (AWUS036ACM, ACHM, AXM, AXML) have been in the kernel since 4.19 / 5.18; the Realtek models are supported by the in-kernel `rtw88` / `rtw89` drivers from **kernel 6.2 (EACS), 6.14 (ACH, ACS) and 6.17 (AX, AXER)**. We tested all nine on an ASUS GX10 (Ubuntu 24.04 LTS ARM64, kernel 6.17.0-1014-nvidia): plug in and use, **no DKMS**. The community DKMS drivers are only needed for the Realtek models on kernels older than the version above for that card (ACM, ACHM, AXM and AXML never need DKMS). One caveat for the MT7921 models (AXM, AXML), monitor mode and packet injection: **ARM platform (kernel 6.17): unverified; Ubuntu 24.04 x86 (kernel 7.0): passed** (see the [x86 test page](./ubuntu-x86-compatibility.md)).
 
 > **x86 test results**: For our results on an x86 laptop with Ubuntu 24.04 (kernel 7.0), see [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](./ubuntu-x86-compatibility.md).
 
@@ -44,8 +44,8 @@ Legend: ✅ works out of the box · 🔧 needs a community DKMS driver · ⚠️
 | AWUS036EACS | RTL8821CU | `rtw88_8821cu` | 6.2 | Only on kernel < 6.2 | ✅ tested (WiFi + BT) |
 | AWUS036AX | RTL8832BU | `rtw89_8852bu` | 6.17 | Only on kernel < 6.17 | ✅ tested |
 | AWUS036AXER | RTL8832BU | `rtw89_8852bu` | 6.17 | Only on kernel < 6.17 | ✅ tested |
-| AWUS036AXM | MT7921AUN | `mt7921u` | 5.18 | No | ✅ AP (2.4 / 5 / 6 GHz) / WPA3 / BT; monitor and injection unverified |
-| AWUS036AXML | MT7921AUN | `mt7921u` | 5.18 | No | ✅ AP / WPA3 / 6 GHz / BT (round 1; round 2 pending); monitor and injection unverified |
+| AWUS036AXM | MT7921AUN | `mt7921u` | 5.18 | No | ✅ AP (2.4 / 5 / 6 GHz) / WPA3 / BT; monitor and injection: ARM (kernel 6.17) unverified; x86 (kernel 7.0) passed |
+| AWUS036AXML | MT7921AUN | `mt7921u` | 5.18 | No | ✅ AP / WPA3 / 6 GHz / BT (round 1; round 2 pending); monitor and injection: ARM (kernel 6.17) unverified; x86 (kernel 7.0) passed |
 
 ### Test results on ASUS GX10 / Ubuntu 24.04 ARM64
 
@@ -63,7 +63,7 @@ Round 2: 2026-11-23 to 2026-12-01, kernel `6.17.0-1014-nvidia`, against an iPhon
 | AWUS036AXM | Unverified | Unverified | Unverified | ✅ HT20 / ✅ 80 MHz; ✅ 6 GHz HE20 | ✅ (2.4 + 5 + 6 GHz; WPA3 + HE only on 6 GHz HE20) |
 | AWUS036AXML (round 1; round 2 pending) | Unverified | Unverified | Unverified | ✅ / ✅ 80 MHz; ✅ 6 GHz | ✅ (2.4 + 6 GHz) |
 
-AXM / AXML monitor mode and injection: on GX10 / kernel 6.17 the MT7921 cards received frames in monitor mode but no beacons, so `aireplay-ng --test` could not start. Both are **unverified on this host** — this is not a statement that the adapters cannot do monitor mode or injection. WPA3 on the AXM: on 2.4 and 5 GHz the phone connected with HT / VHT rates; WPA3 + Wi-Fi 6 (HE) is proven only on 6 GHz HE20. End-to-end WPA handshake capture (`.22000`) passed on seven adapters in round 1 (round 2 did not capture handshakes). `hcxdumptool` passive capture works when the adapter was just re-plugged (ACM, ACHM, ACH, AX, AXER). P2P (Wi-Fi Direct) was not tested (needs a second device).
+AXM / AXML monitor mode and injection: on GX10 / kernel 6.17 the MT7921 cards received frames in monitor mode but no beacons, so `aireplay-ng --test` could not start. Both are **unverified on this host** — this is not a statement that the adapters cannot do monitor mode or injection. On Ubuntu 24.04 x86 (kernel 7.0) both passed (see the [x86 test page](./ubuntu-x86-compatibility.md)). WPA3 on the AXM: on 2.4 and 5 GHz the phone connected with HT / VHT rates; WPA3 + Wi-Fi 6 (HE) is proven only on 6 GHz HE20. End-to-end WPA handshake capture (`.22000`) passed on seven adapters in round 1 (round 2 did not capture handshakes). `hcxdumptool` passive capture works when the adapter was just re-plugged (ACM, ACHM, ACH, AX, AXER). P2P (Wi-Fi Direct) was not tested (needs a second device).
 
 ### OS support
 
@@ -76,8 +76,8 @@ AXM / AXML monitor mode and injection: on GX10 / kernel 6.17 the MT7921 cards re
 | AWUS036EACS | ✅ tested | 🔧 community driver (kernel < 6.2) | ✅ (kernel ≥ 6.2), not tested on real hardware | ⬜ not tested |
 | AWUS036AX | ✅ tested | 🔧 DKMS (kernel < 6.17) | ✅ (kernel ≥ 6.17), not tested on real hardware | ⬜ not tested |
 | AWUS036AXER | ✅ tested | 🔧 DKMS (kernel < 6.17) | ✅ (kernel ≥ 6.17), not tested on real hardware | ⬜ not tested |
-| AWUS036AXM | ✅ tested (monitor / injection unverified) | ✅ (kernel ≥ 5.18) | ✅ in-kernel, not tested on real hardware | ⬜ not tested |
-| AWUS036AXML | ✅ tested in round 1 (monitor / injection unverified) | ✅ (kernel ≥ 5.18) | ✅ in-kernel, not tested on real hardware | ⬜ not tested |
+| AWUS036AXM | ✅ tested (monitor / injection: ARM kernel 6.17 unverified; x86 kernel 7.0 passed) | ✅ (kernel ≥ 5.18) | ✅ in-kernel, not tested on real hardware | ⬜ not tested |
+| AWUS036AXML | ✅ tested in round 1 (monitor / injection: ARM kernel 6.17 unverified; x86 kernel 7.0 passed) | ✅ (kernel ≥ 5.18) | ✅ in-kernel, not tested on real hardware | ⬜ not tested |
 
 ## What "in-kernel" means for you
 

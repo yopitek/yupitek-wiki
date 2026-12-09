@@ -10,7 +10,7 @@ keywords: [ALFA 相容性, Kali Linux 無線網路卡, Ubuntu Wi-Fi 無線網路
 
 # ALFA Linux 相容性矩陣
 
-> **結論先行（Bottom line）**：九款無線網路卡在 **kernel ≥ 6.17** 上都由 **kernel 內建驅動程式**支援，插上即可用，**不需要 DKMS**（ASUS GX10 / Ubuntu 24.04 + kernel 6.17.0-1014-nvidia 實測）。MediaTek mt76 系列（ACM、ACHM、AXM、AXML）更早就內建（`mt76x2u` / `mt76x0u` 自 4.19、`mt7921u` 自 5.18）；Realtek 系列各有自己的起始版本（EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17），**kernel 低於該版本時才需要社群 DKMS 驅動程式**（ACM、ACHM、AXM、AXML 完全不需要 DKMS）。另有一項注意事項：AXM / AXML 的監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證。
+> **結論先行（Bottom line）**：九款無線網路卡在 **kernel ≥ 6.17** 上都由 **kernel 內建驅動程式**支援，插上即可用，**不需要 DKMS**（ASUS GX10 / Ubuntu 24.04 + kernel 6.17.0-1014-nvidia 實測）。MediaTek mt76 系列（ACM、ACHM、AXM、AXML）更早就內建（`mt76x2u` / `mt76x0u` 自 4.19、`mt7921u` 自 5.18）；Realtek 系列各有自己的起始版本（EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17），**kernel 低於該版本時才需要社群 DKMS 驅動程式**（ACM、ACHM、AXM、AXML 完全不需要 DKMS）。另有一項注意事項：AXM / AXML 的監聽模式與封包注入：**ARM 平台（kernel 6.17）：未驗證；Ubuntu 24.04 x86（kernel 7.0）：實測通過**（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。
 
 > **x86 實測**：9 款網卡在 x86 筆電＋Ubuntu 24.04（kernel 7.0）上的實測結果，見 [ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](./ubuntu-x86-compatibility.md)。
 
@@ -47,8 +47,8 @@ flowchart TD
 | AWUS036EACS | RTL8821CU | `rtw88_8821cu` | ✅ kernel ≥ 6.2 | kernel ≥ 6.2：否；舊 kernel（< 6.2）：需社群 DKMS | ✅ 插上即用（含藍芽） | 未實機測試 | 未實機測試 |
 | AWUS036AX | RTL8832BU | `rtw89_8852bu` | ✅ kernel ≥ 6.17 | kernel ≥ 6.17：否；舊 kernel（< 6.17）：需社群 DKMS | ✅ 插上即用 | 未實機測試 | 未實機測試 |
 | AWUS036AXER | RTL8832BU | `rtw89_8852bu` | ✅ kernel ≥ 6.17 | kernel ≥ 6.17：否；舊 kernel（< 6.17）：需社群 DKMS | ✅ 插上即用 | 未實機測試 | 未實機測試 |
-| AWUS036AXM | MT7921AUN | `mt7921u` | ✅ 自 5.18 起 | 否 | ✅ AP（2.4 / 5 / 6 GHz）／ WPA3 ／藍芽；監聽與注入未驗證 | 未實機測試 | 未實機測試 |
-| AWUS036AXML | MT7921AUN | `mt7921u` | ✅ 自 5.18 起 | 否 | ✅ AP ／ WPA3 ／ 6 GHz ／藍芽（第一輪；第二輪待測）；監聽與注入未驗證 | 未實機測試 | 未實機測試 |
+| AWUS036AXM | MT7921AUN | `mt7921u` | ✅ 自 5.18 起 | 否 | ✅ AP（2.4 / 5 / 6 GHz）／ WPA3 ／藍芽；監聽與注入：ARM（kernel 6.17）未驗證；x86（kernel 7.0）實測通過 | 未實機測試 | 未實機測試 |
+| AWUS036AXML | MT7921AUN | `mt7921u` | ✅ 自 5.18 起 | 否 | ✅ AP ／ WPA3 ／ 6 GHz ／藍芽（第一輪；第二輪待測）；監聽與注入：ARM（kernel 6.17）未驗證；x86（kernel 7.0）實測通過 | 未實機測試 | 未實機測試 |
 
 ### 功能簡表（ASUS GX10 / Ubuntu 24.04 / kernel 6.17.0-1014-nvidia 實測）
 
@@ -66,7 +66,7 @@ flowchart TD
 | AWUS036AXM | 未驗證 | 未驗證 | 未驗證 | ✅ HT20 ／ ✅ 80 MHz；✅ 6 GHz HE20 | ✅（2.4 + 5 + 6 GHz；只有 6 GHz HE20 為 WPA3 + HE） |
 | AWUS036AXML（第一輪；第二輪待測） | 未驗證 | 未驗證 | 未驗證 | ✅ ／ ✅ 80 MHz；✅ 6 GHz | ✅（2.4 + 6 GHz） |
 
-> AXM / AXML 的監聽模式與注入：在 GX10 / kernel 6.17 上，MT7921 的卡在監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始。兩者在**本機上都未驗證**——這不代表這兩張卡不能做監聽或注入。AXM 的 WPA3：2.4 與 5 GHz 時手機以 HT／VHT 速率連線；只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 擷取（`.22000`）在第一輪有七張卡通過（第二輪未擷取 handshake）。`hcxdumptool` 在網卡剛重新插上時可以被動擷取（ACM、ACHM、ACH、AX、AXER）。Kali Linux 與 NetHunter 皆未實機測試，僅在 Ubuntu（GX10）實測。
+> AXM / AXML 的監聽模式與注入：在 GX10 / kernel 6.17 上，MT7921 的卡在監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始。兩者在**本機上都未驗證**——這不代表這兩張卡不能做監聽或注入。在 Ubuntu 24.04 x86（kernel 7.0）上兩者都實測通過（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。AXM 的 WPA3：2.4 與 5 GHz 時手機以 HT／VHT 速率連線；只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 擷取（`.22000`）在第一輪有七張卡通過（第二輪未擷取 handshake）。`hcxdumptool` 在網卡剛重新插上時可以被動擷取（ACM、ACHM、ACH、AX、AXER）。Kali Linux 與 NetHunter 皆未實機測試，僅在 Ubuntu（GX10）實測。
 
 ## 「內建於核心」對你意味著什麼
 
