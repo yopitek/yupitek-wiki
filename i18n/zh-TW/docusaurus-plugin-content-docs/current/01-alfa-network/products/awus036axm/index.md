@@ -44,7 +44,6 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 藍牙 5.2 無線網路卡, 內建於�
 | Injection | 未驗證 | 未驗證 | — |
 | AP 熱點 | ✅（HT20） | ✅（80 MHz） | ✅ HE20（iPhone 15 Pro，HE-MCS 11，2 串流）；HE80：AP 可啟動，手機用戶端未驗證 |
 | WPA3-SAE（AP 端） | ✅（用戶端為 HT 速率） | ✅（用戶端為 VHT 速率） | ✅ HE20——**唯一證實 WPA3 + Wi-Fi 6（HE）的頻段** |
-| AP 熱點 | ✅ | ✅（80 MHz） |
 
 | 進階功能 | 結果 |
 |---|---|
@@ -141,7 +140,7 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 | Ubuntu / Kali（其他版本） | ✅ 內建於核心（kernel 5.18+） | 我們未測試 |
 | NetHunter / Android | 未測試 | 手機上需要 5.18+ 的 kernel |
 | Windows | 我們未測試 | ALFA 官方驅動程式 |
-| Raspberry Pi / Jetson（JetPack 6） | 我們未測試 | 內建於核心驅動；僅在 GX10 上實測 |
+| Raspberry Pi / Jetson（JetPack 6） | 我們未測試 | 內建於核心驅動；僅在 Ubuntu 24.04（ARM 測試平台與 x86 筆電）上實測 |
 
 ## 疑難排解
 

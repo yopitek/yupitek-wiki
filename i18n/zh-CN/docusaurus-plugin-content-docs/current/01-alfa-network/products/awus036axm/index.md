@@ -139,7 +139,7 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 | Ubuntu / Kali（其他版本） | ✅ 内置于内核（kernel 5.18+） | 我们未测试 |
 | NetHunter / Android | 未测试 | 手机上需要 5.18+ 的 kernel |
 | Windows | 我们未测试 | ALFA 官方驱动 |
-| Raspberry Pi / Jetson（JetPack 6） | 我们未测试 | 内置于内核驱动；仅在 GX10 上实测 |
+| Raspberry Pi / Jetson（JetPack 6） | 我们未测试 | 内置于内核驱动；仅在 Ubuntu 24.04（ARM 测试平台与 x86 笔记本电脑）上实测 |
 
 ## 疑难排解
 

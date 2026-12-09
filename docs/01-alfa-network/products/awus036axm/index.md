@@ -139,7 +139,7 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 | Ubuntu / Kali (other versions) | ✅ In-kernel (kernel 5.18+) | Not tested by us |
 | NetHunter / Android | Not tested | Needs a 5.18+ kernel on the phone |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson (JetPack 6) | Not tested by us | In-kernel driver; only the GX10 was tested |
+| Raspberry Pi / Jetson (JetPack 6) | Not tested by us | In-kernel driver; tested only on Ubuntu 24.04 (ARM test platform and x86 laptop) |
 
 ## Troubleshooting
 
