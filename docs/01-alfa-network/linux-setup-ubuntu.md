@@ -183,7 +183,7 @@ All three commands producing output = your ALFA adapter is fully operational.
 
 ## Advanced: monitor mode
 
-Monitor mode lets the adapter capture every packet on a channel instead of only its own connection. Verified monitor on 2.4 and 5 GHz on the GX10: ACM, ACHM, ACH, EACS, AX, AXER (round 2) and ACS (round 1 only). On AXM / AXML monitor mode is unverified on GX10 / kernel 6.17 (frames received, no beacons). Use `iw`:
+Monitor mode lets the adapter capture every packet on a channel instead of only its own connection. Verified monitor on 2.4 and 5 GHz on the GX10: ACM, ACHM, ACH, EACS, AX, AXER (round 2) and ACS (round 1 only). On AXM / AXML monitor mode is unverified on GX10 / kernel 6.17 (frames received, no beacons); on Ubuntu 24.04 x86 (kernel 7.0) it passed (see the [x86 test page](./ubuntu-x86-compatibility.md)). Use `iw`:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -198,7 +198,7 @@ iw dev
 
 > ⚠️ **Do not run `airmon-ng check kill`** on a GX10 or any desktop that relies on NetworkManager — it shuts NetworkManager down and drops your network. Operate only on the ALFA adapter's `wlx...` interface.
 
-> ⚠️ **Important**: `type managed` (the default) means the driver filters everything not addressed to you. `type monitor` disables that filter — a huge amount of traffic suddenly becomes visible. Only run this on networks you own or have explicit permission to test. Note that the MT7921 cards (AWUS036AXM / AXML) did **not** pass packet injection on stock kernel 6.17. See the [Kali guide](/alfa-network/linux-setup-kali/) for the full packet-injection workflow.
+> ⚠️ **Important**: `type managed` (the default) means the driver filters everything not addressed to you. `type monitor` disables that filter — a huge amount of traffic suddenly becomes visible. Only run this on networks you own or have explicit permission to test. For the MT7921 cards (AWUS036AXM / AXML), monitor mode and packet injection: **ARM platform (kernel 6.17): unverified; Ubuntu 24.04 x86 (kernel 7.0): passed** (see the [x86 test page](./ubuntu-x86-compatibility.md)). See the [Kali guide](/alfa-network/linux-setup-kali/) for the full packet-injection workflow.
 
 ### Platform notes (ASUS GX10 / Ubuntu ARM64)
 

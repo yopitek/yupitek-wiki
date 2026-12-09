@@ -187,7 +187,7 @@ phy#1
 
 监听模式让网卡适配器捕获信道上的每一个数据包，而不仅仅是自己的连接。在内核内置驱动上，这是两条命令的事（请勿执行 `airmon-ng check kill`，会关闭 NetworkManager）：
 
-> 实测注意：GX10 上在 2.4 / 5 GHz 验证过监听模式的有 ACM、ACHM、ACH、EACS、AX、AXER（第二轮）与 ACS（仅第一轮）；AXM / AXML（mt7921u）的监听模式在 GX10 / kernel 6.17 上未验证（monitor 收得到帧但收不到 beacon）；`hcxdumptool` 在网卡刚重插时可以被动捕获（第二轮：ACM、ACHM、ACH、AX、AXER）；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复；ARM64 的 aircrack-ng 需自原始码编译；5 GHz 注入前先 `sudo iw reg set US`，测完还原。
+> 实测注意：GX10 上在 2.4 / 5 GHz 验证过监听模式的有 ACM、ACHM、ACH、EACS、AX、AXER（第二轮）与 ACS（仅第一轮）；AXM / AXML（mt7921u）的监听模式在 GX10 / kernel 6.17 上未验证（monitor 收得到帧但收不到 beacon），在 Ubuntu 24.04 x86（kernel 7.0）上实测通过（见 [x86 实测页](./ubuntu-x86-compatibility.md)）；`hcxdumptool` 在网卡刚重插时可以被动捕获（第二轮：ACM、ACHM、ACH、AX、AXER）；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复；ARM64 的 aircrack-ng 需自原始码编译；5 GHz 注入前先 `sudo iw reg set US`，测完还原。
 
 ```bash
 sudo ip link set wlan1 down
