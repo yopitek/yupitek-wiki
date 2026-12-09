@@ -12,6 +12,8 @@ keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡
 
 > **结论先行（Bottom line）**：如果你是使用 Kali Linux 做课程或实验的大学生，买 **AWUS036ACM**——它的 MediaTek MT7612U 芯片组内置于 Linux 内核，监听模式开箱即用，而且价格低于旗舰型号。如果你需要 Wi-Fi 6E，**AWUS036AXM** 与 **AWUS036AXML**（USB-C）都已实测为 6 GHz AP（AXM 于第二轮、AXML 于第一轮）——但两者的监听模式与数据包注入在 GX10 / kernel 6.17 上**未验证**，注入／渗透用途暂时不要依赖它们。如果你需要紧凑的 WiFi + 蓝牙组合，**AWUS036EACS** 在 kernel ≥ 6.2 的 Linux 上由内核内置 `rtw88_8821cu` 支持（监听与注入实测可用，蓝牙实测可用；Windows 未实测）。**内核够新（kernel ≥ 6.17）时，9 款网卡全部由内核内置驱动支持，插上即用。**
 
+> **x86 实测**：9 款网卡在 x86 笔记本电脑＋Ubuntu 24.04（kernel 7.0）上的实测结果，见 [ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](./ubuntu-x86-compatibility.md)。
+
 ![ALFA Wi-Fi 适配器产品线一览——四大使用情境](/img/wifi-adapter-comparison/wifi-adapter-comparison-lineup.svg)
 
 *💡 点击上方图片可开启高分辨率放大灯箱，清晰检视完整型号与芯片规格。*

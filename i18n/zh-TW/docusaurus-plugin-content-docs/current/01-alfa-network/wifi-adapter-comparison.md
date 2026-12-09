@@ -12,6 +12,8 @@ keywords: [ALFA 無線網路卡比較, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 無線
 
 > **結論先行（Bottom line）**：如果你是使用 Kali Linux 做課程作業或實驗室練習的大學生，買 **AWUS036ACM**——它的 MediaTek MT7612U 晶片內建於 Linux 核心，監聽模式（monitor mode）與封包注入皆實測可用，而且比旗艦機型便宜。若要最高注入成功率，**AWUS036ACHM / AWUS036EACS / AWUS036ACH / AWUS036AX / AWUS036AXER** 在第二輪兩頻注入皆達 100%（EACS kernel ≥ 6.2、ACH kernel ≥ 6.14、AX / AXER kernel ≥ 6.17 內建驅動程式）。**AWUS036AXM 與 AXML** 都已實測可作為 6 GHz AP（AXM 為第二輪、AXML 為第一輪），但兩者的**監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證**，目前不要倚賴它們做注入／滲透測試。需要小巧 WiFi + 藍牙組合，**AWUS036EACS** 在 Linux（kernel ≥ 6.2）由內建驅動程式支援（Windows 未實測）。
 
+> **x86 實測**：9 款網卡在 x86 筆電＋Ubuntu 24.04（kernel 7.0）上的實測結果，見 [ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](./ubuntu-x86-compatibility.md)。
+
 實測平台：ASUS GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia，第二輪：2026-11-23 至 2026-12-01；ACS 與 AXML 列的是第一輪結果（2026-11-16 至 2026-11-20）。
 ![ALFA Wi-Fi 網路卡產品線總覽——四大使用情境](/img/wifi-adapter-comparison/wifi-adapter-comparison-lineup.svg)
 

@@ -12,6 +12,8 @@ keywords: [ALFA 相容性, Kali Linux 無線網路卡, Ubuntu Wi-Fi 無線網路
 
 > **結論先行（Bottom line）**：九款無線網路卡在 **kernel ≥ 6.17** 上都由 **kernel 內建驅動程式**支援，插上即可用，**不需要 DKMS**（ASUS GX10 / Ubuntu 24.04 + kernel 6.17.0-1014-nvidia 實測）。MediaTek mt76 系列（ACM、ACHM、AXM、AXML）更早就內建（`mt76x2u` / `mt76x0u` 自 4.19、`mt7921u` 自 5.18）；Realtek 系列各有自己的起始版本（EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17），**kernel 低於該版本時才需要社群 DKMS 驅動程式**（ACM、ACHM、AXM、AXML 完全不需要 DKMS）。另有一項注意事項：AXM / AXML 的監聽模式與封包注入在 GX10 / kernel 6.17 上未驗證。
 
+> **x86 實測**：9 款網卡在 x86 筆電＋Ubuntu 24.04（kernel 7.0）上的實測結果，見 [ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](./ubuntu-x86-compatibility.md)。
+
 ```mermaid
 flowchart TD
     A["Your ALFA adapter's chipset?"] --> B{"MediaTek or Realtek?"}
