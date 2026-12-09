@@ -9,11 +9,11 @@ keywords: [RTL8812AU 驅動程式, AWUS036ACH, rtl8812au-dkms, airmon-ng, 封包
 
 # RTL8812AU 驅動程式指南（AWUS036ACH）
 
-> **一句話定位（One-liner）**：**Realtek RTL8812AU** 是 **AWUS036ACH** 內部傳奇的 2×2 雙頻晶片——你曾看過的每個 Kali 教學影片裡的那支無線網路卡。在 **kernel ≥ 6.14** 由核心內建的 `rtw88_8812au` 驅動程式支援，插上即可用（ASUS GX10 / Ubuntu 24.04 + kernel 6.17.0-1014-nvidia 實測，USB ID `0bda:8812`）；只有 **kernel < 6.14** 的舊系統才需要用 DKMS 建置社群 `rtl8812au` 驅動程式。
+> **一句話定位（One-liner）**：**Realtek RTL8812AU** 是 **AWUS036ACH** 內部的 2×2 雙頻晶片。**kernel 6.14 以上使用內建 `rtw88_8812au`**，已在 x86（kernel 7.0）與 ARM64（kernel 6.17）實測（USB ID `0bda:8812`），不需 DKMS；只有 **kernel < 6.14** 的舊系統才需要用 DKMS 建置社群 `rtl8812au` 驅動程式。
 
 ## kernel ≥ 6.14：內建驅動程式（免安裝）
 
-測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。AWUS036ACH 由 `rtw88_8812au` 驅動（韌體 `rtw88/rtw8812a_fw.bin` 系統已內附），不需 DKMS。驗證：
+測試平台：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。AWUS036ACH 由 `rtw88_8812au` 驅動（韌體 `rtw88/rtw8812a_fw.bin` 系統已內附），不需 DKMS。驗證：
 
 ```bash
 lsusb | grep 0bda:8812
@@ -25,6 +25,12 @@ iw dev
 實測：monitor 2.4G / 5G ✅，injection 2.4G 100%、5G 100%，AP 2.4G HT20 / 5G 80 MHz ✅（WPA2 與 WPA3），STA+monitor ✅，STA+AP ❌（`interface combinations are not supported`）；IBSS 回 `-95`，mesh `iw` 沒有列出。僅第一輪：端到端 handshake 擷取 ✅（第二輪未擷取 handshake）、WPA3 需要 `sae_pwe=0` 才能讓 iPhone 7 Plus 連上、active monitor 與 P2P 回 `Operation not supported (-95)`。hcxdumptool 在網卡剛重新插上時可以被動擷取；同一次插入跑過多輪監聽／AP 測試後可能停止擷取——拔下再插回即可恢復。5G 接收在反覆切換模式後可能卡死，需拔插復原。
 
 以下「概念」與步驟 1–3 為舊 kernel（< 6.14）的 DKMS 做法。
+
+### 實測：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 測試平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 內建的 `rtw88_8812au`，沒有安裝 DKMS 或原廠驅動。
+- AWUS036ACH：隨插即用 ✅；監聽模式 ✅；封包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋監聽同時使用 ✅。
+- 資料來源：[ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](/alfa-network/ubuntu-x86-compatibility/) 的相容性總表。
 
 ## 概念：最有名的 Wi-Fi 駭客晶片
 
@@ -68,7 +74,7 @@ cd rtl8812au
 sudo make dkms_install
 ```
 
-**預期輸出**（範例；DKMS 路徑未在我們的 GX10 上測試）：
+**預期輸出**（範例；DKMS 路徑未在我們的測試主機上測試）：
 
 ```text
 Kernel preparation unnecessary for this kernel.  Skipping...
@@ -121,7 +127,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**預期輸出**（GX10 實測）：
+**預期輸出**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測）：
 
 ```text
 Injection is working!

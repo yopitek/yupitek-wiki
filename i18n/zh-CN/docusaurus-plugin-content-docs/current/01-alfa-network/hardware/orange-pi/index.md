@@ -12,7 +12,7 @@ keywords: [Orange Pi 5, RK3588, Armbian mainline, vendor BSP, AWUS036AXML, AWUS0
 
 > **一句话定位**：Orange Pi 5 系列这类搭载 Rockchip RK3588 芯片的单板电脑（SBC）算力很强，常被拿来做边缘运算的无线网关或远程传感节点。但很多人插入 ALFA 网卡后完全抓不到，误以为是硬件不兼容——实际上关键是「你用的系统镜像文件」，这篇文章教你怎么选对系统、正确安装。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**Orange Pi／RK3588 板子尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上进行，**Orange Pi／RK3588 板子尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 
@@ -48,8 +48,8 @@ keywords: [Orange Pi 5, RK3588, Armbian mainline, vendor BSP, AWUS036AXML, AWUS0
 
 | ALFA 型号         | 芯片型号                 | Armbian（内核 ≥6.x） | 原厂 Debian（内核 5.10） | 备注                    |
 | --------------- | -------------------- | --------------------- | ----------------------- | ----------------------- |
-| **AWUS036AXML** | MT7921AUN（Wi-Fi 6E） | ✅ 即插即用（`mt7921u`，内核 5.18+） | ⚠️ 内核 5.10 早于 5.18，需 backport／外部驱动 | 支持 2.4G / 5G / 6G；GX10 实测监听与注入未验证 |
-| **AWUS036ACM**  | MT7612U（802.11ac）   | ✅ 即插即用                | ⚠️ 需手动加载 `mt76x2u`（mainline 自 4.19）        | 可数据包注入（GX10 第二轮实测 2.4 GHz 73%；多款网卡为 100%） |
+| **AWUS036AXML** | MT7921AUN（Wi-Fi 6E） | ✅ 即插即用（`mt7921u`，内核 5.18+） | ⚠️ 内核 5.10 早于 5.18，需 backport／外部驱动 | 支持 2.4G / 5G / 6G；ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测监听与注入未验证 |
+| **AWUS036ACM**  | MT7612U（802.11ac）   | ✅ 即插即用                | ⚠️ 需手动加载 `mt76x2u`（mainline 自 4.19）        | 可数据包注入（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 第二轮实测 2.4 GHz 73%；多款网卡为 100%） |
 | **AWUS036ACHM** | MT7610U（802.11ac）   | ✅ 即插即用                | ⚠️ 需手动加载 `mt76x0u`（mainline 自 4.19）        | 单天线（1T1R），适合小型化监听用途          |
 | **AWUS036ACH**  | RTL8812AU            | ⚠️ 内核 6.14+ 内置 `rtw88_8812au`，低于 6.14 才需自行编译 DKMS | ⚠️ 需自行编译 DKMS            | 需先安装 `linux-headers` |
 

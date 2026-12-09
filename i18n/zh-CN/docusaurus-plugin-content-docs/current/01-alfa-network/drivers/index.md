@@ -9,7 +9,7 @@ keywords: [ALFA 驱动程序, AWUS036ACM 驱动, AWUS036ACH 驱动, MT7612U, RTL
 
 # ALFA 驱动指南——总览
 
-> **一句话定位（One-liner）**：Linux 上的每一款 ALFA 无线网卡适配器都由**七种芯片组**之一驱动——**内核够新时全部由内核内置驱动支持，插上即用**（ASUS GX10、Ubuntu 24.04、kernel 6.17.0-1014-nvidia 实测，9 款全部内置）。只有当内核低于该芯片组的内置起始版本（RTL8821CU 6.2、RTL8812AU / RTL8811AU 6.14、RTL8832BU 6.17）时，Realtek 芯片组才需要社区 **DKMS** 构建。在下面找到你的芯片组并跳到对应指南。
+> **一句话定位（One-liner）**：Linux 上的每一款 ALFA 无线网卡适配器都由**七种芯片组**之一驱动——**内核够新时全部由内核内置驱动支持，插上即用**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测，9 款全部内置）。只有当内核低于该芯片组的内置起始版本（RTL8821CU 6.2、RTL8812AU / RTL8811AU 6.14、RTL8832BU 6.17）时，Realtek 芯片组才需要社区 **DKMS** 构建。在下面找到你的芯片组并跳到对应指南。
 
 ```mermaid
 flowchart LR

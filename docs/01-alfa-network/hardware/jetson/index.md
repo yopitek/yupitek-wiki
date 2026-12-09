@@ -12,7 +12,7 @@ keywords: [Jetson Orin ALFA, Jetson Wi-Fi 6E, AWUS036AXML Jetson, robotics wirel
 
 > **Quick Summary**: NVIDIA Jetson Orin Nano and NX developer kits are designed as vision and AI compute modules, meaning their default wireless capability is often basic 2.4/5 GHz with internal PCB antennas. Adding an external ALFA Wi-Fi adapter unlocks **6 GHz (Wi-Fi 6E) low-latency camera streaming for robotics**, high-gain external antenna range, and wireless packet auditing on JetPack.
 
-> **Test scope**: Yupitek's ALFA compatibility testing was done only on ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17. **NVIDIA Jetson has not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.14, AX / AXER 6.17), not verified on the hardware. Only test networks you own or are authorized to test.
+> **Test scope**: Yupitek's ALFA compatibility testing was done only on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17. **NVIDIA Jetson has not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.14, AX / AXER 6.17), not verified on the hardware. Only test networks you own or are authorized to test.
 
 ## Is This Guide for You?
 
@@ -109,7 +109,7 @@ Connect to a Wi-Fi 6E network via NetworkManager:
 nmcli device wifi connect "Your_6GHz_SSID" password "YourPassword"
 ```
 
-Or enable monitor mode for wireless research (on the GX10 test platform monitor mode and injection on the AWUS036AXML are unverified; use the AWUS036ACM when you need injection):
+Or enable monitor mode for wireless research (on the ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 test platform monitor mode and injection on the AWUS036AXML are unverified; use the AWUS036ACM when you need injection):
 ```bash
 sudo ip link set wlan1 down
 sudo iw dev wlan1 set type monitor

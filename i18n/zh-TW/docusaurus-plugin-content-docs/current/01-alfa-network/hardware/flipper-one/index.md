@@ -12,7 +12,7 @@ keywords: [Flipper One, Flipper Zero, AWUS036AXML, MT7921AUN, Wi-Fi 6E, USB Host
 
 > **一句話定位**：Flipper One 本身就內建了一顆 Wi-Fi 6E 晶片，很多情況下不用外接網路卡就夠用。但如果你需要更遠的距離、更強的訊號，或想同時做「連線」加「監聽」兩件事，外接一支 ALFA 網路卡會是更好的選擇。這篇文章幫你搞懂什麼時候該加裝、該怎麼接。
 
-> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上進行，**Flipper One尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。在 GX10／kernel 6.17 的實測中，AWUS036AXML／AXM 的監聽模式與封包注入未驗證（監聽收得到訊框但收不到 beacon）；作為一般連線與 AP（含 6 GHz WPA3-SAE）則可正常運作。請僅在您自己擁有或已獲授權的網路上測試。
+> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上進行，**Flipper One尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測中，AWUS036AXML／AXM 的監聽模式與封包注入未驗證（監聽收得到訊框但收不到 beacon）；作為一般連線與 AP（含 6 GHz WPA3-SAE）則可正常運作。請僅在您自己擁有或已獲授權的網路上測試。
 
 ## 這篇文章適合你嗎？
 
@@ -52,7 +52,7 @@ Flipper One 內建的晶片其實跟 **ALFA AWUS036AXML** 用的是同一顆—�
 | 支援頻段     | 2.4 / 5 / 6 GHz | 2.4 / 5 / 6 GHz           | 2.4 / 5 GHz                  |
 | 天線     | 機身內部微型天線             | 外接 RP-SMA 天線（可自行更換）               | 外接 RP-SMA 天線（可自行更換）              |
 | 發射功率     | 較低（隨身裝置的標準限制）     | 較高（有獨立功率放大器）               | 較高（有獨立功率放大器）              |
-| 適合情境     | 日常隨身、輕量掃描                | 需要 6 GHz 全頻段、想要更遠距離的連線／AP 情境（監聽與封包注入在 GX10 上未驗證） | 需要 5 GHz 封包注入，且不需要 6 GHz（GX10 第二輪實測 5 GHz 注入成功率 90%） |
+| 適合情境     | 日常隨身、輕量掃描                | 需要 6 GHz 全頻段、想要更遠距離的連線／AP 情境（監聽與封包注入在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未驗證） | 需要 5 GHz 封包注入，且不需要 6 GHz（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 第二輪實測 5 GHz 注入成功率 90%） |
 
 **簡單判斷方式**：如果你只是想隨身帶著做輕量掃描，內建晶片就夠了；如果你需要更遠的距離、更強的訊號，或想讓內建晶片專心負責連線（例如透過 SSH 遠端操作），外接的 ALFA 網路卡專心負責監聽，那就該加裝外接網路卡。
 
@@ -128,8 +128,8 @@ sudo ip link set mon0 up
 - **解決方法**：無法透過任何轉接線解決，這是硬體本身的限制。如果你需要外接網路卡的功能，需要使用 Flipper One。
 
 ### Q2：6 GHz 頻段可以正常連線，但封包注入用不了？
-- **原因**：AWUS036AXML 的監聽與封包注入不只 6 GHz 未驗證：在 GX10／kernel 6.17 的實測中，2.4／5 GHz 的監聽也收不到 beacon，因此注入測試無法開始，兩者在該處都未驗證。Flipper One 上尚未實測。
-- **解決方法**：需要封包注入時，改用 AWUS036ACM（GX10 第二輪實測 5 GHz 注入成功率 90%）；AXML 建議用於一般連線與 AP。
+- **原因**：AWUS036AXML 的監聽與封包注入不只 6 GHz 未驗證：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測中，2.4／5 GHz 的監聽也收不到 beacon，因此注入測試無法開始，兩者在該處都未驗證。Flipper One 上尚未實測。
+- **解決方法**：需要封包注入時，改用 AWUS036ACM（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 第二輪實測 5 GHz 注入成功率 90%）；AXML 建議用於一般連線與 AP。
 
 ### Q3：內建晶片跟外接網路卡可以同時開監聽模式嗎？
 - **原因**：技術上可以，但因為兩者都是 MediaTek 晶片、可能共用部分系統資源，同時對兩個頻道做監聽在部分情境下可能不穩定。

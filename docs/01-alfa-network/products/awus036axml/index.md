@@ -2,14 +2,14 @@
 id: alfa-product-awus036axml
 title: ALFA AWUS036AXML — Wi-Fi 6E USB-C (6 GHz)
 sidebar_position: 13
-description: ALFA AWUS036AXML — tri-band Wi-Fi 6E adapter. MT7921AUN AXE3000, USB-C, dual 5 dBi antennas, Bluetooth 5.2, in-kernel driver. Round-1 results on ASUS GX10 / Ubuntu 24.04 ARM64 (round 2 pending) - 6 GHz and Bluetooth verified. Monitor mode and injection — unverified on the ARM platform (kernel 6.17), passed on Ubuntu 24.04 x86 (kernel 7.0).
+description: ALFA AWUS036AXML — tri-band Wi-Fi 6E adapter. MT7921AUN AXE3000, USB-C, dual 5 dBi antennas, Bluetooth 5.2, in-kernel driver. Round-1 results on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (round 2 pending) - 6 GHz and Bluetooth verified. Monitor mode and injection — unverified on the ARM platform (kernel 6.17), passed on Ubuntu 24.04 x86 (kernel 7.0).
 tags: [alfa, adapter, mt7921aun, wifi-6e, usb-c, tri-band]
 keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 ---
 
 # ALFA AWUS036AXML — Wi-Fi 6E USB-C (6 GHz)
 
-> **Quick Summary**: The **AWUS036AXML** is a **Wi-Fi 6E** adapter — an **MT7921AUN AXE3000 tri-band** (2.4/5/**6 GHz**) adapter with **USB-C**, dual 5 dBi antennas and **Bluetooth 5.2**, on an **in-kernel driver** (`mt7921u` since 5.18). **Round 1 results; round 2 pending.** Verified on ASUS GX10 / Ubuntu 24.04 ARM64 in round 1: **6 GHz works** (the AXML ran a WPA3-SAE AP on ch37 / 6135 MHz and an iPhone 15 Pro connected at 802.11ax; the card was not tested as a 6 GHz client), Bluetooth works, AP and WPA3 work. **Monitor mode and packet injection are unverified on GX10 / kernel 6.17; on Ubuntu 24.04 x86 (kernel 7.0) both passed** (injection 30/30 on 2.4 and 5 GHz; see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/)). Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036AXML** is a **Wi-Fi 6E** adapter — an **MT7921AUN AXE3000 tri-band** (2.4/5/**6 GHz**) adapter with **USB-C**, dual 5 dBi antennas and **Bluetooth 5.2**, on an **in-kernel driver** (`mt7921u` since 5.18). **Round 1 results; round 2 pending.** Verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 in round 1: **6 GHz works** (the AXML ran a WPA3-SAE AP on ch37 / 6135 MHz and an iPhone 15 Pro connected at 802.11ax; the card was not tested as a 6 GHz client), Bluetooth works, AP and WPA3 work. **Monitor mode and packet injection are unverified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; on Ubuntu 24.04 x86 (kernel 7.0) both passed** (injection 30/30 on 2.4 and 5 GHz; see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/)). Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -17,7 +17,7 @@ keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 |---|---|
 | Chipset | MediaTek MT7921AUN |
 | Wi-Fi class | AXE3000 — up to 600 / 1200 / 1200 Mbps (2.4 / 5 / 6 GHz), per ALFA's spec sheet |
-| Bands | 2.4 + 5 + **6 GHz** (6 GHz verified on GX10) |
+| Bands | 2.4 + 5 + **6 GHz** (6 GHz verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
 | Interface | **USB-C** |
 | Antenna | 2 × external 5 dBi, RP-SMA |
 | Bluetooth | BT 5.2 (tested working) |
@@ -26,9 +26,9 @@ keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 | Monitor mode | ARM (kernel 6.17): unverified (monitor received few frames and no beacons); x86 (kernel 7.0): passed (2.4 and 5 GHz beacons received) |
 | Packet injection | ARM (kernel 6.17): unverified; x86 (kernel 7.0): passed (30/30 on 2.4 and 5 GHz) |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64 — round 1 results, round 2 pending
+## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 — round 1 results, round 2 pending
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. **Round 1 results** (2026-11-16 to 2026-11-20); the round-2 test (2026-11-23 to 2026-12-01) has not been run on the AXML yet. Tested against an iPhone 7 Plus (WPA3 and the 6 GHz test with an iPhone 15 Pro).
+**Test environment**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. **Round 1 results** (2026-11-16 to 2026-11-20); the round-2 test (2026-11-23 to 2026-12-01) has not been run on the AXML yet. Tested against an iPhone 7 Plus (WPA3 and the 6 GHz test with an iPhone 15 Pro).
 
 | Item | Result |
 |---|---|
@@ -65,10 +65,10 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036AXML on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036axml-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036AXML on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036axml-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
-- Monitor mode and injection: `aireplay-ng --test` and deauth returned `No Answer` / `No such BSSID available`, and in a retest an 8 s capture on 2.4 GHz ch6 and 5 GHz ch36 got only 4 and 8 frames and no beacons. Both are unverified on GX10 / kernel 6.17; this is an observation on this host, not a statement that the adapter cannot do them. On Ubuntu 24.04 x86 (kernel 7.0) both passed (30/30 on 2.4 and 5 GHz).
+- Monitor mode and injection: `aireplay-ng --test` and deauth returned `No Answer` / `No such BSSID available`, and in a retest an 8 s capture on 2.4 GHz ch6 and 5 GHz ch36 got only 4 and 8 frames and no beacons. Both are unverified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; this is an observation on this host, not a statement that the adapter cannot do them. On Ubuntu 24.04 x86 (kernel 7.0) both passed (30/30 on 2.4 and 5 GHz).
 - AP tests work best right after plugging the card in; after monitor/injection tests the beacon can be too weak for the phone to see the SSID until you replug the card.
 - After re-plugging this composite WiFi + BT device, WiFi probing can hang; try a different USB port.
 - Wi-Fi 6E: ALFA's spec sheet lists the AXML as Wi-Fi 6/6E tri-band; the round-1 6 GHz AP test agrees.
@@ -156,7 +156,7 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**Expected output**: on GX10 / kernel 6.17 only a few frames and no beacons were received, so monitor mode and injection are unverified on this host. On Ubuntu 24.04 x86 (kernel 7.0) beacons were received on 2.4 and 5 GHz and injection passed (30/30). Monitor capture on 6 GHz was not tested.
+**Expected output**: on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 only a few frames and no beacons were received, so monitor mode and injection are unverified on this host. On Ubuntu 24.04 x86 (kernel 7.0) beacons were received on 2.4 and 5 GHz and injection passed (30/30). Monitor capture on 6 GHz was not tested.
 
 ### Reach further with a tri-band panel
 
@@ -166,7 +166,7 @@ The AXML's stock dipoles are fine, but a [tri-band panel](/alfa-network/products
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested in round 1 (AP, WPA3 AP, 6 GHz AP, BT) | Monitor and injection unverified; client mode not tested |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested in round 1 (AP, WPA3 AP, 6 GHz AP, BT) | Monitor and injection unverified; client mode not tested |
 | Ubuntu 24.04 x86 (kernel 7.0) | ✅ Tested for monitor mode / injection | Monitor and injection passed (30/30 on 2.4 and 5 GHz); see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/) |
 | Ubuntu / Kali (other versions) | ✅ In-kernel (kernel 5.18+) | Not tested by us |
 | NetHunter / Android | Not tested | Needs a 5.18+ kernel on the phone |
@@ -181,7 +181,7 @@ The AXML's stock dipoles are fine, but a [tri-band panel](/alfa-network/products
 | 6 GHz channels missing | Regulatory domain unset | `sudo iw reg set <CC>`; bounce interface |
 | No `wlx` interface after re-plug | WiFi probe stuck on the composite device | Use a different USB port |
 | Phone cannot see the AP SSID (beacon too weak) | Card degraded after monitor/injection tests, or `iw` shows 3 dBm TX power (round 1) | Unplug and replug the adapter, then start the AP first |
-| Injection / deauth finds nothing | Monitor received no beacons on GX10 / kernel 6.17 (unverified); passed on Ubuntu 24.04 x86 (kernel 7.0) | On ARM hosts, use a card with verified injection |
+| Injection / deauth finds nothing | Monitor received no beacons on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (unverified); passed on Ubuntu 24.04 x86 (kernel 7.0) | On ARM hosts, use a card with verified injection |
 | Bluetooth absent | `btusb` not loaded | `sudo modprobe btusb` |
 
 ## Related resources

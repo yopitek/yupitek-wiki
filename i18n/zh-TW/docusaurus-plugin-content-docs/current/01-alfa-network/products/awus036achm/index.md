@@ -2,14 +2,14 @@
 id: alfa-product-awus036achm
 title: ALFA AWUS036ACHM——平價雙頻 AC600
 sidebar_position: 7
-description: ALFA AWUS036ACHM——平價 MT7610U AC600 雙頻無線網路卡，內建於核心的驅動程式（mt76x0u），監聽模式與封包注入實測可用。已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測。絕佳的平價 Kali 入門款。
+description: ALFA AWUS036ACHM——平價 MT7610U AC600 雙頻無線網路卡，內建於核心的驅動程式（mt76x0u），監聽模式與封包注入實測可用。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測。絕佳的平價 Kali 入門款。
 tags: [alfa, 無線網路卡, mt7610u, ac433, 平價]
 keywords: [AWUS036ACHM, MT7610U, 平價無線網路卡, AC600 Kali]
 ---
 
 # ALFA AWUS036ACHM——平價雙頻 AC600
 
-> **一句話定位（Quick Summary）**：**AWUS036ACHM** 是平價雙頻 ALFA——一支 **MT7610U AC600** 無線網路卡，配一支可拆卸的 5 dBi 雙頻天線，而且關鍵的是**內建於核心的驅動程式**（自 Linux 4.19 起的 `mt76x0u`）。已在 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17，第二輪）實測：2.4 與 5 GHz 的監聽與注入（兩個頻段皆 100%），以及 2.4 GHz HT20、5 GHz 80 MHz 的 WPA2 與 WPA3 熱點。自有網路上的端到端 WPA handshake 擷取在第一輪通過。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036ACHM** 是平價雙頻 ALFA——一支 **MT7610U AC600** 無線網路卡，配一支可拆卸的 5 dBi 雙頻天線，而且關鍵的是**內建於核心的驅動程式**（自 Linux 4.19 起的 `mt76x0u`）。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17（第二輪）實測：2.4 與 5 GHz 的監聽與注入（兩個頻段皆 100%），以及 2.4 GHz HT20、5 GHz 80 MHz 的 WPA2 與 WPA3 熱點。自有網路上的端到端 WPA handshake 擷取在第一輪通過。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -21,12 +21,12 @@ keywords: [AWUS036ACHM, MT7610U, 平價無線網路卡, AC600 Kali]
 | 頻段 | 2.4 + 5 GHz |
 | 天線 | 1 × 可拆卸 5 dBi 雙頻偶極天線，RP-SMA |
 | Linux 驅動程式 | `mt76x0u`——**自 4.19 起內建於核心** |
-| 監聽模式 | ✅ 2.4 + 5 GHz（GX10 實測） |
-| 封包注入 | ✅ 2.4 GHz 100%、5 GHz 100%（GX10 實測） |
+| 監聽模式 | ✅ 2.4 + 5 GHz（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
+| 封包注入 | ✅ 2.4 GHz 100%、5 GHz 100%（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
 
-## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
+## 實測：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17
 
-**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
+**測試環境**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
 
 | 項目 | 結果 |
 |---|---|
@@ -61,7 +61,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整測試報告：[AWUS036ACHM 於 ASUS GX10 / Ubuntu 的實測報告](https://yupitek.com/zh-tw/blog/awus036achm-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036ACHM 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036achm-asus-gx10-ubuntu-test-report/)。
 
 **備註**：
 - 單天線 1×1 無線網路卡（AC600 等級）。我們未將它與 ACM 做吞吐量對比；STA+AP VIF 測試在 5 GHz 連線下的下載速度為 198 Mbit/s（第一輪）。
@@ -111,7 +111,7 @@ flowchart LR
 
 ### 監聽模式（不需安裝）
 
-在桌機／GX10 上不要執行 `airmon-ng check kill`（會關閉 NetworkManager），請改用 `iw`：
+在桌機上不要執行 `airmon-ng check kill`（會關閉 NetworkManager），請改用 `iw`：
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -133,12 +133,12 @@ sudo aireplay-ng --test $IF
 
 | 平臺 | 支援 | 注意事項 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 已實測 | 內建 `mt76x0u` |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 已實測 | 內建 `mt76x0u` |
 | Kali Linux | ✅ 內建於核心（我們未實機測試） | |
 | Ubuntu（其他版本） | ✅ | 自 4.19 起內建於核心 |
 | NetHunter / Android | ✅ 內建於核心（我們未實機測試） | |
 | Windows | 我們未測試 | ALFA 官方驅動程式 |
-| Raspberry Pi / Jetson | 我們未測試 | 內建於核心驅動；僅在 GX10 上實測 |
+| Raspberry Pi / Jetson | 我們未測試 | 內建於核心驅動；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測 |
 
 ## 疑難排解
 

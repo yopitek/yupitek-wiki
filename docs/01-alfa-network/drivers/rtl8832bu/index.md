@@ -2,14 +2,14 @@
 id: alfa-driver-rtl8832bu
 title: RTL8832BU Driver Guide (AWUS036AX / AWUS036AXER)
 sidebar_position: 6
-description: RTL8832BU chipset deep-dive — the Wi-Fi 6 chipset behind the AWUS036AX and AWUS036AXER. In-kernel rtw89_8852bu on kernel 6.17+ with working monitor mode and injection (tested on ASUS GX10 / Ubuntu 24.04); DKMS only for older kernels.
+description: RTL8832BU chipset deep-dive — the Wi-Fi 6 chipset behind the AWUS036AX and AWUS036AXER. In-kernel rtw89_8852bu on kernel 6.17+ with working monitor mode and injection (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17); DKMS only for older kernels.
 tags: [alfa, drivers, rtl8832bu, rtw89, wifi-6, dkms, wpa3]
 keywords: [RTL8832BU driver, RTL8852BU, rtw89_8852bu, AWUS036AX, Wi-Fi 6 Linux, WPA3, monitor mode]
 ---
 
 # RTL8832BU Driver Guide (AWUS036AX / AWUS036AXER)
 
-> **Quick Summary**: The **Realtek RTL8832BU** is the Wi-Fi 6 (802.11ax) chipset inside the **AWUS036AX** and its nano sibling the **AWUS036AXER**. On **kernel 6.17 or newer** the in-kernel **`rtw89_8852bu`** driver supports it — no DKMS. On an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) both cards passed **monitor mode (2.4 and 5 GHz), injection, AP, WPA3 and handshake capture**. Only **older kernels (< 6.17)** need the community `rtl8852bu` DKMS driver.
+> **Quick Summary**: The **Realtek RTL8832BU** is the Wi-Fi 6 (802.11ax) chipset inside the **AWUS036AX** and its nano sibling the **AWUS036AXER**. On **kernel 6.17 or newer** the in-kernel **`rtw89_8852bu`** driver supports it — no DKMS. On an ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 both cards passed **monitor mode (2.4 and 5 GHz), injection, AP, WPA3 and handshake capture**. Only **older kernels (< 6.17)** need the community `rtl8852bu` DKMS driver.
 
 ## Concept: Wi-Fi 6, the Realtek way
 
@@ -19,9 +19,9 @@ With kernel 6.17+ the mainline `rtw89_8852bu` driver (firmware `rtw89/rtw8852b_f
 
 > Earlier versions of this guide stated that monitor mode is not supported. That referred to the old community driver; **on the in-kernel `rtw89_8852bu` driver, monitor mode and injection were verified**. The 88x2bu family (RTL8812BU / RTL8822BU) is a different 802.11ac family — do not use it for the AWUS036AX / AXER.
 
-### Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+### Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-- Platform: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, round 2: 2026-11-23 to 2026-12-01.
+- Platform: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`, round 2: 2026-11-23 to 2026-12-01.
 - USB ID `0bda:b832`, driver `rtw89_8852bu` (in-kernel), firmware `rtw8852b_fw` (0.29.29.5 in round 1; `rtw89` did not report a version in round 2). No Bluetooth interface on our units.
 - USB: ALFA's spec is USB 3.2 Gen 1. Measured: the device reports bcdUSB 2.00, tested through a USB 2.0 OTG cable. USB 3 is not verified; a retest is pending.
 - AWUS036AX: monitor 2.4/5 GHz ✅, injection 100 % on 2.4 and 5 GHz, AP 2.4/5 GHz ✅ (80 MHz), WPA3-SAE ✅, Wi-Fi 6 (HE) AP ✅ including WPA3 + HE, VIF STA+AP ✅; handshake ✅ (round 1; round 2 did not capture handshakes).
@@ -36,6 +36,13 @@ flowchart LR
     C --> E["Connect WPA3 / monitor / injection"]
     D --> E
 ```
+
+### Tested on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0
+
+- Platform: x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 (Ubuntu HWE), December 2026; in-kernel `rtw89_8852bu`, no DKMS or vendor driver installed.
+- AWUS036AX: plug and play ✅; monitor mode ✅; packet injection 2.4 GHz ✅ / 5 GHz ✅; AP WPA2 ✅ / WPA3 ✅; STA + monitor at the same time ✅.
+- AWUS036AXER: plug and play ✅; monitor mode ✅; packet injection 2.4 GHz ✅ / 5 GHz ✅; AP WPA2 ✅ / WPA3 ✅; STA + monitor at the same time ✅.
+- Source: the compatibility table on [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](/alfa-network/ubuntu-x86-compatibility/).
 
 ## Prerequisites
 

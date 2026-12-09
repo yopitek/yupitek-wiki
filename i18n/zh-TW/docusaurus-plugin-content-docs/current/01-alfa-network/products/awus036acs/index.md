@@ -2,14 +2,14 @@
 id: alfa-product-awus036acs
 title: ALFA AWUS036ACS——口袋尺寸雙頻 AC600
 sidebar_position: 9
-description: ALFA AWUS036ACS——55 mm 迷你 RTL8811AU AC600 雙頻無線網路卡，配備一支 2 dBi 外接天線。kernel ≥ 6.14 內建 rtw88_8821au 驅動程式，已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測。口袋型 Kali 好夥伴。
+description: ALFA AWUS036ACS——55 mm 迷你 RTL8811AU AC600 雙頻無線網路卡，配備一支 2 dBi 外接天線。kernel ≥ 6.14 內建 rtw88_8821au 驅動程式，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測。口袋型 Kali 好夥伴。
 tags: [alfa, 無線網路卡, rtl8811au, ac433, 可攜式]
 keywords: [AWUS036ACS, RTL8811AU, rtw88_8821au, 口袋無線網路卡, 可攜式 Kali 無線網路卡]
 ---
 
 # ALFA AWUS036ACS——口袋尺寸雙頻 AC600
 
-> **一句話定位（Quick Summary）**：**AWUS036ACS** 是 55 mm 的口袋型 ALFA——一款 **RTL8811AU AC600** 雙頻無線網路卡，配備一支可摺疊的 2 dBi 天線。在 **kernel 6.14 或更新版本**使用內建的 `rtw88_8821au` 驅動程式（不需 DKMS）；僅第一輪（第二輪缺貨）在 ASUS GX10 / Ubuntu 24.04 ARM64 實測：監聽、注入（2.4 GHz 100%、5 GHz 96%）、AP、WPA3 AP（5 GHz，僅 AP 端）與端到端 handshake 擷取。只有較舊的 kernel（< 6.14）才需要 DKMS 建置。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036ACS** 是 55 mm 的口袋型 ALFA——一款 **RTL8811AU AC600** 雙頻無線網路卡，配備一支可摺疊的 2 dBi 天線。在 **kernel 6.14 或更新版本**使用內建的 `rtw88_8821au` 驅動程式（不需 DKMS）；僅第一輪（第二輪缺貨）在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測：監聽、注入（2.4 GHz 100%、5 GHz 96%）、AP、WPA3 AP（5 GHz，僅 AP 端）與端到端 handshake 擷取。只有較舊的 kernel（< 6.14）才需要 DKMS 建置。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -22,12 +22,12 @@ keywords: [AWUS036ACS, RTL8811AU, rtw88_8821au, 口袋無線網路卡, 可攜式
 | 天線 | 1 × 外接 2 dBi 雙頻偶極天線，RP-SMA |
 | 機身 | 約 55 mm——口袋尺寸 |
 | Linux 驅動程式 | `rtw88_8821au`——**kernel ≥ 6.14 內建**；較舊的 kernel（< 6.14）：社群 `8821au` DKMS |
-| 監聽模式 | ✅ 2.4 + 5 GHz（GX10 實測） |
-| 封包注入 | ✅ 2.4 GHz 100%、5 GHz 96%（GX10 實測） |
+| 監聽模式 | ✅ 2.4 + 5 GHz（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
+| 封包注入 | ✅ 2.4 GHz 100%、5 GHz 96%（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
 
-## 實測：ASUS GX10 / Ubuntu 24.04 ARM64——僅第一輪
+## 實測：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17——僅第一輪
 
-**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。**僅第一輪**（2026-11-16 至 2026-11-20）：第二輪（2026-11-23 至 2026-12-01）時 ACS 缺貨，因此下方所有結果都是第一輪結果，測試裝置為 iPhone 7 Plus（WPA3 另用 iPhone 15 Pro）。
+**測試環境**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel `6.17.0-1014-nvidia`。**僅第一輪**（2026-11-16 至 2026-11-20）：第二輪（2026-11-23 至 2026-12-01）時 ACS 缺貨，因此下方所有結果都是第一輪結果，測試裝置為 iPhone 7 Plus（WPA3 另用 iPhone 15 Pro）。
 
 | 項目 | 結果 |
 |---|---|
@@ -62,7 +62,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整測試報告：[AWUS036ACS 於 ASUS GX10 / Ubuntu 的實測報告](https://yupitek.com/zh-tw/blog/awus036acs-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036ACS 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036acs-asus-gx10-ubuntu-test-report/)。
 
 **備註**：
 - 單串流（1×1）：HT 最大 RX 150 Mbps，VHT 理論上約 433 Mbps。
@@ -92,7 +92,7 @@ cd 8821au-20210708 && sudo sh install-driver.sh
 sudo modprobe 8821au
 ```
 
-**預期輸出**：`DKMS: install completed.`，然後 `iw dev` 中出現介面。（這條舊 kernel 路徑未在 GX10 上執行過。）
+**預期輸出**：`DKMS: install completed.`，然後 `iw dev` 中出現介面。（這條舊 kernel 路徑未在測試主機上執行過。）
 
 ```mermaid
 flowchart TD
@@ -121,19 +121,19 @@ sudo aireplay-ng --test --ignore-negative-one $IF
 
 ### 旅行裝備
 
-將可摺疊天線（運送時保持裝著）搭配 [Jetson](/alfa-network/hardware/jetson/) 或筆電，組成可攜式擷取／分析站（我們僅在 GX10 上實測）。把天線摺好、放進口袋，就完成了。
+將可摺疊天線（運送時保持裝著）搭配 [Jetson](/alfa-network/hardware/jetson/) 或筆電，組成可攜式擷取／分析站（我們僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測）。把天線摺好、放進口袋，就完成了。
 
 ## 相容性
 
 | 平臺 | 支援 | 注意事項 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 已實測 | 內建於核心，不需 DKMS |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 已實測 | 內建於核心，不需 DKMS |
 | Linux kernel ≥ 6.14 | ✅ | 內建 `rtw88_8821au` |
 | Linux kernel < 6.14 | 🔧 | 需要社群 DKMS 驅動程式 |
 | Kali Linux | ✅（我們未實機測試） | kernel ≥ 6.14 時內建於核心 |
 | NetHunter / Android | 🔧 | 未測試；屬 Realtek 晶片，不保證可用 |
 | Windows | 我們未測試 | ALFA 官方驅動程式 |
-| Raspberry Pi / Jetson | 我們未測試 | kernel ≥ 6.14 時內建於核心；僅在 GX10 上實測 |
+| Raspberry Pi / Jetson | 我們未測試 | kernel ≥ 6.14 時內建於核心；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測 |
 
 ## 疑難排解
 

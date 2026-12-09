@@ -11,7 +11,12 @@ keywords: [MT7610U 驱动, AWUS036ACHM, mt76x0u, Linux 监听模式]
 
 > **一句话定位（One-liner）**：**MediaTek MT7610U** 是 **AWUS036ACHM** 内部的 1T1R（单流）双频芯片组——一款预算友好的 AC600（150 + 433 Mbps）网卡适配器，其 `mt76x0u` 驱动**自 4.19 起就在 Linux 内核中**。和它的大哥 MT7612U 一样，在任何现代 Linux 上即插即用。
 
-**实测平台**：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia（第二轮：2026-11-23 至 2026-12-01）；USB ID `0e8d:7610`；固件 `mt7610u.bin`。Monitor 2.4 / 5 GHz ✅；注入两频段皆 100 %；AP 2.4 GHz HT20 / 5 GHz 80 MHz ✅，WPA2 与 WPA3 皆可；STA+AP 与 STA+monitor ✅；mesh ✅（2.4 GHz ch1 加入）；IBSS 未验证（`iw` 有列出，但未加入网络）。第一轮：AP 曾需纯 802.11g／802.11a（已由第二轮取代）、WPA3 须 `sae_pwe=0` 才能让 iPhone 7 Plus 连上、handshake 🟡（仅 2.4 GHz）、active monitor 🟡（第一轮）；P2P 未测试。（kernel ≥ 4.19 同样无需 DKMS——mt76 自 4.19 起内置。）
+**实测平台**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia（第二轮：2026-11-23 至 2026-12-01）；USB ID `0e8d:7610`；固件 `mt7610u.bin`。Monitor 2.4 / 5 GHz ✅；注入两频段皆 100 %；AP 2.4 GHz HT20 / 5 GHz 80 MHz ✅，WPA2 与 WPA3 皆可；STA+AP 与 STA+monitor ✅；mesh ✅（2.4 GHz ch1 加入）；IBSS 未验证（`iw` 有列出，但未加入网络）。第一轮：AP 曾需纯 802.11g／802.11a（已由第二轮取代）、WPA3 须 `sae_pwe=0` 才能让 iPhone 7 Plus 连上、handshake 🟡（仅 2.4 GHz）、active monitor 🟡（第一轮）；P2P 未测试。（kernel ≥ 4.19 同样无需 DKMS——mt76 自 4.19 起内置。）
+
+**实测平台（x86）**：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 内建的 `mt76x0u`，没有安装 DKMS 或原厂驱动。
+
+- AWUS036ACHM：即插即用 ✅；监听模式 ✅；数据包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋监听同时使用 ✅。
+- 资料来源：[ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](/alfa-network/ubuntu-x86-compatibility/) 的兼容性总表。
 
 ## 概念：「小弟弟」芯片组
 
@@ -45,7 +50,7 @@ lsusb | grep 0e8d:7610
 sudo dmesg | grep mt76x0u | tail -3
 ```
 
-**预期输出**（GX10 实测；总线／设备编号与 `wlx` MAC 因机器而异）：
+**预期输出**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测；总线／设备编号与 `wlx` MAC 因机器而异）：
 
 ```text
 Bus 003 Device 005: ID 0e8d:7610 MediaTek Inc. WiFi
@@ -61,7 +66,7 @@ mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 iw dev
 ```
 
-**预期输出**（示例；在 GX10 上接口名为 `wlx` + MAC）：
+**预期输出**（示例；在测试主机上接口名为 `wlx` + MAC）：
 
 ```text
 phy#0
@@ -102,7 +107,7 @@ sudo airmon-ng start wlan0
 sudo aireplay-ng --test wlan0mon
 ```
 
-**预期输出**：`Injection is working!`；第二轮实测 2.4 与 5 GHz 回应率皆 100 %。在 GX10 或任何由 NetworkManager 提供网络的桌面机上，切勿执行 `airmon-ng check kill`；`hcxdumptool` 在网卡刚重插时可以被动捕获；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复。
+**预期输出**：`Injection is working!`；第二轮实测 2.4 与 5 GHz 回应率皆 100 %。在测试主机或任何由 NetworkManager 提供网络的桌面机上，切勿执行 `airmon-ng check kill`；`hcxdumptool` 在网卡刚重插时可以被动捕获；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复。
 
 ## 第 5 步：恢复正常
 

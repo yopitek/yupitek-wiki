@@ -2,14 +2,14 @@
 id: alfa-product-awus036axer
 title: ALFA AWUS036AXER — Wi-Fi 6 Nano (Internal Antenna)
 sidebar_position: 11
-description: ALFA AWUS036AXER — the 10.5 g Wi-Fi 6 nano adapter with internal antenna, RTL8832BU AX1800, WPA3 and USB 3.2. In-kernel rtw89_8852bu on kernel 6.17+, tested on ASUS GX10 / Ubuntu 24.04 ARM64.
+description: ALFA AWUS036AXER — the 10.5 g Wi-Fi 6 nano adapter with internal antenna, RTL8832BU AX1800, WPA3 and USB 3.2. In-kernel rtw89_8852bu on kernel 6.17+, tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17.
 tags: [alfa, adapter, rtl8832bu, wifi-6, nano, internal-antenna]
 keywords: [AWUS036AXER, RTL8832BU nano, rtw89_8852bu, 10.5g adapter, internal antenna Wi-Fi 6]
 ---
 
 # ALFA AWUS036AXER — Wi-Fi 6 Nano (Internal Antenna)
 
-> **Quick Summary**: The **AWUS036AXER** is ALFA's **10.5 g nano** — the same **RTL8832BU AX1800** Wi-Fi 6 engine as the big AWUS036AX, but with an **internal antenna** and USB 3.2, so it sits flush in the port and disappears. On **kernel 6.17 or newer** it uses the in-kernel `rtw89_8852bu` driver (no DKMS). Tested on ASUS GX10 / Ubuntu 24.04 ARM64 (round 2): monitor mode on 2.4 and 5 GHz, injection 100 % on both bands, a 2.4 GHz and 5 GHz 80 MHz AP with WPA2 and WPA3, and a 2.4 GHz Wi-Fi 6 (HE) client connection (5 GHz HE client unverified). Strong monitor reception (63 APs + 12 clients in a 60 s hop scan) and end-to-end handshake capture are round-1 results. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036AXER** is ALFA's **10.5 g nano** — the same **RTL8832BU AX1800** Wi-Fi 6 engine as the big AWUS036AX, but with an **internal antenna** and USB 3.2, so it sits flush in the port and disappears. On **kernel 6.17 or newer** it uses the in-kernel `rtw89_8852bu` driver (no DKMS). Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (round 2): monitor mode on 2.4 and 5 GHz, injection 100 % on both bands, a 2.4 GHz and 5 GHz 80 MHz AP with WPA2 and WPA3, and a 2.4 GHz Wi-Fi 6 (HE) client connection (5 GHz HE client unverified). Strong monitor reception (63 APs + 12 clients in a 60 s hop scan) and end-to-end handshake capture are round-1 results. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -24,12 +24,12 @@ keywords: [AWUS036AXER, RTL8832BU nano, rtw89_8852bu, 10.5g adapter, internal an
 | Security | WPA3 |
 | MIMO | 2×2 |
 | Linux driver | `rtw89_8852bu` — **in-kernel on kernel ≥ 6.17**; older kernels (< 6.17): community `rtl8852bu` DKMS |
-| Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 100 % (tested on GX10) |
+| Monitor mode | ✅ 2.4 + 5 GHz (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
+| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 100 % (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
+**Test environment**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -68,7 +68,7 @@ iw dev
 
 If `lsusb` shows `0bda:1a2b` (disk mode), run `sudo usb_modeswitch -v 0bda -p 1a2b -K`.
 
-Full test report: [AWUS036AXER on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036axer-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036AXER on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036axer-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
 - No Bluetooth interface was present on our unit.
@@ -138,13 +138,13 @@ sudo aireplay-ng --test $IF
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested | In-kernel, no DKMS |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested | In-kernel, no DKMS |
 | Linux kernel ≥ 6.17 | ✅ | In-kernel `rtw89_8852bu` |
 | Linux kernel < 6.17 | 🔧 | Community DKMS driver |
 | Kali Linux | ✅ (not tested on real hardware by us) | In-kernel on kernel ≥ 6.17 |
 | NetHunter / Android | ⚠️ | Not tested; Realtek, internal antenna, low priority |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.17; only the GX10 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.17; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 was tested |
 
 ## Troubleshooting
 

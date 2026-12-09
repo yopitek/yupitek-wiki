@@ -109,7 +109,7 @@ iwconfig
 aireplay-ng --test wlan0mon
 ```
 
-**預期輸出**：`30/30: 100%` 與 `Injection is working!`（我們未在 Android 上實測）。MT7921 系列（AWUS036AXM / AXML）的監聽模式與注入在我們桌面測試的 GX10 / kernel 6.17 上未驗證，因此使用這兩款時不要倚賴此步驟。
+**預期輸出**：`30/30: 100%` 與 `Injection is working!`（我們未在 Android 上實測）。MT7921 系列（AWUS036AXM / AXML）的監聽模式與注入在我們桌面測試的 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未驗證，因此使用這兩款時不要倚賴此步驟。
 
 ## Realtek 晶片怎麼辦？
 

@@ -2,14 +2,14 @@
 id: alfa-product-awus036ach
 title: ALFA AWUS036ACH — High Power AC1200
 sidebar_position: 6
-description: ALFA AWUS036ACH — the legendary high-power RTL8812AU AC1200 dual-band USB Wi-Fi adapter. In-kernel rtw88_8812au on kernel 6.14+, tested on ASUS GX10 / Ubuntu 24.04 ARM64 with 100 % injection. DKMS only for older kernels.
+description: ALFA AWUS036ACH — the legendary high-power RTL8812AU AC1200 dual-band USB Wi-Fi adapter. In-kernel rtw88_8812au on kernel 6.14+, tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 with 100 % injection. DKMS only for older kernels.
 tags: [alfa, adapter, rtl8812au, ac1200, kali, monitor-mode]
 keywords: [AWUS036ACH, RTL8812AU, rtw88_8812au, high power adapter, Kali Linux adapter]
 ---
 
 # ALFA AWUS036ACH — High Power AC1200
 
-> **Quick Summary**: The **AWUS036ACH** is ALFA's most famous adapter — a **high-power RTL8812AU AC1200 dual-band** USB 3.0 dongle with two 5 dBi external antennas. On **kernel 6.14 or newer** it is supported by the in-kernel `rtw88_8812au` driver: plug it in and go, no DKMS. Tested on ASUS GX10 / Ubuntu 24.04 ARM64 (round 2): monitor and injection (100 %) on both bands, a 2.4 GHz HT20 and 5 GHz 80 MHz AP with WPA2 and WPA3. End-to-end handshake capture passed in round 1. Only older kernels (< 6.14) need the community DKMS driver. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036ACH** is ALFA's most famous adapter — a **high-power RTL8812AU AC1200 dual-band** USB 3.0 dongle with two 5 dBi external antennas. On **kernel 6.14 or newer** it is supported by the in-kernel `rtw88_8812au` driver: plug it in and go, no DKMS. Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (round 2): monitor and injection (100 %) on both bands, a 2.4 GHz HT20 and 5 GHz 80 MHz AP with WPA2 and WPA3. End-to-end handshake capture passed in round 1. Only older kernels (< 6.14) need the community DKMS driver. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -22,12 +22,12 @@ keywords: [AWUS036ACH, RTL8812AU, rtw88_8812au, high power adapter, Kali Linux a
 | Antenna | 2 × external 5 dBi, RP-SMA |
 | TX power | High power (500 mW class) |
 | Linux driver | `rtw88_8812au` — **in-kernel on kernel ≥ 6.14**; older kernels (< 6.14): community `rtl8812au` DKMS |
-| Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 100 % on 2.4 and 5 GHz (tested on GX10) |
+| Monitor mode | ✅ 2.4 + 5 GHz (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
+| Packet injection | ✅ 100 % on 2.4 and 5 GHz (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
+**Test environment**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -63,10 +63,10 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036ACH on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036ach-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036ACH on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036ach-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
-- Plug it into a USB 3.0 port directly (`5000M` in `lsusb -t`), not a USB 2.0 hub. Round 2 measured `5000M` with the USB-C connector plugged straight into the GX10.
+- Plug it into a USB 3.0 port directly (`5000M` in `lsusb -t`), not a USB 2.0 hub. Round 2 measured `5000M` with the USB-C connector plugged straight into the test machine.
 - `hcxdumptool` passive capture works when the adapter was just re-plugged; after many monitor / AP rounds in one plug-in, capture can stop — re-plug to restore it.
 - `bettercap` needs the interface switched to monitor mode by hand first (`Cannot set rfmon` otherwise).
 - 5 GHz RX can stall after repeated mode or regulatory-domain changes (0 packets, only a replug recovers it). Do the 5 GHz tests right after plugging in.
@@ -82,7 +82,7 @@ On older kernels the RTL8812AU is **not in the Linux kernel**, so a one-time DKM
 
 ## Install & drivers
 
-**Kernel 6.14 or newer (e.g. Ubuntu 24.04 + HWE 6.14 / GX10 6.17)**: nothing to install. The in-kernel `rtw88_8812au` binds automatically — verify with the commands in the tested section above, or see the [RTL8812AU driver page](/alfa-network/drivers/rtl8812au/).
+**Kernel 6.14 or newer (e.g. Ubuntu 24.04 + HWE 6.14 / ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17)**: nothing to install. The in-kernel `rtw88_8812au` binds automatically — verify with the commands in the tested section above, or see the [RTL8812AU driver page](/alfa-network/drivers/rtl8812au/).
 
 ### Older kernels (< 6.14 only): DKMS
 
@@ -95,7 +95,7 @@ cd rtl8812au && sudo make dkms_install
 sudo modprobe 8812au
 ```
 
-**Expected output**: `DKMS: install completed.` then an interface in `iw dev`. (This older-kernel path was not run on the GX10.)
+**Expected output**: `DKMS: install completed.` then an interface in `iw dev`. (This older-kernel path was not run on the test machine.)
 
 ```mermaid
 flowchart TD
@@ -110,7 +110,7 @@ flowchart TD
 
 ### Monitor mode + injection
 
-Do not run `airmon-ng check kill` on a GX10/desktop (it stops NetworkManager); use `iw`:
+Do not run `airmon-ng check kill` on a desktop (it stops NetworkManager); use `iw`:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -132,7 +132,7 @@ The RP-SMA ports accept any [ALFA antenna](/alfa-network/products/apa-m25/) — 
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested | In-kernel `rtw88_8812au`, no DKMS |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested | In-kernel `rtw88_8812au`, no DKMS |
 | Linux kernel ≥ 6.14 | ✅ | In-kernel |
 | Linux kernel < 6.14 (older Ubuntu/Kali) | 🔧 | Community DKMS driver required |
 | Kali Linux | ✅ (not tested on real hardware by us) | In-kernel on kernel ≥ 6.14 |

@@ -12,7 +12,7 @@ keywords: [Raspberry Pi ALFA, 树莓派 无线网卡, AWUS036ACH 树莓派, AWUS
 
 > **一句话定位**：Raspberry Pi 内置的 Wi-Fi 只有单天线，信号弱、范围小。装上一支 ALFA 无线网卡，就能把 Pi 变成一台平价的 Wi-Fi 实验室工作站——拿来截取数据包做课堂作业，或当成一个真正有信号范围的无线接入点。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**Raspberry Pi尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上进行，**Raspberry Pi尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 

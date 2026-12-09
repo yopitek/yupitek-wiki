@@ -13,12 +13,12 @@ keywords: [MT7921AUN 驱动, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036AXM]
 
 ## 实测摘要：监听与注入（ARM 平台 kernel 6.17 未验证；x86 kernel 7.0 实测通过）
 
-**实测平台**：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia；USB ID `0e8d:7961`。AXM：第二轮（2026-11-23 至 2026-12-01）。AXML：第一轮结果（2026-11-16 至 2026-11-20）；第二轮待测。
+**实测平台**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia；USB ID `0e8d:7961`。AXM：第二轮（2026-11-23 至 2026-12-01）。AXML：第一轮结果（2026-11-16 至 2026-11-20）；第二轮待测。
 
 | 项目 | AXM / AXML 实测 |
 |---|---|
-| Monitor 2.4 GHz / 5 GHz | 在 GX10 / kernel 6.17 上未验证（monitor 收得到帧，但收不到 beacon）；Ubuntu 24.04 x86（kernel 7.0）：实测通过 |
-| 注入 2.4 GHz / 5 GHz | 在 GX10 / kernel 6.17 上未验证（monitor 收不到 beacon，测试无法开始）；Ubuntu 24.04 x86（kernel 7.0）：实测通过（30/30） |
+| Monitor 2.4 GHz / 5 GHz | 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未验证（monitor 收得到帧，但收不到 beacon）；Ubuntu 24.04 x86（kernel 7.0）：实测通过 |
+| 注入 2.4 GHz / 5 GHz | 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未验证（monitor 收不到 beacon，测试无法开始）；Ubuntu 24.04 x86（kernel 7.0）：实测通过（30/30） |
 | AP 2.4 GHz / 5 GHz | ✅ / ✅（80 MHz）；AXM 2.4 GHz 为 HT20 |
 | WPA3-SAE（AP 端） | AXM ✅（2.4 + 5 + 6 GHz；**只有 6 GHz HE20 证实 WPA3 + Wi-Fi 6（HE）**，2.4 与 5 GHz 手机为 HT／VHT 速率）；AXML ✅（2.4 + 6 GHz，第一轮） |
 | VIF | AXM ✅ STA + AP；AXML ✅（第一轮） |
@@ -27,7 +27,14 @@ keywords: [MT7921AUN 驱动, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036AXM]
 | 6 GHz | AXM ✅（第二轮：HE20 + WPA3，iPhone 15 Pro HE-MCS 11、2 串流；6 GHz 80 MHz 时 AP 可启动、手机客户端未验证；不宣称 160 MHz）；AXML ✅（第一轮：6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 连上） |
 | 蓝牙 | AXM ✅ 蓝牙 5.2（第二轮：HCI version 11，WiFi 与蓝牙可共存）；AXML ✅（第一轮：控制器 UP、扫到 31 个 BLE + 1 个经典蓝牙设备，Wi-Fi 与蓝牙可共存） |
 
-**监听与注入**：在本机，MT7921 的卡在监听模式收得到帧但**收不到 beacon**，因此 `aireplay-ng --test` 无法开始，`hcxdumptool` 也是 0 个 beacon。所以 AXM 与 AXML 的监听模式、注入、deauth 与 WPA handshake 抓取**在 GX10 / kernel 6.17 上皆未验证**。这是本机在此内核与固件下的观察，并不代表这两张卡不能做监听或注入。监听模式后 `iw` 回报 txpower 3 dBm（第一轮）；若 AP 的 beacon 弱到手机看不到 SSID，请重新插拔网卡。不宣称发射功率。在 Ubuntu 24.04 x86（kernel 7.0）上，AXM 与 AXML 的监听模式（2.4 与 5 GHz 都收得到 beacon）与注入（`aireplay-ng --test` 2.4 与 5 GHz 皆 30/30）都实测通过（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)）。若在 ARM 平台上需要注入／handshake，请改用注入已验证的卡——ACM、ACHM、ACH、ACS、EACS、AX 或 AXER。
+**监听与注入**：在本机，MT7921 的卡在监听模式收得到帧但**收不到 beacon**，因此 `aireplay-ng --test` 无法开始，`hcxdumptool` 也是 0 个 beacon。所以 AXM 与 AXML 的监听模式、注入、deauth 与 WPA handshake 抓取**在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上皆未验证**。这是本机在此内核与固件下的观察，并不代表这两张卡不能做监听或注入。监听模式后 `iw` 回报 txpower 3 dBm（第一轮）；若 AP 的 beacon 弱到手机看不到 SSID，请重新插拔网卡。不宣称发射功率。在 Ubuntu 24.04 x86（kernel 7.0）上，AXM 与 AXML 的监听模式（2.4 与 5 GHz 都收得到 beacon）与注入（`aireplay-ng --test` 2.4 与 5 GHz 皆 30/30）都实测通过（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)）。若在 ARM 平台上需要注入／handshake，请改用注入已验证的卡——ACM、ACHM、ACH、ACS、EACS、AX 或 AXER。
+
+### 实测：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 测试平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 内建的 `mt7921u`，没有安装 DKMS 或原厂驱动。
+- AWUS036AXM：即插即用 ✅；监听模式与数据包注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证；AP WPA2 ✅／WPA3 ✅；STA＋监听同时使用 ✅；6 GHz AP：20 MHz 手机可以连上，80 MHz 时手机看不到网络。
+- AWUS036AXML：即插即用 ✅；监听模式与数据包注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证；AP WPA2 ✅／WPA3 ✅；STA＋监听同时使用 ✅（监听可以正常收包；其中一次测试 STA 连接的 ping 没有回应，另一次重测正常）；6 GHz AP：20 MHz 与 80 MHz 手机都能连上。
+- 资料来源：[ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](/alfa-network/ubuntu-x86-compatibility/) 的兼容性总表。
 
 ## 概念：MT7921AUN 给你带来什么
 
@@ -66,7 +73,7 @@ uname -r
 
 ```text
 6.8.0-51-generic        # Ubuntu 24.04 GA — OK（示例）
-6.17.0-1014-nvidia      # 本次 GX10 测试平台 — OK（实测）
+6.17.0-1014-nvidia      # 本次 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 测试平台 — OK（实测）
 5.15.0-91-generic       # Ubuntu 22.04 base — TOO OLD for mt7921u（示例）
 ```
 
@@ -81,7 +88,7 @@ lsusb | grep 0e8d:7961
 sudo dmesg | grep mt7921u | tail -3
 ```
 
-**预期输出**（GX10 以 AWUS036AXML 实测；AXM 的输出相同，仅总线／设备编号与 `wlx` MAC 不同）：
+**预期输出**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 以 AWUS036AXML 实测；AXM 的输出相同，仅总线／设备编号与 `wlx` MAC 不同）：
 
 ```text
 Bus 004 Device 002: ID 0e8d:7961 MediaTek Inc. Wireless_Device
@@ -129,13 +136,13 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**预期输出**：在 GX10 / kernel 6.17 上收得到帧但收不到 beacon，因此监听模式与注入在本机未验证；`aireplay-ng --test` 无法开始。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过。在桌面机／GX10 上切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）。
+**预期输出**：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上收得到帧但收不到 beacon，因此监听模式与注入在本机未验证；`aireplay-ng --test` 无法开始。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过。在桌面机上切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）。
 
 > **你可能想知道**——*「监听模式在 6 GHz 上能用吗？」* 6 GHz 的 AP 运作已在 AXM（第二轮）与 AXML（第一轮）上实测，6 GHz 客户端模式未测试；6 GHz 上的监听抓包**未测试**。如果你试了却什么都收不到，先在 5 GHz 上测试，把驱动问题与环境问题区分开。
 
 ## 第 6 步：蓝牙
 
-蓝牙 5.2 已在 GX10 上两张卡都实测：AXML 于第一轮（控制器 UP、扫描正常），AXM 于第二轮（HCI version 11，WiFi 与蓝牙可共存）。以下命令两者皆适用。配对：
+蓝牙 5.2 已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上两张卡都实测：AXML 于第一轮（控制器 UP、扫描正常），AXM 于第二轮（HCI version 11，WiFi 与蓝牙可共存）。以下命令两者皆适用。配对：
 
 ```bash
 bluetoothctl
@@ -155,9 +162,9 @@ pair <MAC>
 | `dmesg` 显示固件加载失败 | 固件 blob 过旧 | 更新 `linux-firmware`，拔插重试 |
 | 6 GHz 信道缺失（AXML） | 法规域未设置 | `sudo iw reg set <CC>`；让接口 bounce |
 | 找不到 BT 设备 | `btusb` 未加载 | `sudo modprobe btusb` |
-| 注入 `No Answer` / `Found 0 APs` | 在 GX10 / kernel 6.17 上监听收不到 beacon（未验证）；在 Ubuntu 24.04 x86（kernel 7.0）上实测通过 | 在 ARM 平台上需要注入请改用注入已验证的卡（ACM / ACHM / ACH / EACS 等） |
+| 注入 `No Answer` / `Found 0 APs` | 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上监听收不到 beacon（未验证）；在 Ubuntu 24.04 x86（kernel 7.0）上实测通过 | 在 ARM 平台上需要注入请改用注入已验证的卡（ACM / ACHM / ACH / EACS 等） |
 | 重新插拔后 Wi-Fi probe 卡死（AXML） | 蓝牙 + Wi-Fi 组合设备 | 换一个 USB 口 |
-| 监听模式收得到帧但收不到 beacon | 在 GX10 / kernel 6.17 上出现（监听在本机未验证）；在 Ubuntu 24.04 x86（kernel 7.0）上 2.4 与 5 GHz 监听实测通过；6 GHz 监听未测试 | 确认范围内有接入点；换一台主机或内核再试 |
+| 监听模式收得到帧但收不到 beacon | 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上出现（监听在本机未验证）；在 Ubuntu 24.04 x86（kernel 7.0）上 2.4 与 5 GHz 监听实测通过；6 GHz 监听未测试 | 确认范围内有接入点；换一台主机或内核再试 |
 
 ## 参考
 

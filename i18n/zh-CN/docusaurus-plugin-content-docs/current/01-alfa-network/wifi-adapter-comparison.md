@@ -3,7 +3,7 @@ slug: wifi-adapter-comparison
 id: alfa-wifi-adapter-comparison
 title: ALFA 无线网卡对比——你该买哪一款？
 sidebar_position: 2
-description: 我们销售的每一款 ALFA USB Wi-Fi 网卡适配器并排对比——芯片组、Wi-Fi 等级、频段、最高速度、监听模式支持（含 ASUS GX10 / Ubuntu 24.04 实测）——以及按使用场景的推荐。
+description: 我们销售的每一款 ALFA USB Wi-Fi 网卡适配器并排对比——芯片组、Wi-Fi 等级、频段、最高速度、监听模式支持（含 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测）——以及按使用场景的推荐。
 tags: [alfa, 对比, wifi, 网卡适配器, 监听模式]
 keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡适配器, Kali 监听模式]
 ---
@@ -19,7 +19,7 @@ keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡
 *💡 点击上方图片可开启高分辨率放大灯箱，清晰检视完整型号与芯片规格。*
 ## 完整规格对比表
 
-九款网卡适配器，一张表。「监听模式」指把接口切换为 RFMON，以便捕获信道上的每一个数据包——这是 Wireshark、Aircrack-ng、Wifite 等工具的基本要求。下表「监听模式 / 注入」一栏为 GX10 / Ubuntu 24.04（kernel 6.17.0-1014-nvidia）实测结果（第二轮：2026-11-23 至 2026-12-01；ACS 与 AXML 为第一轮结果，2026-11-16 至 2026-11-20），Realtek 型号需 EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17（旧内核才需 DKMS）。
+九款网卡适配器，一张表。「监听模式」指把接口切换为 RFMON，以便捕获信道上的每一个数据包——这是 Wireshark、Aircrack-ng、Wifite 等工具的基本要求。下表「监听模式 / 注入」一栏为 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 / Ubuntu 24.04（kernel 6.17.0-1014-nvidia）实测结果（第二轮：2026-11-23 至 2026-12-01；ACS 与 AXML 为第一轮结果，2026-11-16 至 2026-11-20），Realtek 型号需 EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17（旧内核才需 DKMS）。
 
 | 型号 | 芯片组 | Wi-Fi 等级 | 接口 | 频段 | 最高速度 | 监听模式（Linux） | 天线 |
 |---|---|---|---|---|---|---|---|
@@ -39,7 +39,7 @@ keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡
 
 MT7612U 芯片组**自 Linux 4.19 起内置于内核**，这意味着：在任何较新的 Kali 或 Ubuntu 上插上它，`ip link` 就已经显示 `wlan0`。监听模式通过标准 `iw` 命令即可工作，数据包注入实测可用（第二轮 2.4 GHz 73 %、5 GHz 90 %）。
 
-如果你要的是**注入回应率最高**的网卡，GX10 实测中 **AWUS036ACHM / AWUS036EACS / AWUS036ACH / AWUS036AX / AWUS036AXER**（第二轮 2.4 / 5 GHz 均 100%）与 **AWUS036ACS**（100% / 96%，第一轮）更强，内核够新时（EACS ≥ 6.2、ACH / ACS ≥ 6.14）同样插上即用；选型建议：渗透测试首选 EACS / ACH / ACS，最强接收与长距离监听选 AXER / ACH，Wi-Fi 6 + AP 选 AX / AXER。它还提供 19–23 dBm 发射功率（约 100–200 mW，依 ALFA 规格表），搭配两根外置天线——对实验练习来说确实有用的覆盖范围。完整工作流见 [Kali 设置指南](/alfa-network/linux-setup-kali/)。
+如果你要的是**注入回应率最高**的网卡，ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测中 **AWUS036ACHM / AWUS036EACS / AWUS036ACH / AWUS036AX / AWUS036AXER**（第二轮 2.4 / 5 GHz 均 100%）与 **AWUS036ACS**（100% / 96%，第一轮）更强，内核够新时（EACS ≥ 6.2、ACH / ACS ≥ 6.14）同样插上即用；选型建议：渗透测试首选 EACS / ACH / ACS，最强接收与长距离监听选 AXER / ACH，Wi-Fi 6 + AP 选 AX / AXER。它还提供 19–23 dBm 发射功率（约 100–200 mW，依 ALFA 规格表），搭配两根外置天线——对实验练习来说确实有用的覆盖范围。完整工作流见 [Kali 设置指南](/alfa-network/linux-setup-kali/)。
 
 ### 如果你需要 6 GHz（Wi-Fi 6E）→ AWUS036AXML
 
@@ -55,7 +55,7 @@ ACS（55 mm 机身）和 AXER（10.5 g，内置天线）放进背包就消失不
 
 ### 如果你需要小巧的 WiFi + 蓝牙组合 → AWUS036EACS
 
-EACS 在 **kernel ≥ 6.2** 的 Linux 上由内核内置的 `rtw88_8821cu` 驱动，GX10 实测监听模式、两频注入（均 100%）、AP、WPA3 与蓝牙都可用（旧资料中「Linux 不推荐」已不适用；仅旧内核 < 6.2 才没有内置驱动）。依规格表为 WiFi AC600 + BT 4.2 二合一（Windows 未实测）。它没有外置天线，距离有限；重新插拔时若 Wi-Fi probe 卡死，请换一个 USB 口。
+EACS 在 **kernel ≥ 6.2** 的 Linux 上由内核内置的 `rtw88_8821cu` 驱动，ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测监听模式、两频注入（均 100%）、AP、WPA3 与蓝牙都可用（旧资料中「Linux 不推荐」已不适用；仅旧内核 < 6.2 才没有内置驱动）。依规格表为 WiFi AC600 + BT 4.2 二合一（Windows 未实测）。它没有外置天线，距离有限；重新插拔时若 Wi-Fi probe 卡死，请换一个 USB 口。
 
 ```mermaid
 flowchart TD
@@ -75,6 +75,6 @@ flowchart TD
 
 ## 如果无法决定——买 ACM
 
-AWUS036ACM 是社区共识之选：内核内置驱动、久经考验的监听模式 + 注入（GX10 实测可用）、双频、高功率，而且完全在学生预算之内。你会在[故障排查](/alfa-network/troubleshooting/)和[驱动](/alfa-network/drivers/mt7612u/)页面中到处看到它被称作「无聊但可靠的选择」——而在这个世界里，无聊意味着*它就是能用*。
+AWUS036ACM 是社区共识之选：内核内置驱动、久经考验的监听模式 + 注入（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测可用）、双频、高功率，而且完全在学生预算之内。你会在[故障排查](/alfa-network/troubleshooting/)和[驱动](/alfa-network/drivers/mt7612u/)页面中到处看到它被称作「无聊但可靠的选择」——而在这个世界里，无聊意味着*它就是能用*。
 
 下一步：在[兼容性矩阵](/alfa-network/linux-compatibility-matrix/)中核对你的操作系统，或直接进入 [Ubuntu](/alfa-network/linux-setup-ubuntu/) / [Kali](/alfa-network/linux-setup-kali/) 设置指南。

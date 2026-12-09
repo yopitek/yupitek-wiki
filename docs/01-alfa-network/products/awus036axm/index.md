@@ -2,14 +2,14 @@
 id: alfa-product-awus036axm
 title: ALFA AWUS036AXM — Wi-Fi 6E AXE3000 + Bluetooth 5.2
 sidebar_position: 12
-description: ALFA AWUS036AXM — Wi-Fi 6E MT7921AUN AXE3000 tri-band adapter with Bluetooth 5.2, USB 3.2 and in-kernel mt7921u driver. Tested on ASUS GX10 / Ubuntu 24.04 ARM64; AP on 2.4 / 5 / 6 GHz, WPA3 and Bluetooth 5.2 work. Monitor mode and injection — unverified on the ARM platform (kernel 6.17), passed on Ubuntu 24.04 x86 (kernel 7.0).
+description: ALFA AWUS036AXM — Wi-Fi 6E MT7921AUN AXE3000 tri-band adapter with Bluetooth 5.2, USB 3.2 and in-kernel mt7921u driver. Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; AP on 2.4 / 5 / 6 GHz, WPA3 and Bluetooth 5.2 work. Monitor mode and injection — unverified on the ARM platform (kernel 6.17), passed on Ubuntu 24.04 x86 (kernel 7.0).
 tags: [alfa, adapter, mt7921au, wifi-6, bluetooth, ax3000]
 keywords: [AWUS036AXM, MT7921AUN, AX3000, Bluetooth 5.2 adapter, in-kernel WiFi 6]
 ---
 
 # ALFA AWUS036AXM — Wi-Fi 6E AXE3000 + Bluetooth 5.2
 
-> **Quick Summary**: The **AWUS036AXM** is ALFA's **Wi-Fi 6E** tri-band dongle — an **MT7921AUN AXE3000** adapter (2.4 / 5 / 6 GHz, same `mt7921u` driver as the AXML) with **Bluetooth 5.2**, USB 3.2, two antennas and an **in-kernel driver** (`mt7921u` since Linux 5.18). Tested on ASUS GX10 / Ubuntu 24.04 ARM64 (round 2): AP on 2.4 GHz, 5 GHz (80 MHz) and 6 GHz (HE20), WPA3 handshakes on all three bands, Bluetooth 5.2 and STA + AP work. **WPA3 + Wi-Fi 6 (HE) is proven only on 6 GHz HE20** — on 2.4 and 5 GHz the phone connected with HT / VHT rates. **Monitor mode and packet injection are unverified on GX10 / kernel 6.17** (monitor receives frames but no beacons); **on Ubuntu 24.04 x86 (kernel 7.0) both passed** (injection 30/30 on 2.4 and 5 GHz; see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/)). Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036AXM** is ALFA's **Wi-Fi 6E** tri-band dongle — an **MT7921AUN AXE3000** adapter (2.4 / 5 / 6 GHz, same `mt7921u` driver as the AXML) with **Bluetooth 5.2**, USB 3.2, two antennas and an **in-kernel driver** (`mt7921u` since Linux 5.18). Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (round 2): AP on 2.4 GHz, 5 GHz (80 MHz) and 6 GHz (HE20), WPA3 handshakes on all three bands, Bluetooth 5.2 and STA + AP work. **WPA3 + Wi-Fi 6 (HE) is proven only on 6 GHz HE20** — on 2.4 and 5 GHz the phone connected with HT / VHT rates. **Monitor mode and packet injection are unverified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17** (monitor receives frames but no beacons); **on Ubuntu 24.04 x86 (kernel 7.0) both passed** (injection 30/30 on 2.4 and 5 GHz; see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/)). Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -18,7 +18,7 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, Bluetooth 5.2 adapter, in-kernel WiFi 
 | Chipset | MediaTek MT7921AUN (same `mt7921u` driver family as the AXML's MT7921AUN) |
 | Wi-Fi class | Wi-Fi 6E, AXE3000 class — up to 600 / 1200 / 1200 Mbps (2.4 / 5 / 6 GHz), per ALFA's spec sheet |
 | Interface | USB 3.2 (tested through a USB 2.0 OTG cable at 480M; USB 3 not verified) |
-| Bands | 2.4 + 5 + 6 GHz (all three tested as an AP on GX10) |
+| Bands | 2.4 + 5 + 6 GHz (all three tested as an AP on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
 | Antenna | 2 × external 5 dBi, RP-SMA |
 | Bluetooth | **BT 5.2** (tested: HCI version 11) |
 | MIMO | 2×2 |
@@ -26,9 +26,9 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, Bluetooth 5.2 adapter, in-kernel WiFi 
 | Monitor mode | ARM (kernel 6.17): unverified (monitor receives frames but no beacons); x86 (kernel 7.0): passed (2.4 and 5 GHz beacons received) |
 | Packet injection | ARM (kernel 6.17): unverified (the test could not start because monitor saw no beacons); x86 (kernel 7.0): passed (30/30 on 2.4 and 5 GHz) |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
+**Test environment**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -67,10 +67,10 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036AXM on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036axm-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036AXM on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036axm-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
-- Monitor mode and injection: on GX10 / kernel 6.17 the card received frames in monitor mode but no beacons, so `aireplay-ng --test` could not start. This is an observation on this host, **not** a statement that the adapter cannot do monitor mode or injection; both are unverified here. `hcxdumptool` saw the same (0 beacons). On Ubuntu 24.04 x86 (kernel 7.0) monitor mode and injection passed (30/30 on 2.4 and 5 GHz).
+- Monitor mode and injection: on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 the card received frames in monitor mode but no beacons, so `aireplay-ng --test` could not start. This is an observation on this host, **not** a statement that the adapter cannot do monitor mode or injection; both are unverified here. `hcxdumptool` saw the same (0 beacons). On Ubuntu 24.04 x86 (kernel 7.0) monitor mode and injection passed (30/30 on 2.4 and 5 GHz).
 - WPA3: handshakes completed on 2.4, 5 and 6 GHz. On 2.4 and 5 GHz the phone connected with HT / VHT rates even with HE enabled on the AP, so do not read this as "WPA3 HE on all bands".
 - 6 GHz: HE20 with WPA3 verified (iPhone 15 Pro, HE-MCS 11, 2 streams). At 80 MHz on 6 GHz the AP starts but a phone client was not verified. 160 MHz is not claimed.
 - USB link as tested: 480M through a USB-A female to USB-C male OTG cable; the card has a USB 3 connector, USB 3 not verified. Throughput numbers and transmit power are not claimed.
@@ -128,13 +128,13 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**Expected output**: on GX10 / kernel 6.17 frames were received but no beacons, so monitor mode and injection are unverified on this host. On Ubuntu 24.04 x86 (kernel 7.0) beacons were received on 2.4 and 5 GHz and injection passed (30/30).
+**Expected output**: on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 frames were received but no beacons, so monitor mode and injection are unverified on this host. On Ubuntu 24.04 x86 (kernel 7.0) beacons were received on 2.4 and 5 GHz and injection passed (30/30).
 
 ## Compatibility
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested for AP (2.4 / 5 / 6 GHz) / WPA3 / Bluetooth | Monitor and injection unverified |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested for AP (2.4 / 5 / 6 GHz) / WPA3 / Bluetooth | Monitor and injection unverified |
 | Ubuntu 24.04 x86 (kernel 7.0) | ✅ Tested for monitor mode / injection | Monitor and injection passed (30/30 on 2.4 and 5 GHz); see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/) |
 | Ubuntu / Kali (other versions) | ✅ In-kernel (kernel 5.18+) | Not tested by us |
 | NetHunter / Android | Not tested | Needs a 5.18+ kernel on the phone |
@@ -149,7 +149,7 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 | No interface but device seen | Firmware missing | `sudo apt install linux-firmware`; re-plug |
 | Bluetooth absent | `btusb` not loaded | `sudo modprobe btusb` |
 | AP SSID not visible on the phone | `iw` reported 3 dBm TX power after monitor mode (round 1) | Unplug and replug the adapter, or move the phone closer |
-| Injection / deauth finds 0 APs | Monitor receives frames but no beacons on GX10 / kernel 6.17 (unverified); passed on Ubuntu 24.04 x86 (kernel 7.0) | On ARM hosts, use a card with verified injection (ACM, ACHM, ACH, ACS, EACS, AX, AXER) |
+| Injection / deauth finds 0 APs | Monitor receives frames but no beacons on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (unverified); passed on Ubuntu 24.04 x86 (kernel 7.0) | On ARM hosts, use a card with verified injection (ACM, ACHM, ACH, ACS, EACS, AX, AXER) |
 
 ## Related resources
 

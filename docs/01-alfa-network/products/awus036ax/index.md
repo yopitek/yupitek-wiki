@@ -2,14 +2,14 @@
 id: alfa-product-awus036ax
 title: ALFA AWUS036AX — Wi-Fi 6 Dual-Band AX1800
 sidebar_position: 10
-description: ALFA AWUS036AX — Wi-Fi 6 RTL8832BU AX1800 dual-band adapter with WPA3 and 2x2 MIMO. In-kernel rtw89_8852bu on kernel 6.17+, tested on ASUS GX10 / Ubuntu 24.04 ARM64 with monitor mode, injection and handshake capture.
+description: ALFA AWUS036AX — Wi-Fi 6 RTL8832BU AX1800 dual-band adapter with WPA3 and 2x2 MIMO. In-kernel rtw89_8852bu on kernel 6.17+, tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 with monitor mode, injection and handshake capture.
 tags: [alfa, adapter, rtl8832bu, wifi-6, wpa3, ax1800]
 keywords: [AWUS036AX, RTL8832BU, rtw89_8852bu, Wi-Fi 6 adapter, WPA3, AX1800]
 ---
 
 # ALFA AWUS036AX — Wi-Fi 6 Dual-Band AX1800
 
-> **Quick Summary**: The **AWUS036AX** is ALFA's Wi-Fi 6 entry — an **RTL8832BU AX1800** dual-band adapter with **WPA3** support, **2×2 MIMO** and two external antennas. On **kernel 6.17 or newer** it runs on the in-kernel `rtw89_8852bu` driver (no DKMS). Tested on ASUS GX10 / Ubuntu 24.04 ARM64 (round 2): monitor mode on 2.4 and 5 GHz, injection 100 % on both bands, a 2.4 GHz and 5 GHz 80 MHz AP with WPA2 and WPA3, and a Wi-Fi 6 (HE) AP including WPA3 + HE. End-to-end handshake capture passed in round 1. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036AX** is ALFA's Wi-Fi 6 entry — an **RTL8832BU AX1800** dual-band adapter with **WPA3** support, **2×2 MIMO** and two external antennas. On **kernel 6.17 or newer** it runs on the in-kernel `rtw89_8852bu` driver (no DKMS). Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (round 2): monitor mode on 2.4 and 5 GHz, injection 100 % on both bands, a 2.4 GHz and 5 GHz 80 MHz AP with WPA2 and WPA3, and a Wi-Fi 6 (HE) AP including WPA3 + HE. End-to-end handshake capture passed in round 1. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -23,12 +23,12 @@ keywords: [AWUS036AX, RTL8832BU, rtw89_8852bu, Wi-Fi 6 adapter, WPA3, AX1800]
 | Security | WPA3 (alongside WPA2/WPA) |
 | MIMO | 2×2 |
 | Linux driver | `rtw89_8852bu` — **in-kernel on kernel ≥ 6.17**; older kernels (< 6.17): community `rtl8852bu` DKMS |
-| Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 100 % (tested on GX10) |
+| Monitor mode | ✅ 2.4 + 5 GHz (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
+| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 100 % (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
+**Test environment**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -66,7 +66,7 @@ iw dev
 
 If `lsusb` shows `0bda:1a2b` (disk mode), run `sudo usb_modeswitch -v 0bda -p 1a2b -K`. In our test the card enumerated directly as a WLAN device.
 
-Full test report: [AWUS036AX on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036ax-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036AX on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036ax-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
 - No Bluetooth interface was present on our unit.
@@ -140,13 +140,13 @@ sudo aireplay-ng --test $IF
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested | In-kernel, no DKMS |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested | In-kernel, no DKMS |
 | Linux kernel ≥ 6.17 | ✅ | In-kernel `rtw89_8852bu` |
 | Linux kernel < 6.17 | 🔧 | Community DKMS driver |
 | Kali Linux | ✅ (not tested on real hardware by us) | In-kernel on kernel ≥ 6.17 |
 | NetHunter / Android | ⚠️ | Not tested; Realtek, may not build on phone kernels |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.17; only the GX10 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.17; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 was tested |
 
 ## Troubleshooting
 

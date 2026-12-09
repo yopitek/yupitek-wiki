@@ -3,14 +3,14 @@ slug: linux-compatibility-matrix
 id: alfa-linux-compatibility-matrix
 title: ALFA Linux 兼容性矩阵
 sidebar_position: 3
-description: 哪款 ALFA 网卡适配器能在哪个操作系统上工作——Kali Linux、Ubuntu 和 NetHunter/Android——含驱动、芯片组、内核内置状态，以及 ASUS GX10 / Ubuntu 24.04 的实测结果。
+description: 哪款 ALFA 网卡适配器能在哪个操作系统上工作——Kali Linux、Ubuntu 和 NetHunter/Android——含驱动、芯片组、内核内置状态，以及 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测结果。
 tags: [alfa, 兼容性, kali, ubuntu, nethunter, 驱动程序]
 keywords: [ALFA 兼容性, Kali Linux 网卡适配器, Ubuntu 无线网卡, NetHunter, MT7612U, RTL8812AU]
 ---
 
 # ALFA Linux 兼容性矩阵
 
-> **结论先行（Bottom line）**：**内核够新（kernel ≥ 6.17）时，9 款网卡适配器全部由内核内置驱动支持，插上即用，不需要 DKMS**（ASUS GX10、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia 实测，第二轮测试日期 2026-11-23～12-01；ACS 与 AXML 为第一轮结果，2026-11-16～11-20）。MediaTek 系列的驱动更早就在内核里（`mt76x2u` / `mt76x0u` 自 4.19、`mt7921u` 自 5.18）；Realtek 系列依型号需要 EACS kernel ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17，**只有在内核低于该版本时才需要社区 DKMS 驱动**（ACM、ACHM、AXM、AXML 不需要 DKMS）。注意：AXM / AXML（MT7921）的监听模式与数据包注入：**ARM 平台（kernel 6.17）：未验证；Ubuntu 24.04 x86（kernel 7.0）：实测通过**（见 [x86 实测页](./ubuntu-x86-compatibility.md)）。在 GX10 / kernel 6.17 上 monitor 收得到帧但收不到 beacon，ARM 平台上的注入／渗透用途请改用注入已验证的卡。
+> **结论先行（Bottom line）**：**内核够新（kernel ≥ 6.17）时，9 款网卡适配器全部由内核内置驱动支持，插上即用，不需要 DKMS**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia 实测，第二轮测试日期 2026-11-23～12-01；ACS 与 AXML 为第一轮结果，2026-11-16～11-20）。MediaTek 系列的驱动更早就在内核里（`mt76x2u` / `mt76x0u` 自 4.19、`mt7921u` 自 5.18）；Realtek 系列依型号需要 EACS kernel ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17，**只有在内核低于该版本时才需要社区 DKMS 驱动**（ACM、ACHM、AXM、AXML 不需要 DKMS）。注意：AXM / AXML（MT7921）的监听模式与数据包注入：**ARM 平台（kernel 6.17）：未验证；Ubuntu 24.04 x86（kernel 7.0）：实测通过**（见 [x86 实测页](./ubuntu-x86-compatibility.md)）。在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上 monitor 收得到帧但收不到 beacon，ARM 平台上的注入／渗透用途请改用注入已验证的卡。
 
 > **x86 实测**：9 款网卡在 x86 笔记本电脑＋Ubuntu 24.04（kernel 7.0）上的实测结果，见 [ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](./ubuntu-x86-compatibility.md)。
 
@@ -37,7 +37,7 @@ flowchart TD
 
 ### 驱动与 DKMS 需求
 
-| 网卡适配器 | 芯片组 | 驱动 | 内核内置起始版本 | 是否需要 DKMS | GX10 / Ubuntu 24.04 实测 |
+| 网卡适配器 | 芯片组 | 驱动 | 内核内置起始版本 | 是否需要 DKMS | ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测 |
 |---|---|---|---|---|---|
 | AWUS036ACM | MT7612U | `mt76x2u` | 4.19 | 否 | ✅ 插上即用 |
 | AWUS036ACHM | MT7610U | `mt76x0u` | 4.19 | 否 | ✅ 插上即用 |
@@ -65,11 +65,11 @@ flowchart TD
 | AWUS036AXM | 未验证 | 未验证 | 未验证 | ✅ HT20 / ✅ 80 MHz；✅ 6 GHz HE20 | ✅（2.4 + 5 + 6 GHz；WPA3 + HE 仅 6 GHz HE20） |
 | AWUS036AXML（第一轮；第二轮待测） | 未验证 | 未验证 | 未验证 | ✅ / ✅ 80 MHz；✅ 6 GHz | ✅（2.4 + 6 GHz） |
 
-> AXM / AXML 的监听模式与注入：在 GX10 / kernel 6.17 上，MT7921 的卡在监听模式收得到帧但收不到 beacon，因此 `aireplay-ng --test` 无法开始。两者**在本机未验证**——这并不代表这两张卡不能做监听或注入。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过（见 [x86 实测页](./ubuntu-x86-compatibility.md)）。AXM 的 WPA3：2.4 与 5 GHz 手机以 HT／VHT 速率连线；只有 6 GHz HE20 证实 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 捕获（`.22000`）于第一轮在 7 张卡上通过（第二轮未抓 handshake）。`hcxdumptool` 在网卡刚重插时可以被动捕获（ACM、ACHM、ACH、AX、AXER）。P2P（Wi-Fi Direct）未测试（需第二台设备）。
+> AXM / AXML 的监听模式与注入：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，MT7921 的卡在监听模式收得到帧但收不到 beacon，因此 `aireplay-ng --test` 无法开始。两者**在本机未验证**——这并不代表这两张卡不能做监听或注入。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过（见 [x86 实测页](./ubuntu-x86-compatibility.md)）。AXM 的 WPA3：2.4 与 5 GHz 手机以 HT／VHT 速率连线；只有 6 GHz HE20 证实 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 捕获（`.22000`）于第一轮在 7 张卡上通过（第二轮未抓 handshake）。`hcxdumptool` 在网卡刚重插时可以被动捕获（ACM、ACHM、ACH、AX、AXER）。P2P（Wi-Fi Direct）未测试（需第二台设备）。
 
 ### 各操作系统支持
 
-| 网卡适配器 | Ubuntu 24.04（GX10 实测） | Kali Linux | NetHunter / Android |
+| 网卡适配器 | Ubuntu 24.04（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测） | Kali Linux | NetHunter / Android |
 |---|---|---|---|
 | AWUS036ACM | ✅ | 未实机测试 | 未实机测试 |
 | AWUS036ACHM | ✅ | 未实机测试 | 未实机测试 |
@@ -91,11 +91,11 @@ flowchart TD
 
 ### Ubuntu（LTS）
 
-实测平台：Ubuntu 24.04 LTS ARM64（ASUS GX10，kernel 6.17.0-1014-nvidia），9 张卡全部插上即用。Ubuntu 24.04 的 GA 内核 6.8 已内置 ACM、ACHM、AXM、AXML、EACS 的驱动；HWE 6.14 再加上 ACH、ACS；AX 和 AXER 需要 kernel 6.17 或更新。内核更旧时，Realtek 型号需要 DKMS，MT7921（AXM / AXML）需要 **22.04 HWE 或更新版本**（内核 ≥ 5.18）。完整教程：[Ubuntu 设置指南](/alfa-network/linux-setup-ubuntu/)。
+实测平台：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia，9 张卡全部插上即用。Ubuntu 24.04 的 GA 内核 6.8 已内置 ACM、ACHM、AXM、AXML、EACS 的驱动；HWE 6.14 再加上 ACH、ACS；AX 和 AXER 需要 kernel 6.17 或更新。内核更旧时，Realtek 型号需要 DKMS，MT7921（AXM / AXML）需要 **22.04 HWE 或更新版本**（内核 ≥ 5.18）。完整教程：[Ubuntu 设置指南](/alfa-network/linux-setup-ubuntu/)。
 
 ### Kali Linux
 
-**未实机测试**（本次仅在 Ubuntu GX10 上实测）。从内核版本推断：Kali（滚动发行版）的内核通常较新，kernel ≥ 6.17 时九款应与 Ubuntu 一样内置驱动（更旧的内核则依各型号版本：EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）；若是旧内核且 DKMS 构建失败，请使用 **aircrack-ng** 维护的驱动仓库（如 `aircrack-ng/rtl8812au`），它们会跟进新内核。完整教程：[Kali 设置指南](/alfa-network/linux-setup-kali/)。
+**未实机测试**（本次仅在 Ubuntu ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上实测）。从内核版本推断：Kali（滚动发行版）的内核通常较新，kernel ≥ 6.17 时九款应与 Ubuntu 一样内置驱动（更旧的内核则依各型号版本：EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）；若是旧内核且 DKMS 构建失败，请使用 **aircrack-ng** 维护的驱动仓库（如 `aircrack-ng/rtl8812au`），它们会跟进新内核。完整教程：[Kali 设置指南](/alfa-network/linux-setup-kali/)。
 
 ### NetHunter / Android
 
@@ -112,7 +112,7 @@ uname -r
 **预期输出**（示例）：
 
 ```text
-6.17.0-1014-nvidia      # ASUS GX10 实测：全部 9 张卡内置驱动
+6.17.0-1014-nvidia      # ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测：全部 9 张卡内置驱动
 6.8.0-51-generic        # Ubuntu 24.04 GA 内核：ACM / ACHM / AXM / AXML / EACS 内置；ACH、ACS、AX、AXER 需 DKMS
 5.15.0-91-generic       # Ubuntu 22.04：< 5.18，mt7921u 不存在，需更新内核
 ```

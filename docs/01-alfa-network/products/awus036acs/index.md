@@ -2,14 +2,14 @@
 id: alfa-product-awus036acs
 title: ALFA AWUS036ACS — Pocket-Size Dual-Band AC600
 sidebar_position: 9
-description: ALFA AWUS036ACS — tiny 55 mm RTL8811AU AC600 dual-band adapter with one 2 dBi external antenna. In-kernel rtw88_8821au on kernel 6.14+, tested on ASUS GX10 / Ubuntu 24.04 ARM64. The pocket Kali companion.
+description: ALFA AWUS036ACS — tiny 55 mm RTL8811AU AC600 dual-band adapter with one 2 dBi external antenna. In-kernel rtw88_8821au on kernel 6.14+, tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17. The pocket Kali companion.
 tags: [alfa, adapter, rtl8811au, ac433, portable]
 keywords: [AWUS036ACS, RTL8811AU, rtw88_8821au, pocket adapter, portable Kali adapter]
 ---
 
 # ALFA AWUS036ACS — Pocket-Size Dual-Band AC600
 
-> **Quick Summary**: The **AWUS036ACS** is the 55 mm pocket ALFA — an **RTL8811AU AC600** dual-band adapter with one fold-out 2 dBi antenna. On **kernel 6.14 or newer** it uses the in-kernel `rtw88_8821au` driver (no DKMS); tested on ASUS GX10 / Ubuntu 24.04 ARM64 in round 1 only (the card was out of stock for round 2) with monitor, injection (100 % on 2.4 GHz, 96 % on 5 GHz), AP, a WPA3 AP (5 GHz, AP side only) and end-to-end handshake capture. Only older kernels (< 6.14) need a DKMS build. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036ACS** is the 55 mm pocket ALFA — an **RTL8811AU AC600** dual-band adapter with one fold-out 2 dBi antenna. On **kernel 6.14 or newer** it uses the in-kernel `rtw88_8821au` driver (no DKMS); tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 in round 1 only (the card was out of stock for round 2) with monitor, injection (100 % on 2.4 GHz, 96 % on 5 GHz), AP, a WPA3 AP (5 GHz, AP side only) and end-to-end handshake capture. Only older kernels (< 6.14) need a DKMS build. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -22,12 +22,12 @@ keywords: [AWUS036ACS, RTL8811AU, rtw88_8821au, pocket adapter, portable Kali ad
 | Antenna | 1 × external 2 dBi dual-band dipole, RP-SMA |
 | Body | ~55 mm — pocket sized |
 | Linux driver | `rtw88_8821au` — **in-kernel on kernel ≥ 6.14**; older kernels (< 6.14): community `8821au` DKMS |
-| Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 96 % (tested on GX10) |
+| Monitor mode | ✅ 2.4 + 5 GHz (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
+| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 96 % (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64 — round 1 only
+## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 — round 1 only
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. **Round 1 only** (2026-11-16 to 2026-11-20): the ACS was out of stock for round 2 (2026-11-23 to 2026-12-01), so every result below is a round-1 result, tested against an iPhone 7 Plus (WPA3 also with an iPhone 15 Pro).
+**Test environment**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. **Round 1 only** (2026-11-16 to 2026-11-20): the ACS was out of stock for round 2 (2026-11-23 to 2026-12-01), so every result below is a round-1 result, tested against an iPhone 7 Plus (WPA3 also with an iPhone 15 Pro).
 
 | Item | Result |
 |---|---|
@@ -62,7 +62,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036ACS on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036acs-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036ACS on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036acs-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
 - Single stream (1×1): HT max RX 150 Mbps, VHT about 433 Mbps theoretical.
@@ -92,7 +92,7 @@ cd 8821au-20210708 && sudo sh install-driver.sh
 sudo modprobe 8821au
 ```
 
-**Expected output**: `DKMS: install completed.` then an interface in `iw dev`. (This older-kernel path was not run on the GX10.)
+**Expected output**: `DKMS: install completed.` then an interface in `iw dev`. (This older-kernel path was not run on the test machine.)
 
 ```mermaid
 flowchart TD
@@ -121,19 +121,19 @@ sudo aireplay-ng --test --ignore-negative-one $IF
 
 ### Travel rig
 
-Pair the fold-out antenna (it stays attached in transit) with a [Jetson](/alfa-network/hardware/jetson/) or laptop for a portable capture/analysis station (we only tested on the GX10). Fold the antenna, drop it in the pocket, done.
+Pair the fold-out antenna (it stays attached in transit) with a [Jetson](/alfa-network/hardware/jetson/) or laptop for a portable capture/analysis station (we only tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17). Fold the antenna, drop it in the pocket, done.
 
 ## Compatibility
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested | In-kernel, no DKMS |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested | In-kernel, no DKMS |
 | Linux kernel ≥ 6.14 | ✅ | In-kernel `rtw88_8821au` |
 | Linux kernel < 6.14 | 🔧 | Community DKMS driver required |
 | Kali Linux | ✅ (not tested on real hardware by us) | In-kernel on kernel ≥ 6.14 |
 | NetHunter / Android | 🔧 | Not tested; Realtek, so not guaranteed |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.14; only the GX10 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.14; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 was tested |
 
 ## Troubleshooting
 

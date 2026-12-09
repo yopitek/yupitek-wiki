@@ -12,7 +12,7 @@ keywords: [Jetson Orin ALFA, Jetson Wi-Fi 6E, AWUS036AXML Jetson, 机器人无�
 
 > **一句话定位**：Jetson 内置的 Wi-Fi 天线很弱，做机器人或电脑视觉项目时常常撑不住。装上一支 ALFA 无线网卡，就能让 Jetson 用 6 GHz 频段（Wi-Fi 6E）低延迟串流影像，或激活监听模式做无线研究。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**NVIDIA Jetson尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。实际请以 `uname -r` 为准。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上进行，**NVIDIA Jetson尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。实际请以 `uname -r` 为准。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 
@@ -191,7 +191,7 @@ sudo airmon-ng start wlan0
 sudo aireplay-ng --test wlan0mon
 ```
 
-**预期结果**：接口会变成 `wlan0mon`，代表监听模式已启用。`aireplay-ng --test` 的注入成功率因网卡而异：在 ASUS GX10／kernel 6.17 的实测中，ACM 在 2.4 GHz 为 73%（第二轮）；**AXM／AXML 的监听模式与注入在 GX10 / kernel 6.17 上未验证**。以上在 Jetson 上尚未实测。
+**预期结果**：接口会变成 `wlan0mon`，代表监听模式已启用。`aireplay-ng --test` 的注入成功率因网卡而异：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测中，ACM 在 2.4 GHz 为 73%（第二轮）；**AXM／AXML 的监听模式与注入在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未验证**。以上在 Jetson 上尚未实测。
 
 > ⚠️ **供电提醒**：Orin Nano 的 USB 连接端口在高负载下可能供电不稳。如果你的网卡是高功率型号，建议搭配**有独立供电的 USB Hub**。另外也留意 Jetson 的电源模式（`nvpmodel`）——如果目前是降频的省电模式，也可能影响 USB 供电稳定度，可以尝试切换到较高性能的电源模式。
 

@@ -9,7 +9,7 @@ keywords: [AWUS036ACM, MT7612U, 推薦 Kali 無線網路卡, AC1200 USB 無線�
 
 # ALFA AWUS036ACM——經典全能款（MT7612U）
 
-> **一句話定位（Quick Summary）**：**AWUS036ACM** 是社群的預設推薦：一支**高功率 MT7612U AC1200** 雙頻無線網路卡，驅動程式（`mt76x2u`）**內建於 Linux 核心**。沒有 DKMS、不需編譯——在 Kali 或 Ubuntu 上插上，監聽模式（monitor mode）就能用。已在 ASUS GX10 / Ubuntu 24.04 ARM64（kernel 6.17，第二輪）實測：2.4 與 5 GHz 的監聽與封包注入、5 GHz 80 MHz 的 WPA2 與 WPA3 熱點，以及 2.4 GHz 的 WPA3 熱點（2.4 GHz 時手機沒有連上 WPA2 熱點）。端到端 WPA handshake 擷取在第一輪通過。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036ACM** 是社群的預設推薦：一支**高功率 MT7612U AC1200** 雙頻無線網路卡，驅動程式（`mt76x2u`）**內建於 Linux 核心**。沒有 DKMS、不需編譯——在 Kali 或 Ubuntu 上插上，監聽模式（monitor mode）就能用。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17（第二輪）實測：2.4 與 5 GHz 的監聽與封包注入、5 GHz 80 MHz 的 WPA2 與 WPA3 熱點，以及 2.4 GHz 的 WPA3 熱點（2.4 GHz 時手機沒有連上 WPA2 熱點）。端到端 WPA handshake 擷取在第一輪通過。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -22,12 +22,12 @@ keywords: [AWUS036ACM, MT7612U, 推薦 Kali 無線網路卡, AC1200 USB 無線�
 | 天線 | 2 × 外接 5 dBi，RP-SMA |
 | TX 功率 | 依模式而異為 19–23 dBm（約 100–200 mW），依 ALFA 規格表 |
 | Linux 驅動程式 | `mt76x2u`——**自 4.19 起內建於核心** |
-| 監聽模式 | ✅ 2.4 + 5 GHz（GX10 實測） |
-| 封包注入 | ✅ 2.4 GHz 73%、5 GHz 90%（GX10 實測） |
+| 監聽模式 | ✅ 2.4 + 5 GHz（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
+| 封包注入 | ✅ 2.4 GHz 73%、5 GHz 90%（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
 
-## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
+## 實測：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17
 
-**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
+**測試環境**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
 
 | 項目 | 結果 |
 |---|---|
@@ -62,7 +62,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整測試報告：[AWUS036ACM 於 ASUS GX10 / Ubuntu 的實測報告](https://yupitek.com/zh-tw/blog/awus036acm-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036ACM 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036acm-asus-gx10-ubuntu-test-report/)。
 
 **備註**：
 - 已知問題（第一輪）：若先用這張卡連過 Wi-Fi 再切到監聽模式，只收得到上次連線的那個頻道。切換到監聽模式前請先拔下再插回。
@@ -101,7 +101,7 @@ phy#0
 		type managed
 ```
 
-（`00:c0:ca` 字首是 ALFA 的 MAC OUI——一個方便的實驗室識別技巧。在 GX10 上介面名稱為 `wlx` + MAC，例如 `wlx00c0caxxxxxx`。）
+（`00:c0:ca` 字首是 ALFA 的 MAC OUI——一個方便的實驗室識別技巧。在測試主機上介面名稱為 `wlx` + MAC，例如 `wlx00c0caxxxxxx`。）
 
 ```mermaid
 flowchart LR
@@ -115,7 +115,7 @@ flowchart LR
 
 ### 監聽模式 + 注入
 
-在 GX10 上，**不要**執行 `airmon-ng check kill`（會關閉 NetworkManager），請改用 `iw`：
+在測試主機上，**不要**執行 `airmon-ng check kill`（會關閉 NetworkManager），請改用 `iw`：
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -141,12 +141,12 @@ sudo aireplay-ng --test $IF
 
 | 平臺 | 支援 | 注意事項 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 已實測 | 內建於核心，隨插即用 |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 已實測 | 內建於核心，隨插即用 |
 | Kali Linux | ✅ 內建於核心（我們未實機測試） | 預期免設定 |
 | Ubuntu（其他版本） | ✅ | 自 mt76x2u 4.19 起內建於核心 |
 | NetHunter / Android | ✅ 內建於核心（我們未實機測試） | 標準的 NetHunter 無線網路卡 |
 | Windows | 我們未測試 | ALFA 官方驅動程式 |
-| Raspberry Pi / Jetson | 我們未測試 | 內建於核心驅動；僅在 GX10 上實測 |
+| Raspberry Pi / Jetson | 我們未測試 | 內建於核心驅動；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測 |
 
 ## 疑難排解
 
@@ -165,5 +165,5 @@ sudo aireplay-ng --test $IF
 - [Kali 設定指南](/alfa-network/linux-setup-kali/)
 - [Ubuntu 設定指南](/alfa-network/linux-setup-ubuntu/)
 - [NetHunter 設定指南](/alfa-network/linux-setup-nethunter/)
-- [AWUS036AXM](/alfa-network/products/awus036axm/)——Wi-Fi 6E 升級款（監聽與注入在 GX10 / kernel 6.17 上未驗證；藍牙 5.2 已測試）
+- [AWUS036AXM](/alfa-network/products/awus036axm/)——Wi-Fi 6E 升級款（監聽與注入在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未驗證；藍牙 5.2 已測試）
 - [無線網路卡比較](/alfa-network/wifi-adapter-comparison/)

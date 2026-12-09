@@ -3,7 +3,7 @@ slug: linux-setup-ubuntu
 id: alfa-linux-setup-ubuntu
 title: ALFA Adapters on Ubuntu — Complete Setup Guide
 sidebar_position: 4
-description: Step-by-step Ubuntu setup for every ALFA Wi-Fi adapter — on kernel 6.17 or newer (tested on ASUS GX10 / Ubuntu 24.04 ARM64, kernel 6.17) all nine are in-kernel and plug-and-play; each card has its own minimum kernel, and DKMS is only for the Realtek chipsets on older kernels.
+description: Step-by-step Ubuntu setup for every ALFA Wi-Fi adapter — on kernel 6.17 or newer (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) all nine are in-kernel and plug-and-play; each card has its own minimum kernel, and DKMS is only for the Realtek chipsets on older kernels.
 tags: [alfa, ubuntu, dkms, drivers, setup]
 keywords: [ALFA Ubuntu, install RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, AWUS036ACM Ubuntu, rtw88, rtw89]
 ---
@@ -11,7 +11,7 @@ keywords: [ALFA Ubuntu, install RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, A
 # ALFA Adapters on Ubuntu — Complete Setup Guide
 
 > **Learning Objectives**: By the end of this guide you will have your ALFA adapter visible in Ubuntu (`iw dev`), connected to Wi-Fi, and — for the supported chipsets — able to switch into monitor mode.
-> **Target Audience**: Beginner–intermediate | **Prerequisites**: Ubuntu 24.04 LTS (GA kernel 6.8 covers ACM, ACHM, AXM, AXML, EACS; HWE 6.14 adds ACH, ACS; AX and AXER need **kernel 6.17 or newer**; tested on ASUS GX10, Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia; round 2: 2026-11-23 to 2026-12-01), an internet connection, and your ALFA adapter. On kernels older than the card's in-kernel version, the Realtek models additionally need DKMS (EACS < 6.2, ACH / ACS < 6.14, AX / AXER < 6.17).
+> **Target Audience**: Beginner–intermediate | **Prerequisites**: Ubuntu 24.04 LTS (GA kernel 6.8 covers ACM, ACHM, AXM, AXML, EACS; HWE 6.14 adds ACH, ACS; AX and AXER need **kernel 6.17 or newer**; tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17.0-1014-nvidia; round 2: 2026-11-23 to 2026-12-01), an internet connection, and your ALFA adapter. On kernels older than the card's in-kernel version, the Realtek models additionally need DKMS (EACS < 6.2, ACH / ACS < 6.14, AX / AXER < 6.17).
 
 ## Concept: two worlds, split by kernel version
 
@@ -36,7 +36,7 @@ flowchart TD
 
 ## Prerequisites
 
-- [ ] Ubuntu 24.04 LTS with a kernel at or above your card's in-kernel version (check with `lsb_release -a` and `uname -r`; GA 6.8 covers ACM, ACHM, AXM, AXML, EACS; HWE 6.14 adds ACH, ACS; the GX10's `6.17.0-1014-nvidia` covers all nine). Older kernel: see Step 3.
+- [ ] Ubuntu 24.04 LTS with a kernel at or above your card's in-kernel version (check with `lsb_release -a` and `uname -r`; GA 6.8 covers ACM, ACHM, AXM, AXML, EACS; HWE 6.14 adds ACH, ACS; the test platform's `6.17.0-1014-nvidia` covers all nine). Older kernel: see Step 3.
 - [ ] Working internet (Wi-Fi or Ethernet) — only needed for DKMS builds or package updates
 - [ ] Your ALFA adapter and a USB-A or USB-C cable (AXML uses USB-C)
 - [ ] `sudo` access
@@ -80,7 +80,7 @@ phy#0
 		type managed
 ```
 
-(On the GX10 the interface is named `wlx` + MAC, e.g. `wlx00c0caxxxxxx`.) See the interface? The driver is live. Connect via the desktop Wi-Fi menu or NetworkManager:
+(On the test machine the interface is named `wlx` + MAC, e.g. `wlx00c0caxxxxxx`.) See the interface? The driver is live. Connect via the desktop Wi-Fi menu or NetworkManager:
 
 ```bash
 nmcli device wifi connect "MySSID" password "my-passphrase"
@@ -183,7 +183,7 @@ All three commands producing output = your ALFA adapter is fully operational.
 
 ## Advanced: monitor mode
 
-Monitor mode lets the adapter capture every packet on a channel instead of only its own connection. Verified monitor on 2.4 and 5 GHz on the GX10: ACM, ACHM, ACH, EACS, AX, AXER (round 2) and ACS (round 1 only). On AXM / AXML monitor mode is unverified on GX10 / kernel 6.17 (frames received, no beacons); on Ubuntu 24.04 x86 (kernel 7.0) it passed (see the [x86 test page](./ubuntu-x86-compatibility.md)). Use `iw`:
+Monitor mode lets the adapter capture every packet on a channel instead of only its own connection. Verified monitor on 2.4 and 5 GHz on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17: ACM, ACHM, ACH, EACS, AX, AXER (round 2) and ACS (round 1 only). On AXM / AXML monitor mode is unverified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (frames received, no beacons); on Ubuntu 24.04 x86 (kernel 7.0) it passed (see the [x86 test page](./ubuntu-x86-compatibility.md)). Use `iw`:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -196,11 +196,11 @@ iw dev
 
 **Expected output**: `type monitor` instead of `type managed`.
 
-> ⚠️ **Do not run `airmon-ng check kill`** on a GX10 or any desktop that relies on NetworkManager — it shuts NetworkManager down and drops your network. Operate only on the ALFA adapter's `wlx...` interface.
+> ⚠️ **Do not run `airmon-ng check kill`** on the test machine or any desktop that relies on NetworkManager — it shuts NetworkManager down and drops your network. Operate only on the ALFA adapter's `wlx...` interface.
 
 > ⚠️ **Important**: `type managed` (the default) means the driver filters everything not addressed to you. `type monitor` disables that filter — a huge amount of traffic suddenly becomes visible. Only run this on networks you own or have explicit permission to test. For the MT7921 cards (AWUS036AXM / AXML), monitor mode and packet injection: **ARM platform (kernel 6.17): unverified; Ubuntu 24.04 x86 (kernel 7.0): passed** (see the [x86 test page](./ubuntu-x86-compatibility.md)). See the [Kali guide](/alfa-network/linux-setup-kali/) for the full packet-injection workflow.
 
-### Platform notes (ASUS GX10 / Ubuntu ARM64)
+### Platform notes (ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17)
 
 - aircrack-ng must be compiled from source on ARM64.
 - `hcxdumptool` passive capture works when the adapter was just re-plugged (round 2: ACM, ACHM, ACH, AX, AXER); after many monitor / AP rounds in one plug-in, capture can stop — re-plug to restore it.

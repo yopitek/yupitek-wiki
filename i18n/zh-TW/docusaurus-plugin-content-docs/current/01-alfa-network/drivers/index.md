@@ -9,7 +9,7 @@ keywords: [ALFA 驅動程式, AWUS036ACM 驅動程式, AWUS036ACH 驅動程式, 
 
 # ALFA 驅動程式指南——總覽
 
-> **一句話定位（One-liner）**：Linux 上的每支 ALFA 無線網路卡都由**七顆晶片**之一驅動——三顆 MediaTek 晶片（mt76 系列）自 kernel 4.19 / 5.18 起、四顆 Realtek 晶片（rtw88 / rtw89）分別自 kernel 6.2（RTL8821CU）、6.14（RTL8812AU、RTL8811AU）、6.17（RTL8832BU）起使用**內建於核心**的驅動程式、插上即可用（ASUS GX10 / Ubuntu 24.04 + kernel 6.17 實測）；只有 **kernel 低於該晶片內建版本** 的舊系統，Realtek 系列才需要社群 **DKMS** 驅動程式。在下方找到你的晶片並跳到它的指南。
+> **一句話定位（One-liner）**：Linux 上的每支 ALFA 無線網路卡都由**七顆晶片**之一驅動——三顆 MediaTek 晶片（mt76 系列）自 kernel 4.19 / 5.18 起、四顆 Realtek 晶片（rtw88 / rtw89）分別自 kernel 6.2（RTL8821CU）、6.14（RTL8812AU、RTL8811AU）、6.17（RTL8832BU）起使用**內建於核心**的驅動程式、插上即可用（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測）；只有 **kernel 低於該晶片內建版本** 的舊系統，Realtek 系列才需要社群 **DKMS** 驅動程式。在下方找到你的晶片並跳到它的指南。
 
 ```mermaid
 flowchart LR

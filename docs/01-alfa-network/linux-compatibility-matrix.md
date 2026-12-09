@@ -3,14 +3,14 @@ slug: linux-compatibility-matrix
 id: alfa-linux-compatibility-matrix
 title: ALFA Linux Compatibility Matrix
 sidebar_position: 3
-description: Which ALFA adapter works on which OS — Ubuntu, Kali Linux and NetHunter/Android — with driver, in-kernel version, DKMS requirement and real test results from ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17).
+description: Which ALFA adapter works on which OS — Ubuntu, Kali Linux and NetHunter/Android — with driver, in-kernel version, DKMS requirement and real test results from ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17.
 tags: [alfa, compatibility, kali, ubuntu, nethunter, drivers]
 keywords: [ALFA compatibility, Kali Linux adapter, Ubuntu Wi-Fi adapter, NetHunter, MT7612U, RTL8812AU, rtw88, rtw89]
 ---
 
 # ALFA Linux Compatibility Matrix
 
-> **Bottom Line Up Front**: All nine ALFA adapters are supported by **in-kernel drivers**. The MediaTek models (AWUS036ACM, ACHM, AXM, AXML) have been in the kernel since 4.19 / 5.18; the Realtek models are supported by the in-kernel `rtw88` / `rtw89` drivers from **kernel 6.2 (EACS), 6.14 (ACH, ACS) and 6.17 (AX, AXER)**. We tested all nine on an ASUS GX10 (Ubuntu 24.04 LTS ARM64, kernel 6.17.0-1014-nvidia): plug in and use, **no DKMS**. The community DKMS drivers are only needed for the Realtek models on kernels older than the version above for that card (ACM, ACHM, AXM and AXML never need DKMS). One caveat for the MT7921 models (AXM, AXML), monitor mode and packet injection: **ARM platform (kernel 6.17): unverified; Ubuntu 24.04 x86 (kernel 7.0): passed** (see the [x86 test page](./ubuntu-x86-compatibility.md)).
+> **Bottom Line Up Front**: All nine ALFA adapters are supported by **in-kernel drivers**. The MediaTek models (AWUS036ACM, ACHM, AXM, AXML) have been in the kernel since 4.19 / 5.18; the Realtek models are supported by the in-kernel `rtw88` / `rtw89` drivers from **kernel 6.2 (EACS), 6.14 (ACH, ACS) and 6.17 (AX, AXER)**. We tested all nine on an ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17: plug in and use, **no DKMS**. The community DKMS drivers are only needed for the Realtek models on kernels older than the version above for that card (ACM, ACHM, AXM and AXML never need DKMS). One caveat for the MT7921 models (AXM, AXML), monitor mode and packet injection: **ARM platform (kernel 6.17): unverified; Ubuntu 24.04 x86 (kernel 7.0): passed** (see the [x86 test page](./ubuntu-x86-compatibility.md)).
 
 > **x86 test results**: For our results on an x86 laptop with Ubuntu 24.04 (kernel 7.0), see [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](./ubuntu-x86-compatibility.md).
 
@@ -35,7 +35,7 @@ flowchart TD
 
 Legend: ✅ works out of the box · 🔧 needs a community DKMS driver · ⚠️ partial / limited · ❌ not supported / failed · ⬜ not tested
 
-| Adapter | Chipset | Driver (in-kernel) | In-kernel since | DKMS needed? | GX10 / Ubuntu 24.04 (kernel 6.17) |
+| Adapter | Chipset | Driver (in-kernel) | In-kernel since | DKMS needed? | ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 |
 |---|---|---|---|---|---|
 | AWUS036ACM | MT7612U | `mt76x2u` | 4.19 | No | ✅ tested |
 | AWUS036ACHM | MT7610U | `mt76x0u` | 4.19 | No | ✅ tested |
@@ -47,7 +47,7 @@ Legend: ✅ works out of the box · 🔧 needs a community DKMS driver · ⚠️
 | AWUS036AXM | MT7921AUN | `mt7921u` | 5.18 | No | ✅ AP (2.4 / 5 / 6 GHz) / WPA3 / BT; monitor and injection: ARM (kernel 6.17) unverified; x86 (kernel 7.0) passed |
 | AWUS036AXML | MT7921AUN | `mt7921u` | 5.18 | No | ✅ AP / WPA3 / 6 GHz / BT (round 1; round 2 pending); monitor and injection: ARM (kernel 6.17) unverified; x86 (kernel 7.0) passed |
 
-### Test results on ASUS GX10 / Ubuntu 24.04 ARM64
+### Test results on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
 Round 2: 2026-11-23 to 2026-12-01, kernel `6.17.0-1014-nvidia`, against an iPhone. The ACS (out of stock for round 2) and the AXML (round 2 pending) show round-1 results (2026-11-16 to 2026-11-20). Injection percentages are `aireplay-ng --test` response rates. AP and WPA3: the phone completed the WPA2 / WPA3 handshakes.
 
@@ -63,7 +63,7 @@ Round 2: 2026-11-23 to 2026-12-01, kernel `6.17.0-1014-nvidia`, against an iPhon
 | AWUS036AXM | Unverified | Unverified | Unverified | ✅ HT20 / ✅ 80 MHz; ✅ 6 GHz HE20 | ✅ (2.4 + 5 + 6 GHz; WPA3 + HE only on 6 GHz HE20) |
 | AWUS036AXML (round 1; round 2 pending) | Unverified | Unverified | Unverified | ✅ / ✅ 80 MHz; ✅ 6 GHz | ✅ (2.4 + 6 GHz) |
 
-AXM / AXML monitor mode and injection: on GX10 / kernel 6.17 the MT7921 cards received frames in monitor mode but no beacons, so `aireplay-ng --test` could not start. Both are **unverified on this host** — this is not a statement that the adapters cannot do monitor mode or injection. On Ubuntu 24.04 x86 (kernel 7.0) both passed (see the [x86 test page](./ubuntu-x86-compatibility.md)). WPA3 on the AXM: on 2.4 and 5 GHz the phone connected with HT / VHT rates; WPA3 + Wi-Fi 6 (HE) is proven only on 6 GHz HE20. End-to-end WPA handshake capture (`.22000`) passed on seven adapters in round 1 (round 2 did not capture handshakes). `hcxdumptool` passive capture works when the adapter was just re-plugged (ACM, ACHM, ACH, AX, AXER). P2P (Wi-Fi Direct) was not tested (needs a second device).
+AXM / AXML monitor mode and injection: on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 the MT7921 cards received frames in monitor mode but no beacons, so `aireplay-ng --test` could not start. Both are **unverified on this host** — this is not a statement that the adapters cannot do monitor mode or injection. On Ubuntu 24.04 x86 (kernel 7.0) both passed (see the [x86 test page](./ubuntu-x86-compatibility.md)). WPA3 on the AXM: on 2.4 and 5 GHz the phone connected with HT / VHT rates; WPA3 + Wi-Fi 6 (HE) is proven only on 6 GHz HE20. End-to-end WPA handshake capture (`.22000`) passed on seven adapters in round 1 (round 2 did not capture handshakes). `hcxdumptool` passive capture works when the adapter was just re-plugged (ACM, ACHM, ACH, AX, AXER). P2P (Wi-Fi Direct) was not tested (needs a second device).
 
 ### OS support
 
@@ -86,7 +86,7 @@ When a chipset's driver lives in the Linux kernel, your OS ships it pre-installe
 ## Per-OS notes
 
 ### Ubuntu (LTS)
-**Tested here**: Ubuntu 24.04 LTS ARM64 on the ASUS GX10 with the NVIDIA kernel `6.17.0-1014-nvidia`; all nine adapters worked without DKMS. On Ubuntu 24.04 the GA kernel 6.8 already includes the drivers for ACM, ACHM, AXM, AXML and EACS; the HWE kernel 6.14 adds ACH and ACS; AX and AXER need kernel 6.17 or newer. On older kernels the Realtek models need the DKMS drivers (ACH, ACS below 6.14; EACS below 6.2; AX, AXER below 6.17); the MediaTek models work on 20.04+ (the MT7921 models need kernel 5.18+, i.e. **22.04 with HWE or newer**). Full walkthrough: [Ubuntu setup guide](/alfa-network/linux-setup-ubuntu/).
+**Tested here**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, NVIDIA kernel `6.17.0-1014-nvidia`; all nine adapters worked without DKMS. On Ubuntu 24.04 the GA kernel 6.8 already includes the drivers for ACM, ACHM, AXM, AXML and EACS; the HWE kernel 6.14 adds ACH and ACS; AX and AXER need kernel 6.17 or newer. On older kernels the Realtek models need the DKMS drivers (ACH, ACS below 6.14; EACS below 6.2; AX, AXER below 6.17); the MediaTek models work on 20.04+ (the MT7921 models need kernel 5.18+, i.e. **22.04 with HWE or newer**). Full walkthrough: [Ubuntu setup guide](/alfa-network/linux-setup-ubuntu/).
 
 ### Kali Linux
 **Not tested on real hardware** by us. Kali tracks recent kernels, so on a Kali kernel of 6.17 or newer (check with `uname -r`) the in-kernel drivers are expected to work for all nine adapters; on an older Kali kernel, use the DKMS routes only for the Realtek models whose in-kernel version is higher than your kernel (ACH, ACS: 6.14; EACS: 6.2; AX, AXER: 6.17). Full walkthrough: [Kali setup guide](/alfa-network/linux-setup-kali/).
@@ -105,7 +105,7 @@ uname -r
 **Expected output** (examples):
 
 ```text
-6.17.0-1014-nvidia      # ASUS GX10, Ubuntu 24.04 — tested, all nine in-kernel
+6.17.0-1014-nvidia      # ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS — tested, all nine in-kernel
 6.14.0-27-generic       # Ubuntu 24.04 HWE — adds ACH, ACS in-kernel; AX, AXER still need DKMS
 6.8.0-51-generic        # Ubuntu 24.04 GA kernel — ACM / ACHM / AXM / AXML / EACS in-kernel; ACH, ACS, AX, AXER need DKMS
 5.15.0-91-generic       # Ubuntu 22.04 — Realtek DKMS; mt7921u NOT present (needs 5.18+)

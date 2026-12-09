@@ -140,11 +140,11 @@ sudo iw dev <monitor-interface> info   # confirm it really is type monitor
 ```
 
 ### Root cause
-You are on a channel no AP is using (injection needs an AP to reply to), **or** the RF environment is empty (isolated lab), **or** (5 GHz) the regulatory domain blocks TX, **or** the adapter is an **AWUS036AXM / AXML**: on GX10 / kernel 6.17 the MT7921 cards received no beacons in monitor mode, so `aireplay-ng --test` could not start and monitor / injection are unverified there. On Ubuntu 24.04 x86 (kernel 7.0) both cards passed monitor mode and injection (30/30 on 2.4 and 5 GHz); see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/). On older kernels with a community DKMS driver, a driver built without monitor/injection support is another possible cause.
+You are on a channel no AP is using (injection needs an AP to reply to), **or** the RF environment is empty (isolated lab), **or** (5 GHz) the regulatory domain blocks TX, **or** the adapter is an **AWUS036AXM / AXML**: on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 the MT7921 cards received no beacons in monitor mode, so `aireplay-ng --test` could not start and monitor / injection are unverified there. On Ubuntu 24.04 x86 (kernel 7.0) both cards passed monitor mode and injection (30/30 on 2.4 and 5 GHz); see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/). On older kernels with a community DKMS driver, a driver built without monitor/injection support is another possible cause.
 
 ### Fix
 1. Lock a channel with active APs: `sudo iw dev <monitor-interface> set channel 6`
-2. 5 GHz: run `sudo iw reg set US` before the test, and restore your region afterwards (on the GX10 we restored with `sudo iw reg set TW`).
+2. 5 GHz: run `sudo iw reg set US` before the test, and restore your region afterwards (on the test machine we restored with `sudo iw reg set TW`).
 3. Retest. Still 0/30 on an MT7921 card (AXM / AXML)? On the ARM platform (kernel 6.17) that is the known stock-6.17 limitation — use another card (ACM, ACHM, ACH, ACS, EACS, AX, AXER passed on 2.4 GHz). On Ubuntu 24.04 x86 (kernel 7.0) the AXM / AXML passed (30/30 on 2.4 and 5 GHz). On a kernel older than your card's in-kernel version with a Realtek card, see the DKMS driver pages: [rtl8812au](/alfa-network/drivers/rtl8812au/), [rtl8811au](/alfa-network/drivers/rtl8811au/), [rtl8832bu](/alfa-network/drivers/rtl8832bu/).
 4. In a dead RF zone, create your own AP with a phone hotspot on the same channel.
 
@@ -190,11 +190,11 @@ sudo ip link set <interface> down && sudo ip link set <interface> up
 
 ---
 
-## Platform notes: ASUS GX10 / Ubuntu 24.04 ARM64
+## Platform notes: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
 These come from our test runs (kernel 6.17.0-1014-nvidia; round 1: 2026-11-16 to 2026-11-20, round 2: 2026-11-23 to 2026-12-01) and apply to all nine ALFA cards unless noted:
 
-- **Do not run `airmon-ng check kill`.** It stops NetworkManager and cuts the GX10's network. Use `iw` and operate only on the adapter's `wlx...` interface; never touch the built-in `wlP9s9`.
+- **Do not run `airmon-ng check kill`.** It stops NetworkManager and cuts the test machine's network. Use `iw` and operate only on the adapter's `wlx...` interface; never touch the built-in `wlP9s9`.
 - **RX stall**: after switching monitor/AP modes repeatedly, a card can stop receiving anything. Unplug and replug it (the interface name stays the same because it derives from the MAC).
 - **EACS / AXML re-plug**: if the WiFi probe hangs and no `wlx...` interface appears, plug into a different USB port.
 - **5 GHz injection / deauth**: run `sudo iw reg set US` first to unlock TX, and restore your region afterwards.

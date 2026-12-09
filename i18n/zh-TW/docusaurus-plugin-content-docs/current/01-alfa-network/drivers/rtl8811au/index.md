@@ -9,11 +9,11 @@ keywords: [RTL8811AU 驅動程式, AWUS036ACS, rtl8811au, 口袋網路卡監聽�
 
 # RTL8811AU 驅動程式指南（AWUS036ACS）
 
-> **一句話摘要**：**Realtek RTL8811AU** 是 55 mm **AWUS036ACS** 內部的 1×1 AC600 晶片——口袋尺寸的監聽模式好夥伴。在 **kernel ≥ 6.14** 由核心內建的 `rtw88_8821au` 驅動程式支援，插上即可用（ASUS GX10 / Ubuntu 24.04 + kernel 6.17.0-1014-nvidia 實測，USB ID `0bda:0811`，韌體 42.4.0）；只有 **kernel < 6.14** 的舊系統才需要透過 DKMS 安裝社群驅動程式。
+> **一句話摘要**：**Realtek RTL8811AU** 是 55 mm **AWUS036ACS** 內部的 1×1 AC600 晶片——口袋尺寸的監聽模式好夥伴。在 **kernel ≥ 6.14** 由核心內建的 `rtw88_8821au` 驅動程式支援，插上即可用（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測，USB ID `0bda:0811`，韌體 42.4.0）；只有 **kernel < 6.14** 的舊系統才需要透過 DKMS 安裝社群驅動程式。
 
 ## kernel ≥ 6.14：內建驅動程式（免安裝）
 
-測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia。**僅第一輪**（2026-11-16 至 2026-11-20）：第二輪時 AWUS036ACS 缺貨。AWUS036ACS 由 `rtw88_8821au` 驅動，不需 DKMS。驗證：
+測試平台：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia。**僅第一輪**（2026-11-16 至 2026-11-20）：第二輪時 AWUS036ACS 缺貨。AWUS036ACS 由 `rtw88_8821au` 驅動，不需 DKMS。驗證：
 
 ```bash
 lsusb | grep -iE '0bda:0811'
@@ -21,11 +21,17 @@ sudo dmesg | grep -i 8821au
 iw dev
 ```
 
-預期輸出：`0bda:0811` 裝置、類似 `rtw88_8821au ... Firmware version 42.4.0, H2C version 0` 的一行，以及一個介面（在 GX10 上名為 `wlx` + MAC）。
+預期輸出：`0bda:0811` 裝置、類似 `rtw88_8821au ... Firmware version 42.4.0, H2C version 0` 的一行，以及一個介面（在測試主機上名為 `wlx` + MAC）。
 
 實測：monitor 2.4G / 5G ✅，injection 2.4G 100%、5G 96%，AP 2.4G / 5G（5 GHz 為 802.11a、20 MHz 實測；VHT80 未測）、WPA3-SAE（AP 於 5 GHz 實測）、VIF ✅，WPA handshake 端到端擷取 ✅；不支援 IBSS / mesh / active monitor / P2P（`-95`）。
 
 以下「概念」與步驟 1–2 為舊 kernel（< 6.14）的 DKMS 做法。
+
+### 實測：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 測試平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 內建的 `rtw88_8821au`，沒有安裝 DKMS 或原廠驅動。
+- AWUS036ACS：隨插即用 ✅；監聽模式 ✅；封包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋監聽同時使用 ✅。
+- 資料來源：[ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](/alfa-network/ubuntu-x86-compatibility/) 的相容性總表。
 
 ## 概念：同一家族，單一串流
 
@@ -58,7 +64,7 @@ cd 8821au-20210708
 sudo sh install-driver.sh
 ```
 
-**預期輸出**（範例；DKMS 路徑未在我們的 GX10 上測試）：
+**預期輸出**（範例；DKMS 路徑未在我們的測試主機上測試）：
 
 ```text
 DKMS: install completed.
@@ -91,7 +97,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**預期輸出**（GX10 實測）：
+**預期輸出**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測）：
 
 ```text
 Injection is working!

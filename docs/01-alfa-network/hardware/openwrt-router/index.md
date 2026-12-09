@@ -12,7 +12,7 @@ keywords: [OpenWrt, GL.iNet, AWUS036AXML, AWUS036ACM, kmod-mt7921u, mt76, active
 
 > **Quick Summary**: Adding an external ALFA USB adapter to an OpenWrt router (or GL.iNet travel router) creates a dedicated second WAN (WISP repeater), high-gain hotspot AP, or wireless sniffer node. This guide covers package installation and openly discloses **upstream GitHub Issue #839 (Active Monitor Driver Crash)** with workarounds.
 
-> **Test scope**: Yupitek's ALFA compatibility testing was done only on ASUS GX10 / Ubuntu 24.04 ARM64 / kernel 6.17. **OpenWrt / GL.iNet routers have not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.14, AX / AXER 6.17), not verified on the hardware. On the GX10 test platform monitor mode and packet injection on the AWUS036AXML are unverified, so plan on client / AP use. Only test networks you own or are authorized to test.
+> **Test scope**: Yupitek's ALFA compatibility testing was done only on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17. **OpenWrt / GL.iNet routers have not been tested.** Statements on this page about driver availability are inferred from the platform's kernel version and the kernel release in which each driver reached mainline (ACM / ACHM 4.19, AXM / AXML 5.18, EACS 6.2, ACH / ACS 6.14, AX / AXER 6.17), not verified on the hardware. On the ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 test platform monitor mode and packet injection on the AWUS036AXML are unverified, so plan on client / AP use. Only test networks you own or are authorized to test.
 
 ## Is This Guide for You?
 
@@ -99,7 +99,7 @@ Log in to the LuCI Web UI (`Network → Wireless`). You will see a new radio dev
 - **Status**: The issue is marked closed upstream; behavior may differ by kernel version, so check the issue thread for the current state.
 - **Engineering Workaround**:
   1. For **passive packet capture** (Kismet / tcpdump), use AWUS036AXML in regular monitor mode.
-  2. The issue reports active monitor mode working on `mt76x0u` and `mt76x2u`; for active monitor use cases try **AWUS036ACM** (`mt76x2u`) or **AWUS036ACHM** (`mt76x0u`). On the GX10 test platform, active monitor on the ACM could be set but ACK handling was not verified, and on the ACHM it worked only partially; neither was tested on OpenWrt.
+  2. The issue reports active monitor mode working on `mt76x0u` and `mt76x2u`; for active monitor use cases try **AWUS036ACM** (`mt76x2u`) or **AWUS036ACHM** (`mt76x0u`). On the ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 test platform, active monitor on the ACM could be set but ACK handling was not verified, and on the ACHM it worked only partially; neither was tested on OpenWrt.
 
 ### ⚠️ 6 GHz Configuration Status
 6 GHz availability on OpenWrt depends on the driver, regulatory domain, and LuCI version. See [openwrt.org](https://openwrt.org/) for the current status.

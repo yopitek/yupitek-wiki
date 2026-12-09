@@ -11,9 +11,15 @@ keywords: [MT7612U 驅動程式, AWUS036ACM, mt76x2u, Linux 監聽模式]
 
 > **一句話定位（One-liner）**：**MediaTek MT7612U** 是 **AWUS036ACM** 內部的晶片——它的 `mt76x2u` 驅動程式**自版本 4.19 起內建於 Linux 核心**。光是這個事實就讓 ACM 成為 Linux 上摩擦最小的 ALFA 無線網路卡：不需要安裝、不需要 DKMS、不需要維護。
 
-## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
+## 實測：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17
 
-測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。AWUS036ACM（USB ID `0e8d:7612`）由內建的 `mt76x2u` 驅動，插上即可用，不需 DKMS。實測：monitor 2.4G / 5G ✅；injection 2.4G 73%、5G 90%；AP 5G（80 MHz）✅（WPA2 與 WPA3）；2.4G 只有 WPA3 AP 連上（手機沒有連上 WPA2 AP）；STA+AP（同頻道）、STA+monitor ✅；IBSS ❌（可切換模式，但沒有加入網路）；mesh 🟡（單機啟動，雙機未測試）；AP+monitor VIF ✅、active monitor 🟡（可設定，ACK 未驗證）、handshake 端到端（皆為第一輪；第二輪未擷取 handshake）；P2P 未測試（需第二台設備）。
+測試平台：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。AWUS036ACM（USB ID `0e8d:7612`）由內建的 `mt76x2u` 驅動，插上即可用，不需 DKMS。實測：monitor 2.4G / 5G ✅；injection 2.4G 73%、5G 90%；AP 5G（80 MHz）✅（WPA2 與 WPA3）；2.4G 只有 WPA3 AP 連上（手機沒有連上 WPA2 AP）；STA+AP（同頻道）、STA+monitor ✅；IBSS ❌（可切換模式，但沒有加入網路）；mesh 🟡（單機啟動，雙機未測試）；AP+monitor VIF ✅、active monitor 🟡（可設定，ACK 未驗證）、handshake 端到端（皆為第一輪；第二輪未擷取 handshake）；P2P 未測試（需第二台設備）。
+
+## 實測：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 測試平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 內建的 `mt76x2u`，沒有安裝 DKMS 或原廠驅動。
+- AWUS036ACM：隨插即用 ✅；監聽模式 ✅；封包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋監聽同時使用 ✅。
+- 資料來源：[ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](/alfa-network/ubuntu-x86-compatibility/) 的相容性總表。
 
 ## 概念：「內建於核心」對 MT7612U 意味著什麼
 
@@ -49,7 +55,7 @@ lsusb | grep 0e8d:7612
 sudo dmesg | grep -E 'mt76x2u|usb .*: (Product|Manufacturer)' | tail -8
 ```
 
-**預期輸出**（GX10 實測；匯流排／裝置編號與 `wlx` MAC 會因機器而異）：
+**預期輸出**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測；匯流排／裝置編號與 `wlx` MAC 會因機器而異）：
 
 ```text
 Bus 003 Device 003: ID 0e8d:7612 MediaTek Inc. MT7612U 802.11a/b/g/n/ac Wireless Adapter
@@ -71,7 +77,7 @@ mt76x2u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 iw dev
 ```
 
-**預期輸出**（範例；在 GX10 上介面名稱為 `wlx` + MAC）：
+**預期輸出**（範例；在測試主機上介面名稱為 `wlx` + MAC）：
 
 ```text
 phy#0
@@ -106,9 +112,9 @@ iw dev
 sudo airmon-ng start wlan0
 ```
 
-> 在 GX10 或任何由 NetworkManager 提供網路的桌機上，**請勿執行 `airmon-ng check kill`**（會停掉 NetworkManager）。
+> 在測試主機或任何由 NetworkManager 提供網路的桌機上，**請勿執行 `airmon-ng check kill`**（會停掉 NetworkManager）。
 
-**預期輸出**（僅為範例——我們在 GX10 的測試刻意未使用 `airmon-ng`，改用 `iw`）：
+**預期輸出**（僅為範例——我們的測試刻意未使用 `airmon-ng`，改用 `iw`）：
 
 ```text
 PHY	Interface	Driver		Chipset
