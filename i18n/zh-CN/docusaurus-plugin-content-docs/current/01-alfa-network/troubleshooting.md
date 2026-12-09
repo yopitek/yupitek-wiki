@@ -22,7 +22,7 @@ flowchart TD
     E -->|"Yes"| G{"Works in managed mode?"}
     G -->|"No"| H["Config problem:<br/>NetworkManager, rfkill, reg domain"]
     G -->|"Yes"| I{"Monitor mode is the goal?"}
-    I -->|"Yes, but fails"| J["Check chipset notes:<br/>mt7921u injection unverified on GX10 / kernel 6.17,<br/>older kernel: aircrack-ng driver repos"]
+    I -->|"Yes, but fails"| J["Check chipset notes:<br/>mt7921u injection unverified on GX10 / kernel 6.17,<br/>passed on Ubuntu 24.04 x86 (kernel 7.0),<br/>older kernel: aircrack-ng driver repos"]
     I -->|"All fine"| K["You are done — enjoy!"]
 ```
 
@@ -140,7 +140,7 @@ sudo iw dev wlan0mon info   # confirm it really is type monitor
 ```
 
 ### 根本原因
-驱动程序构建时未包含正确的监听/注入支持（仅旧内核上的 DKMS 驱动），**或者**你使用的是 AXM / AXML（`mt7921u`）——在 GX10 / kernel 6.17 上 MT7921 系列在监听模式收不到 beacon，`aireplay-ng --test` 无法开始（会回 `No Answer` / `Found 0 APs`），监听与注入在该环境下未验证，**或者**你所在的信道没有任何接入点在使用（注入需要一个 AP 信标来回应），**或者**射频环境是空的（隔离实验室）。
+驱动程序构建时未包含正确的监听/注入支持（仅旧内核上的 DKMS 驱动），**或者**你使用的是 AXM / AXML（`mt7921u`）——在 GX10 / kernel 6.17 上 MT7921 系列在监听模式收不到 beacon，`aireplay-ng --test` 无法开始（会回 `No Answer` / `Found 0 APs`），监听与注入在该环境下未验证（在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过，见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)），**或者**你所在的信道没有任何接入点在使用（注入需要一个 AP 信标来回应），**或者**射频环境是空的（隔离实验室）。
 
 ### 修复
 1. 锁定一个有活跃接入点的信道：`sudo iw dev wlan0mon set channel 6`

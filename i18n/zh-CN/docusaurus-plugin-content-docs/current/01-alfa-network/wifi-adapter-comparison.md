@@ -10,7 +10,7 @@ keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡
 
 # ALFA 无线网卡对比
 
-> **结论先行（Bottom line）**：如果你是使用 Kali Linux 做课程或实验的大学生，买 **AWUS036ACM**——它的 MediaTek MT7612U 芯片组内置于 Linux 内核，监听模式开箱即用，而且价格低于旗舰型号。如果你需要 Wi-Fi 6E，**AWUS036AXM** 与 **AWUS036AXML**（USB-C）都已实测为 6 GHz AP（AXM 于第二轮、AXML 于第一轮）——但两者的监听模式与数据包注入在 GX10 / kernel 6.17 上**未验证**，注入／渗透用途暂时不要依赖它们。如果你需要紧凑的 WiFi + 蓝牙组合，**AWUS036EACS** 在 kernel ≥ 6.2 的 Linux 上由内核内置 `rtw88_8821cu` 支持（监听与注入实测可用，蓝牙实测可用；Windows 未实测）。**内核够新（kernel ≥ 6.17）时，9 款网卡全部由内核内置驱动支持，插上即用。**
+> **结论先行（Bottom line）**：如果你是使用 Kali Linux 做课程或实验的大学生，买 **AWUS036ACM**——它的 MediaTek MT7612U 芯片组内置于 Linux 内核，监听模式开箱即用，而且价格低于旗舰型号。如果你需要 Wi-Fi 6E，**AWUS036AXM** 与 **AWUS036AXML**（USB-C）都已实测为 6 GHz AP（AXM 于第二轮、AXML 于第一轮）——两者的监听模式与数据包注入：**ARM 平台（kernel 6.17）：未验证；Ubuntu 24.04 x86（kernel 7.0）：实测通过**（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)），在 ARM 平台上注入／渗透用途暂时不要依赖它们。如果你需要紧凑的 WiFi + 蓝牙组合，**AWUS036EACS** 在 kernel ≥ 6.2 的 Linux 上由内核内置 `rtw88_8821cu` 支持（监听与注入实测可用，蓝牙实测可用；Windows 未实测）。**内核够新（kernel ≥ 6.17）时，9 款网卡全部由内核内置驱动支持，插上即用。**
 
 > **x86 实测**：9 款网卡在 x86 笔记本电脑＋Ubuntu 24.04（kernel 7.0）上的实测结果，见 [ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](./ubuntu-x86-compatibility.md)。
 
@@ -29,8 +29,8 @@ keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡
 | [AWUS036ACS](/alfa-network/products/awus036acs/) | RTL8811AU | AC600 | USB 2.0 | 2.4 + 5 GHz | 150 + 433 Mbps | ✅ 监听 / 注入 2.4 GHz 100%、5 GHz 96%（仅第一轮；`rtw88_8821au` 内置，kernel ≥ 6.14） | 1 × 外置 2 dBi，RP-SMA（55 mm 机身） |
 | [AWUS036AX](/alfa-network/products/awus036ax/) | RTL8832BU | AX1800 | USB 3.2 | 2.4 + 5 GHz | 574 + 1201 Mbps | ✅ 监听 / 注入两频段皆 100 %（`rtw89_8852bu` 内置，kernel ≥ 6.17） | 2 × 外置 5 dBi，RP-SMA |
 | [AWUS036AXER](/alfa-network/products/awus036axer/) | RTL8832BU | AX1800 | USB 3.2 | 2.4 + 5 GHz | 574 + 1201 Mbps | ✅ 监听 / 注入两频段皆 100 %（`rtw89_8852bu` 内置，kernel ≥ 6.17） | 内置（10.5 g 纳米机身） |
-| [AWUS036AXM](/alfa-network/products/awus036axm/) | MT7921AUN（`mt7921u`） | Wi-Fi 6E，AXE3000 | USB 3.2 | 2.4 + 5 + 6 GHz（6 GHz HE20 AP 已验证） | 最高 600 + 1200 + 1200 Mbps | 监听与注入在 GX10 / kernel 6.17 上未验证 | 2 × 外置 5 dBi，RP-SMA + BT 5.2 |
-| [AWUS036AXML](/alfa-network/products/awus036axml/) | MT7921AUN（`mt7921u`） | Wi-Fi 6E，AXE3000 | USB-C | 2.4 + 5 + 6 GHz（6 GHz 于第一轮实测可用） | 最高 600 + 1200 + 1200 Mbps | 监听与注入在 GX10 / kernel 6.17 上未验证；第二轮待测 | 2 × 外置 5 dBi，RP-SMA + BT 5.2 |
+| [AWUS036AXM](/alfa-network/products/awus036axm/) | MT7921AUN（`mt7921u`） | Wi-Fi 6E，AXE3000 | USB 3.2 | 2.4 + 5 + 6 GHz（6 GHz HE20 AP 已验证） | 最高 600 + 1200 + 1200 Mbps | 监听与注入：ARM（kernel 6.17）未验证；x86（kernel 7.0）实测通过 | 2 × 外置 5 dBi，RP-SMA + BT 5.2 |
+| [AWUS036AXML](/alfa-network/products/awus036axml/) | MT7921AUN（`mt7921u`） | Wi-Fi 6E，AXE3000 | USB-C | 2.4 + 5 + 6 GHz（6 GHz 于第一轮实测可用） | 最高 600 + 1200 + 1200 Mbps | 监听与注入：ARM（kernel 6.17）未验证，第二轮待测；x86（kernel 7.0）实测通过 | 2 × 外置 5 dBi，RP-SMA + BT 5.2 |
 「+」分隔两个频段：**2.4 GHz + 5 GHz**（AXE 型号再加 + 6 GHz）。「300 + 867」的网卡适配器是 **AC1200** 等级：300 Mbps 是 2.4 GHz 上限（2 个空间流 × 150 Mbps），867 Mbps 是 5 GHz 上限（2 × 433 Mbps）。实际吞吐量通常为链路速率的 50–70%——物理损耗、墙壁和 USB 总线开销吃掉了其余部分。
 
 ## 哪款适合你？
@@ -43,11 +43,11 @@ MT7612U 芯片组**自 Linux 4.19 起内置于内核**，这意味着：在任�
 
 ### 如果你需要 6 GHz（Wi-Fi 6E）→ AWUS036AXML
 
-AXML 提供 **6 GHz 频段**（AXE3000），我们实测过：6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 连上（第一轮）。它使用 MediaTek **MT7921AUN**，其 `mt7921u` 驱动程序自内核 5.18 起进入主线——没有 DKMS 的烦恼；蓝牙也实测可用。它是 USB-C 型号，是现代超极本或平板电脑的好搭档。AXM 同芯片，第二轮已实测 6 GHz AP（HE20 + WPA3，iPhone 15 Pro HE-MCS 11）。两张卡的监听模式与注入在 **GX10 / kernel 6.17 上未验证**，注入 / deauth / handshake 用途暂时不要依赖它们。参见 [Ubuntu 设置指南](/alfa-network/linux-setup-ubuntu/)。参见 [Wi-Fi 6E 设置说明](/alfa-network/linux-setup-ubuntu/)。
+AXML 提供 **6 GHz 频段**（AXE3000），我们实测过：6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 连上（第一轮）。它使用 MediaTek **MT7921AUN**，其 `mt7921u` 驱动程序自内核 5.18 起进入主线——没有 DKMS 的烦恼；蓝牙也实测可用。它是 USB-C 型号，是现代超极本或平板电脑的好搭档。AXM 同芯片，第二轮已实测 6 GHz AP（HE20 + WPA3，iPhone 15 Pro HE-MCS 11）。两张卡的监听模式与注入：**ARM 平台（kernel 6.17）：未验证；Ubuntu 24.04 x86（kernel 7.0）：实测通过**（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)）；在 ARM 平台上，注入 / deauth / handshake 用途暂时不要依赖它们。参见 [Ubuntu 设置指南](/alfa-network/linux-setup-ubuntu/)。参见 [Wi-Fi 6E 设置说明](/alfa-network/linux-setup-ubuntu/)。
 
 ### 如果你想要纯客户端网卡适配器（快速、稳定、不做渗透测试）→ AWUS036AXM 或 AWUS036AX
 
-AXM 是两者中更快的（AX3000，依 ALFA 规格 5 GHz 上最高 1200 Mbps），并提供**蓝牙 5.2**——一个适配器搞定 WiFi + BT（第二轮已在 AXM 上验证蓝牙 5.2）；它的监听与注入在 GX10 / kernel 6.17 上未验证，在验证之前请把它当作客户端 / AP 网卡（含 6 GHz）。AX 提供 Wi-Fi 6 + WPA3，kernel ≥ 6.17 内置 `rtw89_8852bu`，实测监听与注入可用（第二轮两频段皆 100 %），不需要 DKMS（仅旧内核才需要）。
+AXM 是两者中更快的（AX3000，依 ALFA 规格 5 GHz 上最高 1200 Mbps），并提供**蓝牙 5.2**——一个适配器搞定 WiFi + BT（第二轮已在 AXM 上验证蓝牙 5.2）；它的监听与注入：ARM 平台（kernel 6.17）：未验证，在 ARM 平台上请先把它当作客户端 / AP 网卡（含 6 GHz）；Ubuntu 24.04 x86（kernel 7.0）：实测通过。AX 提供 Wi-Fi 6 + WPA3，kernel ≥ 6.17 内置 `rtw89_8852bu`，实测监听与注入可用（第二轮两频段皆 100 %），不需要 DKMS（仅旧内核才需要）。
 
 ### 如果你带着笔记本旅行 / 想要口袋级网卡适配器 → AWUS036ACS 或 AWUS036AXER
 
@@ -64,7 +64,7 @@ flowchart TD
     C -->|"Yes"| D["AWUS036EACS"]
     C -->|"No"| E["AWUS036AX / AWUS036ACHM"]
     B -->|"Linux / Kali"| F{"Need 6 GHz (Wi-Fi 6E)?"}
-    F -->|"Yes"| G["AWUS036AXML / AXM (injection unverified)"]
+    F -->|"Yes"| G["AWUS036AXML / AXM (injection: ARM kernel 6.17 unverified; Ubuntu 24.04 x86 kernel 7.0 passed)"]
     F -->|"No"| H{"Monitor mode is the job?"}
     H -->|"Yes, seriously"| I["AWUS036EACS / AWUS036ACH / AWUS036ACM"]
     H -->|"Yes, but pocket-sized"| J["AWUS036ACS"]

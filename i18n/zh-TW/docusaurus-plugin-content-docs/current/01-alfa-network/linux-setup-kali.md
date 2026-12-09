@@ -20,7 +20,7 @@ Ubuntu 把 Wi-Fi 無線網路卡當成*有禮貌的使用者端*：它們只擷�
 1. **監聽模式（monitor mode）**——擷取某個頻道上的*每一*個訊框，而不只是你的連線。
 2. **封包注入（packet injection）**——傳送原始的自製訊框（deauth、probe requests、handshake replays）。
 
-不是每顆晶片都能做到這兩件事。在我們的 GX10 實測（kernel 6.17）中，九款裡有七款兩者皆通過（ACS 為僅第一輪）；**AWUS036AXM / AXML** 的監聽模式與封包注入**在 GX10 / kernel 6.17 上未驗證**（monitor 收得到訊框，但收不到 beacon）。只要 kernel 夠新，每款都使用內建驅動程式、不需要安裝驅動程式；DKMS 只用於舊 kernel。
+不是每顆晶片都能做到這兩件事。在我們的 GX10 實測（kernel 6.17）中，九款裡有七款兩者皆通過（ACS 為僅第一輪）；**AWUS036AXM / AXML** 的監聽模式與封包注入**在 GX10 / kernel 6.17 上未驗證**（monitor 收得到訊框，但收不到 beacon）；在 Ubuntu 24.04 x86（kernel 7.0）上兩者皆實測通過（見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)）。只要 kernel 夠新，每款都使用內建驅動程式、不需要安裝驅動程式；DKMS 只用於舊 kernel。
 
 > **注意**：Kali/NetHunter 未實機測試，版本判斷依 kernel 版本。
 
@@ -155,7 +155,7 @@ sudo aireplay-ng --test wlan0mon
 12:34:56  30/30:  100%
 ```
 
-**`30/30: 100%`**——這就是神奇的一行。它代表無線網路卡注入了 30 個 probe requests 並聽到全部 30 個，證明在監聽模式下 TX 與 RX 都正常運作。如果你看到 `Failed` 或很低的百分比，代表無線網路卡實際上沒有在注入——請見下方常見錯誤表。MT7921 系列（AWUS036AXM / AXML）在 GX10 / kernel 6.17 上，因為監聽模式收不到 beacon，此測試無法開始：監聽與注入在該處未驗證，不是你的設定有誤。
+**`30/30: 100%`**——這就是神奇的一行。它代表無線網路卡注入了 30 個 probe requests 並聽到全部 30 個，證明在監聽模式下 TX 與 RX 都正常運作。如果你看到 `Failed` 或很低的百分比，代表無線網路卡實際上沒有在注入——請見下方常見錯誤表。MT7921 系列（AWUS036AXM / AXML）在 GX10 / kernel 6.17 上，因為監聽模式收不到 beacon，此測試無法開始：監聽與注入在該處未驗證，不是你的設定有誤。在 Ubuntu 24.04 x86（kernel 7.0）上，AXM 與 AXML 的此測試在 2.4 與 5 GHz 皆為 `30/30`。
 
 ## 步驟 6：把你的工具指向它
 
@@ -184,7 +184,7 @@ sudo nmcli dev set wlan0 managed yes
 | DKMS 建置失敗並顯示 "No rule to make target" | Kali 核心對 repo 快照來說太新 | `cd /opt/rtl8812au && sudo git pull && sudo make dkms_install` |
 | 監聽模式幾分鐘後失效 | USB 省電 / 熱節流 | 使用供電 USB hub 或 USB 3.0 連線埠；`sudo iwconfig wlan0mon txpower 20` |
 | `airmon-ng` 警告有處理程式「可能造成問題」 | NetworkManager / wpa_supplicant 正在執行 | **不要**執行 `airmon-ng check kill`（會終止 NetworkManager 並斷網）；改用 `sudo nmcli dev set wlan0 managed no` |
-| AWUS036AXM / AXML 的 `aireplay-ng --test` 顯示 `Found 0 APs` / `No Answer` | 在 GX10 / kernel 6.17 上 MT7921 系列監聽模式收不到 beacon，監聽與注入在該處未驗證 | 注入改用已驗證注入的卡（ACM、ACHM、ACH、ACS、EACS、AX、AXER）；AXM / AXML 當 AP 或一般使用者端沒問題 |
+| AWUS036AXM / AXML 的 `aireplay-ng --test` 顯示 `Found 0 APs` / `No Answer` | 在 GX10 / kernel 6.17 上 MT7921 系列監聽模式收不到 beacon，監聽與注入在該處未驗證；在 Ubuntu 24.04 x86（kernel 7.0）上兩者皆實測通過 | 在 ARM 平台上注入改用已驗證注入的卡（ACM、ACHM、ACH、ACS、EACS、AX、AXER）；AXM / AXML 當 AP 或一般使用者端沒問題 |
 | 無線網路卡在 managed 模式正常，但 `iw` 中沒有列出 `monitor` | 驅動程式建置時未含監聽支援 | 用 aircrack-ng repos 重建（它們啟用 monitor + VIF） |
 
 > **你可能會想問**——*「擷取這些東西合法嗎？」* 監聽模式與注入是技術能力，不是執照。在大多數司法管轄區，在你不擁有或未獲授權測試的網路上擷取或注入是非法的。每個課程實驗室都假設你在**自己的 AP 或實驗室網路**上測試。請留在那裡。
