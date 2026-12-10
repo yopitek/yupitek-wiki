@@ -9,11 +9,9 @@ Pipeline per file:
      domain terms; s2twp is still used as base converter for common phrases.
   3. Write back only when changed; print per-file stats.
 """
-import re, glob, sys
-from opencc import OpenCC
+import argparse, glob, os, re, sys
 
-ROOT = '/home/yopitek/Project/yupitek-wiki/i18n/zh-TW/docusaurus-plugin-content-docs/current'
-cc = OpenCC('s2twp')
+cc = None
 
 # glossary from docs/99-admin/translation-glossary.md (zh-CN -> zh-TW)
 GLOSSARY = {
@@ -54,7 +52,7 @@ def convert_segment(seg: str) -> str:
     return ''.join(out)
 
 
-def convert_file(path: str):
+def convert_file(path: str, dry_run: bool = False):
     src = open(path, encoding='utf-8').read()
     parts, segs = [], []           # parts: ('text'|'fence', content)
     pos = 0
@@ -89,22 +87,52 @@ def convert_file(path: str):
         pos = m.end()
     pieces.append(convert_segment(src[pos:]))
     res = ''.join(pieces)
-    if res != src:
+    if res != src and not dry_run:
         open(path, 'w', encoding='utf-8').write(res)
     return changed_chars
 
 
 def main():
-    files = sorted(glob.glob(f'{ROOT}/**/*.md', recursive=True))
+    parser = argparse.ArgumentParser(
+        description='Convert zh-TW wiki Markdown files from Simplified/mixed Chinese to Traditional Chinese (Taiwan).'
+    )
+    parser.add_argument(
+        '--root',
+        help='Root directory containing zh-TW Markdown files (overrides ZHTW_ROOT env var).',
+    )
+    parser.add_argument(
+        '--dry-run',
+        action='store_true',
+        help='List files that would change and per-file stats without writing any files.',
+    )
+    args = parser.parse_args()
+
+    root = (args.root or '').strip() or (os.environ.get('ZHTW_ROOT') or '').strip()
+    if not root:
+        parser.error('a target folder is required via --root or ZHTW_ROOT')
+    if not os.path.isdir(root):
+        print(f'error: root directory does not exist: {root}', file=sys.stderr)
+        sys.exit(2)
+
+    files = sorted(glob.glob(os.path.join(glob.escape(root), '**', '*.md'), recursive=True))
+    if not files:
+        print(f'error: no .md files found under: {root}', file=sys.stderr)
+        sys.exit(2)
+
+    global cc
+    from opencc import OpenCC
+    cc = OpenCC('s2twp')
+
     total_files, total_delta = 0, 0
     for f in files:
-        d = convert_file(f)
+        d = convert_file(f, dry_run=args.dry_run)
         if d:
             total_files += 1
             total_delta += d
-            rel = f.split('/current/')[1]
+            rel = os.path.relpath(f, root)
             print(f'{d:5d} {rel}')
-    print(f'\nconverted={total_files}/{len(files)} files, approx_char_diff={total_delta}')
+    prefix = 'would_convert' if args.dry_run else 'converted'
+    print(f'\n{prefix}={total_files}/{len(files)} files, approx_char_diff={total_delta}')
 
 
 if __name__ == '__main__':
