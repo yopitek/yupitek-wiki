@@ -20,11 +20,11 @@ Ubuntu 把 Wi-Fi 网卡适配器当作*礼貌的客户端*：它们只捕获自�
 1. **监听模式（monitor mode）**——捕获信道上的*每一个*帧，而不仅仅是你的连接。
 2. **数据包注入（packet injection）**——发送原始构造的帧（deauth、probe request、握手重放）。
 
-不是每个芯片组都能做到这两点。在我们的 GX10 实测（kernel 6.17）中，九款里有七款两者都通过（ACS 仅第一轮）；**AWUS036AXM / AXML** 的监听模式与注入在 GX10 / kernel 6.17 上**未验证**（monitor 收得到帧但收不到 beacon）；在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)）。内核够新时，所有网卡都用内置驱动，无需安装任何驱动；DKMS 只用于旧内核。
+不是每个芯片组都能做到这两点。在我们在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测中，九款里有七款两者都通过（ACS 仅第一轮）；**AWUS036AXM / AXML** 的监听模式与注入在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上**未验证**（monitor 收得到帧但收不到 beacon）；在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)）。内核够新时，所有网卡都用内置驱动，无需安装任何驱动；DKMS 只用于旧内核。
 
 > **注意**：Kali/NetHunter 未实机测试，版本判断依 kernel 版本。
 
-各网卡的内核内置起始版本（依 Linux Kernel Driver Database）：ACM（MT7612U）与 ACHM（MT7610U）4.19；AXM 与 AXML（MT7921AUN）5.18；EACS（RTL8821CU）6.2；ACH（RTL8812AU）与 ACS（RTL8811AU）6.14；AX 与 AXER（RTL8832BU）6.17。用 `uname -r` 检查。目前的 Kali rolling 内核通常足以支持全部九款；ASUS GX10（Ubuntu 24.04、kernel 6.17.0-1014-nvidia）上九款都不需要 DKMS。
+各网卡的内核内置起始版本（依 Linux Kernel Driver Database）：ACM（MT7612U）与 ACHM（MT7610U）4.19；AXM 与 AXML（MT7921AUN）5.18；EACS（RTL8821CU）6.2；ACH（RTL8812AU）与 ACS（RTL8811AU）6.14；AX 与 AXER（RTL8832BU）6.17。用 `uname -r` 检查。目前的 Kali rolling 内核通常足以支持全部九款；ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上九款都不需要 DKMS。
 
 ```mermaid
 flowchart TD
@@ -111,7 +111,7 @@ nmcli dev status
 
 **预期输出**：ALFA 接口显示为 `unmanaged`，其他连接不受影响。
 
-> ⚠️ 只操作 ALFA 网卡适配器的接口（在 GX10 上名称为 `wlx` + MAC），不要动内置 Wi-Fi。用完后用 `sudo nmcli dev set wlan0 managed yes` 还给 NetworkManager。
+> ⚠️ 只操作 ALFA 网卡适配器的接口（在测试主机上名称为 `wlx` + MAC），不要动内置 Wi-Fi。用完后用 `sudo nmcli dev set wlan0 managed yes` 还给 NetworkManager。
 
 ## 第 4 步：启动监听模式
 
@@ -155,7 +155,7 @@ sudo aireplay-ng --test wlan0mon
 12:34:56  30/30:  100%
 ```
 
-**`30/30: 100%`**——这就是魔法行。它意味着网卡适配器注入了 30 个 probe request 并听到了全部 30 个，证明监听模式下 TX 和 RX 都正常。如果你看到 `Failed` 或低百分比，说明网卡适配器实际上没有在注入——参见下面的常见错误表。MT7921 系列（AWUS036AXM / AXML）在 GX10 / kernel 6.17 上因监听模式收不到 beacon，此测试无法开始：两者的监听模式与注入在该环境下未验证，不是你的设置有误。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过（`aireplay-ng --test` 2.4 与 5 GHz 皆 30/30）。
+**`30/30: 100%`**——这就是魔法行。它意味着网卡适配器注入了 30 个 probe request 并听到了全部 30 个，证明监听模式下 TX 和 RX 都正常。如果你看到 `Failed` 或低百分比，说明网卡适配器实际上没有在注入——参见下面的常见错误表。MT7921 系列（AWUS036AXM / AXML）在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上因监听模式收不到 beacon，此测试无法开始：两者的监听模式与注入在该环境下未验证，不是你的设置有误。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过（`aireplay-ng --test` 2.4 与 5 GHz 皆 30/30）。
 
 ## 第 6 步：把工具指向它
 
@@ -184,7 +184,7 @@ sudo nmcli dev set wlan0 managed yes
 | DKMS 构建失败并提示 "No rule to make target" | Kali 内核对仓库快照来说太新 | `cd /opt/rtl8812au && sudo git pull && sudo make dkms_install` |
 | 监听模式几分钟后失效 | USB 省电 / 热节流 | 使用带供电的 USB 集线器或 USB 3.0 端口；`sudo iwconfig wlan0mon txpower 20` |
 | `airmon-ng` 警告有进程「可能造成问题」 | NetworkManager / wpa_supplicant 正在运行 | **不要**运行 `airmon-ng check kill`（会终止 NetworkManager 并断网）；改用 `sudo nmcli dev set wlan0 managed no` |
-| AWUS036AXM / AXML 的 `aireplay-ng --test` 显示 `Found 0 APs` / `No Answer` | 在 GX10 / kernel 6.17 上 MT7921 系列在监听模式收不到 beacon，因此监听与注入在该环境下未验证；在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过 | 在 ARM 平台上改用已验证注入的网卡（ACM、ACHM、ACH、ACS、EACS、AX、AXER）；AXM / AXML 当 AP 或普通客户端没问题 |
+| AWUS036AXM / AXML 的 `aireplay-ng --test` 显示 `Found 0 APs` / `No Answer` | 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上 MT7921 系列在监听模式收不到 beacon，因此监听与注入在该环境下未验证；在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过 | 在 ARM 平台上改用已验证注入的网卡（ACM、ACHM、ACH、ACS、EACS、AX、AXER）；AXM / AXML 当 AP 或普通客户端没问题 |
 | 网卡适配器在 managed 模式正常，但 `iw` 中没有列出 `monitor` | 驱动构建时未包含监听支持 | 用 aircrack-ng 仓库重建（它们启用监听 + VIF） |
 
 > **你可能想知道**——*「捕获这些东西合法吗？」* 监听模式和注入是技术能力，不是许可证。在大多数司法管辖区，在你未拥有或未获授权测试的网络上捕获或注入是非法的。每门课程实验都假设你在**自己的接入点或实验网络**上测试。请保持在那里。

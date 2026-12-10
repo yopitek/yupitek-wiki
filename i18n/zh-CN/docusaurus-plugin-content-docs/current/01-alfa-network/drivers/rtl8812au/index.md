@@ -9,7 +9,7 @@ keywords: [RTL8812AU 驱动, AWUS036ACH, rtl8812au-dkms, airmon-ng, 数据包注
 
 # RTL8812AU 驱动指南（AWUS036ACH）
 
-> **一句话定位（One-liner）**：**Realtek RTL8812AU** 是 **AWUS036ACH** 内部传奇的 2×2 双频芯片组——你看过的每个 Kali 教程里都有的那款网卡适配器。**kernel ≥ 6.14 起，内核已内置 `rtw88_8812au` 驱动**，插上即用（ASUS GX10、Ubuntu 24.04、kernel 6.17.0-1014-nvidia 实测，USB ID `0bda:8812`，免安装、免 DKMS）。只有在旧内核（< 6.14）上，才需要用 DKMS 构建一次 `rtl8812au` 社区驱动。
+> **一句话定位（One-liner）**：**Realtek RTL8812AU** 是 **AWUS036ACH** 内部的 2×2 双频芯片组。**kernel 6.14 以上使用内核内置 `rtw88_8812au`**，已在 x86（kernel 7.0）与 ARM64（kernel 6.17）实测（USB ID `0bda:8812`），免安装、免 DKMS。只有在旧内核（< 6.14）上，才需要用 DKMS 构建一次 `rtl8812au` 社区驱动。
 
 ## 内核内置驱动（kernel ≥ 6.14）
 
@@ -22,6 +22,12 @@ iw dev
 ```
 
 实测结果（第二轮：2026-11-23 至 2026-12-01）：2.4 / 5 GHz monitor 均 ✅；注入 2.4 GHz 100%、5 GHz 100%；AP 2.4 GHz HT20 / 5 GHz 80 MHz ✅，WPA2 与 WPA3 皆可；STA+monitor ✅；STA+AP ❌（`interface combinations are not supported`）；IBSS 回 `-95`，Mesh `iw` 未列出。仅第一轮：handshake 端到端 ✅（第二轮未抓 handshake）、WPA3 须 `sae_pwe=0` 才能让 iPhone 7 Plus 连上、Active monitor 与 P2P 回 `Operation not supported (-95)`。已知问题：5 GHz RX 可能卡死，需拔插网卡。以下「第 1～3 步」的 DKMS 流程**仅适用于 kernel < 6.14**。
+
+### 实测：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 测试平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 内建的 `rtw88_8812au`，没有安装 DKMS 或原厂驱动。
+- AWUS036ACH：即插即用 ✅；监听模式 ✅；数据包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋监听同时使用 ✅。
+- 资料来源：[ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](/alfa-network/ubuntu-x86-compatibility/) 的兼容性总表。
 
 ## 概念：最著名的 Wi-Fi 黑客芯片组
 
@@ -41,7 +47,7 @@ flowchart TD
 
 ## 前置需求
 
-- [ ] kernel ≥ 6.14（如 Ubuntu 24.04 + HWE 6.14 / GX10 6.17）：不需要以下 DKMS 前置需求
+- [ ] kernel ≥ 6.14（如 Ubuntu 24.04 + HWE 6.14 / ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17）：不需要以下 DKMS 前置需求
 - [ ] 仅 kernel < 6.14：构建工具 + 网络：`sudo apt install -y build-essential dkms git`
 - [ ] `sudo` 权限
 - [ ] AWUS036ACH
@@ -65,7 +71,7 @@ cd rtl8812au
 sudo make dkms_install
 ```
 
-**预期输出**（示例；DKMS 路径未在我们的 GX10 上测试）：
+**预期输出**（示例；DKMS 路径未在我们的测试主机上测试）：
 
 ```text
 Kernel preparation unnecessary for this kernel.  Skipping...
@@ -118,7 +124,7 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**预期输出**（GX10 实测）：
+**预期输出**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测）：
 
 ```text
 Injection is working!

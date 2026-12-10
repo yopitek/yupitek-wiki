@@ -11,8 +11,10 @@ keywords: [MT7612U driver, AWUS036ACM, mt76x2u, monitor mode Linux]
 
 > **Quick Summary**: The **MediaTek MT7612U** is the chipset inside the **AWUS036ACM** — and its `mt76x2u` driver has been **built into the Linux kernel since version 4.19**. That single fact makes the ACM the lowest-friction ALFA adapter on Linux: no installation, no DKMS, no maintenance.
 
-> **Tested platform**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia` (round 2: 2026-11-23 to 2026-12-01). The in-kernel `mt76x2u` driver bound automatically (USB ID `0e8d:7612`, firmware `mt7662.bin` + `mt7662_rom_patch.bin`); no DKMS and no installation were needed. Monitor and injection passed on 2.4 GHz (73 %) and 5 GHz (90 %); the 5 GHz 80 MHz AP passed with WPA2 and WPA3, and on 2.4 GHz only the WPA3 AP connected (the phone did not connect to the WPA2 AP).
+> **Tested platform**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia` (round 2: 2026-11-23 to 2026-12-01). The in-kernel `mt76x2u` driver bound automatically (USB ID `0e8d:7612`, firmware `mt7662.bin` + `mt7662_rom_patch.bin`); no DKMS and no installation were needed. Monitor and injection passed on 2.4 GHz (73 %) and 5 GHz (90 %); the 5 GHz 80 MHz AP passed with WPA2 and WPA3, and on 2.4 GHz only the WPA3 AP connected (the phone did not connect to the WPA2 AP).
 > **Known quirk**: if the adapter was connected to Wi-Fi first, a later switch to monitor mode only received the last-used channel; unplug and replug before switching to monitor.
+
+> **Tested platform (x86)**: x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 (Ubuntu HWE), December 2026; in-kernel `mt76x2u`, no DKMS or vendor driver installed. AWUS036ACM: plug and play ✅; monitor mode ✅; packet injection 2.4 GHz ✅ / 5 GHz ✅; AP WPA2 ✅ / WPA3 ✅; STA + monitor at the same time ✅. Source: the compatibility table on [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](/alfa-network/ubuntu-x86-compatibility/).
 
 ## Concept: what "in-kernel" means for MT7612U
 
@@ -48,7 +50,7 @@ lsusb | grep 0e8d:7612
 sudo dmesg | grep -E 'mt76x2u|usb .*: (Product|Manufacturer)' | tail -8
 ```
 
-**Expected output** (measured on the GX10; the bus/device numbers and the `wlx` MAC differ on your machine):
+**Expected output** (measured on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; the bus/device numbers and the `wlx` MAC differ on your machine):
 
 ```text
 Bus 003 Device 003: ID 0e8d:7612 MediaTek Inc. MT7612U 802.11a/b/g/n/ac Wireless Adapter
@@ -70,7 +72,7 @@ The `mt76x2u` lines mean the driver claimed your adapter. (If `lsusb` sees the d
 iw dev
 ```
 
-**Expected output** (example; on the GX10 the interface is named `wlx` + MAC):
+**Expected output** (example; on the test machine the interface is named `wlx` + MAC):
 
 ```text
 phy#0
@@ -99,7 +101,7 @@ sudo ip link set wlan0 up
 iw dev
 ```
 
-> On a GX10 or any desktop where NetworkManager provides your network, **do not run `airmon-ng check kill`** (it stops NetworkManager). Use `iw` as shown, and operate only on the adapter's `wlx...` interface.
+> On the test machine or any desktop where NetworkManager provides your network, **do not run `airmon-ng check kill`** (it stops NetworkManager). Use `iw` as shown, and operate only on the adapter's `wlx...` interface.
 
 **Expected output**: the interface line now reads `type monitor`. Alternatively use the Aircrack-ng helper:
 
@@ -107,7 +109,7 @@ iw dev
 sudo airmon-ng start wlan0
 ```
 
-**Expected output** (example only — `airmon-ng` was deliberately not used in our GX10 test, we used `iw`):
+**Expected output** (example only — `airmon-ng` was deliberately not used in our ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 test, we used `iw`):
 
 ```text
 PHY	Interface	Driver		Chipset
@@ -121,7 +123,7 @@ Injection self-test (broadcast — safe on any channel):
 sudo aireplay-ng --test wlan0mon
 ```
 
-**Expected output**: `Injection is working!` (measured on the GX10 in round 2: 73 % on 2.4 GHz, 90 % on 5 GHz; the exact percentage depends on the channel and distance)
+**Expected output**: `Injection is working!` (measured on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 in round 2: 73 % on 2.4 GHz, 90 % on 5 GHz; the exact percentage depends on the channel and distance)
 
 ## Step 5: Turn it back off
 

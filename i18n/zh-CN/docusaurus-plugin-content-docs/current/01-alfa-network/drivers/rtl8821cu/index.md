@@ -2,14 +2,14 @@
 id: alfa-driver-rtl8821cu
 title: RTL8821CU 驱动指南（AWUS036EACS）
 sidebar_position: 7
-description: "RTL8821CU 芯片组深度解析——AWUS036EACS 在 kernel ≥ 6.2 由内核内置 rtw88_8821cu 驱动，GX10 实测监听、注入、AP 与蓝牙可用；旧内核的社区驱动与注意事项。"
+description: "RTL8821CU 芯片组深度解析——AWUS036EACS 在 kernel ≥ 6.2 由内核内置 rtw88_8821cu 驱动，ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测监听、注入、AP 与蓝牙可用；旧内核的社区驱动与注意事项。"
 tags: [alfa, 驱动程序, rtl8821cu, 蓝牙, rtw88]
 keywords: [RTL8821CU 驱动, AWUS036EACS, rtw88_8821cu, rtl8821cu Linux, AC600 网卡适配器]
 ---
 
 # RTL8821CU 驱动指南（AWUS036EACS）
 
-> **一句话定位（One-liner）**：**Realtek RTL8821CU** 是纳米 **AWUS036EACS** 内部的 WiFi 5 + 蓝牙 4.2 组合芯片组。**kernel ≥ 6.2 起，内核内置 `rtw88_8821cu` 驱动**，插上即用；在 ASUS GX10（Ubuntu 24.04、kernel 6.17.0-1014-nvidia，第二轮：2026-11-23 至 2026-12-01）上实测监听模式、两频注入、AP、WPA3 与蓝牙都可用。只有旧内核（< 6.2）才需要社区驱动。
+> **一句话定位（One-liner）**：**Realtek RTL8821CU** 是纳米 **AWUS036EACS** 内部的 WiFi 5 + 蓝牙 4.2 组合芯片组。**kernel ≥ 6.2 起，内核内置 `rtw88_8821cu` 驱动**，插上即用；在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17（第二轮：2026-11-23 至 2026-12-01）上实测监听模式、两频注入、AP、WPA3 与蓝牙都可用。只有旧内核（< 6.2）才需要社区驱动。
 
 ## 内核内置驱动（kernel ≥ 6.2）
 
@@ -44,6 +44,12 @@ iw dev
 - 旧资料中「Linux 没有可靠驱动、监听模式不可用」的说法对 kernel ≥ 6.2 的内置驱动**已不适用**。
 - 6 GHz：本卡不具备，不适用。
 
+### 实测：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 测试平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 内建的 `rtw88_8821cu`，没有安装 DKMS 或原厂驱动。
+- AWUS036EACS：即插即用 ✅；监听模式 ✅；数据包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋监听同时使用 ✅。
+- 资料来源：[ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](/alfa-network/ubuntu-x86-compatibility/) 的兼容性总表。
+
 ## 概念：旧内核上的社区驱动
 
 RTL8821CU 是 AC600 等级（150 + 433 Mbps）芯片，带集成 2 dBi 天线，没有外置 RP-SMA 接口。在 kernel < 6.2 上，内核**没有 RTL8821CU 的 USB 驱动**，只能靠社区驱动，其状况不稳定：
@@ -65,7 +71,7 @@ flowchart TD
 
 ## 前置需求
 
-- [ ] kernel ≥ 6.2（如 Ubuntu 24.04 + GA 6.8 / HWE 6.14 / GX10 6.17）：不需要额外前置需求，直接插上
+- [ ] kernel ≥ 6.2（如 Ubuntu 24.04 + GA 6.8 / HWE 6.14 / ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17）：不需要额外前置需求，直接插上
 - [ ] 仅 kernel < 6.2 且选择社区驱动：`sudo apt install -y build-essential dkms git`；内核 **≤ 5.x** 构建成功率最高
 
 ## 第 1 步（仅适用 kernel < 6.2）：尝试社区驱动

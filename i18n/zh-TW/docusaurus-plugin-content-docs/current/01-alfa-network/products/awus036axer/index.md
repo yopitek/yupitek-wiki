@@ -2,14 +2,14 @@
 id: alfa-product-awus036axer
 title: ALFA AWUS036AXER——Wi-Fi 6 Nano（內建天線）
 sidebar_position: 11
-description: ALFA AWUS036AXER——10.5 g 的 Wi-Fi 6 nano 無線網路卡，內建天線，RTL8832BU AX1800、WPA3 與 USB 3.2。kernel ≥ 6.17 內建 rtw89_8852bu 驅動程式，已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測。
+description: ALFA AWUS036AXER——10.5 g 的 Wi-Fi 6 nano 無線網路卡，內建天線，RTL8832BU AX1800、WPA3 與 USB 3.2。kernel ≥ 6.17 內建 rtw89_8852bu 驅動程式，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測。
 tags: [alfa, 無線網路卡, rtl8832bu, wifi-6, nano, 內建天線]
 keywords: [AWUS036AXER, rtw89_8852bu, RTL8832BU nano, 10.5g 無線網路卡, 內建天線 Wi-Fi 6]
 ---
 
 # ALFA AWUS036AXER——Wi-Fi 6 Nano（內建天線）
 
-> **一句話定位（Quick Summary）**：**AWUS036AXER** 是 ALFA 的 **10.5 g nano** 機種——與大型 AWUS036AX 採用相同的 **RTL8832BU AX1800** Wi-Fi 6 引擎，但配備**內建天線**與 USB 3.2，插入後幾乎與連接埠齊平、毫不顯眼。在 **kernel 6.17 或更新版本**使用內建的 `rtw89_8852bu` 驅動程式（不需 DKMS）。已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測（第二輪）：2.4 與 5 GHz 監聽、兩個頻段注入皆 100%、2.4 GHz 與 5 GHz 80 MHz 的 WPA2 與 WPA3 AP，以及 2.4 GHz 的 Wi-Fi 6（HE）用戶端連線（5 GHz HE 用戶端未驗證）。監聽接收極強（60 秒跳頻掃描找到 63 個 AP + 12 個用戶端）與端到端 handshake 擷取為第一輪結果。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036AXER** 是 ALFA 的 **10.5 g nano** 機種——與大型 AWUS036AX 採用相同的 **RTL8832BU AX1800** Wi-Fi 6 引擎，但配備**內建天線**與 USB 3.2，插入後幾乎與連接埠齊平、毫不顯眼。在 **kernel 6.17 或更新版本**使用內建的 `rtw89_8852bu` 驅動程式（不需 DKMS）。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測（第二輪）：2.4 與 5 GHz 監聽、兩個頻段注入皆 100%、2.4 GHz 與 5 GHz 80 MHz 的 WPA2 與 WPA3 AP，以及 2.4 GHz 的 Wi-Fi 6（HE）用戶端連線（5 GHz HE 用戶端未驗證）。監聽接收極強（60 秒跳頻掃描找到 63 個 AP + 12 個用戶端）與端到端 handshake 擷取為第一輪結果。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -24,12 +24,12 @@ keywords: [AWUS036AXER, rtw89_8852bu, RTL8832BU nano, 10.5g 無線網路卡, 內
 | 安全性 | WPA3 |
 | MIMO | 2×2 |
 | Linux 驅動程式 | `rtw89_8852bu`——**kernel ≥ 6.17 內建**；較舊的 kernel（< 6.17）：社群 `rtl8852bu` DKMS |
-| 監聽模式 | ✅ 2.4 + 5 GHz（GX10 實測） |
-| 封包注入 | ✅ 2.4 GHz 100%、5 GHz 100%（GX10 實測） |
+| 監聽模式 | ✅ 2.4 + 5 GHz（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
+| 封包注入 | ✅ 2.4 GHz 100%、5 GHz 100%（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
 
-## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
+## 實測：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17
 
-**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
+**測試環境**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
 
 | 項目 | 結果 |
 |---|---|
@@ -68,7 +68,7 @@ iw dev
 
 若 `lsusb` 顯示 `0bda:1a2b`（光碟模式），請執行 `sudo usb_modeswitch -v 0bda -p 1a2b -K`。
 
-完整測試報告：[AWUS036AXER 於 ASUS GX10 / Ubuntu 的實測報告](https://yupitek.com/zh-tw/blog/awus036axer-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036AXER 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036axer-asus-gx10-ubuntu-test-report/)。
 
 **備註**：
 - 我們這一張卡上沒有出現藍牙介面。
@@ -138,13 +138,13 @@ sudo aireplay-ng --test $IF
 
 | 平臺 | 支援 | 注意事項 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 已實測 | 內建於核心，不需 DKMS |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 已實測 | 內建於核心，不需 DKMS |
 | Linux kernel ≥ 6.17 | ✅ | 內建 `rtw89_8852bu` |
 | Linux kernel < 6.17 | 🔧 | 社群 DKMS 驅動程式 |
 | Kali Linux | ✅（我們未實機測試） | kernel ≥ 6.17 時內建於核心 |
 | NetHunter / Android | ⚠️ | 未測試；屬 Realtek 晶片、內建天線，優先度低 |
 | Windows | 我們未測試 | ALFA 官方驅動程式 |
-| Raspberry Pi / Jetson | 我們未測試 | kernel ≥ 6.17 時內建於核心；僅在 GX10 上實測 |
+| Raspberry Pi / Jetson | 我們未測試 | kernel ≥ 6.17 時內建於核心；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測 |
 
 ## 疑難排解
 
@@ -160,5 +160,5 @@ sudo aireplay-ng --test $IF
 
 - [RTL8832BU 驅動程式頁面](/alfa-network/drivers/rtl8832bu/)
 - [AWUS036AX](/alfa-network/products/awus036ax/)——相同引擎、外接天線、注入成功率更高
-- [AWUS036AXM](/alfa-network/products/awus036axm/)——採用 MediaTek 晶片的 Wi-Fi 6E 款（監聽與注入在實測核心上未驗證；藍牙 5.2 已測試）
+- [AWUS036AXM](/alfa-network/products/awus036axm/)——採用 MediaTek 晶片的 Wi-Fi 6E 款（監聽與注入：Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證；藍牙 5.2 已測試）
 - [無線網路卡比較](/alfa-network/wifi-adapter-comparison/)

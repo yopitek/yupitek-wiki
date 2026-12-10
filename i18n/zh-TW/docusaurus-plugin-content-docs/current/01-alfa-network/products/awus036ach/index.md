@@ -2,14 +2,14 @@
 id: alfa-product-awus036ach
 title: ALFA AWUS036ACH——高功率 AC1200
 sidebar_position: 6
-description: ALFA AWUS036ACH——傳奇的高功率 RTL8812AU AC1200 雙頻 USB Wi-Fi 無線網路卡。kernel ≥ 6.14 內建 rtw88_8812au 驅動程式，已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測，雙頻注入 100%；舊 kernel 才需 DKMS。
+description: ALFA AWUS036ACH——傳奇的高功率 RTL8812AU AC1200 雙頻 USB Wi-Fi 無線網路卡。kernel ≥ 6.14 內建 rtw88_8812au 驅動程式，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測，雙頻注入 100%；舊 kernel 才需 DKMS。
 tags: [alfa, 無線網路卡, rtl8812au, ac1200, kali, 監聽模式]
 keywords: [AWUS036ACH, RTL8812AU, rtw88_8812au, 高功率無線網路卡, Kali Linux 無線網路卡]
 ---
 
 # ALFA AWUS036ACH——高功率 AC1200
 
-> **一句話定位（Quick Summary）**：**AWUS036ACH** 是 ALFA 最有名的無線網路卡——一支**高功率 RTL8812AU AC1200 雙頻** USB 3.0 dongle，配兩支 5 dBi 外接天線。在 **kernel 6.14 或更新版本**由內建的 `rtw88_8812au` 驅動程式支援：插上即可用，不需 DKMS。已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測（第二輪）：雙頻監聽與注入（100%），以及 2.4 GHz HT20、5 GHz 80 MHz 的 WPA2 與 WPA3 AP。端到端 handshake 擷取在第一輪通過。只有較舊的 kernel（< 6.14）才需要社群 DKMS 驅動程式。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036ACH** 是 ALFA 最有名的無線網路卡——一支**高功率 RTL8812AU AC1200 雙頻** USB 3.0 dongle，配兩支 5 dBi 外接天線。在 **kernel 6.14 或更新版本**由內建的 `rtw88_8812au` 驅動程式支援：插上即可用，不需 DKMS。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測（第二輪）：雙頻監聽與注入（100%），以及 2.4 GHz HT20、5 GHz 80 MHz 的 WPA2 與 WPA3 AP。端到端 handshake 擷取在第一輪通過。只有較舊的 kernel（< 6.14）才需要社群 DKMS 驅動程式。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -22,12 +22,12 @@ keywords: [AWUS036ACH, RTL8812AU, rtw88_8812au, 高功率無線網路卡, Kali L
 | 天線 | 2 × 外接 5 dBi，RP-SMA |
 | TX 功率 | 高功率（500 mW 等級） |
 | Linux 驅動程式 | `rtw88_8812au`——**kernel ≥ 6.14 內建**；較舊的 kernel（< 6.14）：社群 `rtl8812au` DKMS |
-| 監聽模式 | ✅ 2.4 + 5 GHz（GX10 實測） |
-| 封包注入 | ✅ 2.4 與 5 GHz 皆 100%（GX10 實測） |
+| 監聽模式 | ✅ 2.4 + 5 GHz（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
+| 封包注入 | ✅ 2.4 與 5 GHz 皆 100%（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
 
-## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
+## 實測：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17
 
-**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
+**測試環境**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
 
 | 項目 | 結果 |
 |---|---|
@@ -63,10 +63,10 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整測試報告：[AWUS036ACH 於 ASUS GX10 / Ubuntu 的實測報告](https://yupitek.com/zh-tw/blog/awus036ach-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036ACH 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036ach-asus-gx10-ubuntu-test-report/)。
 
 **備註**：
-- 請直接插在 USB 3.0 連接埠（`lsusb -t` 顯示 `5000M`），不要接 USB 2.0 hub。第二輪以 USB-C 接頭直插 GX10，實測為 `5000M`。
+- 請直接插在 USB 3.0 連接埠（`lsusb -t` 顯示 `5000M`），不要接 USB 2.0 hub。第二輪以 USB-C 接頭直插 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17，實測為 `5000M`。
 - `hcxdumptool` 在網卡剛重新插上時可以被動擷取；同一次插入跑過多輪監聽／AP 測試後可能停止擷取——拔下再插回即可恢復。
 - `bettercap` 需要先手動把介面切到監聽模式（否則會出現 `Cannot set rfmon`）。
 - 反覆切換模式或法規網域後，5 GHz RX 可能卡死（收到 0 個封包，只有重新插拔才能恢復）。請在剛插上卡之後立刻做 5 GHz 測試。
@@ -82,7 +82,7 @@ AWUS036ACH 是替 ALFA 打下「駭客無線網路卡」名聲的那一支。它
 
 ## 安裝與驅動程式
 
-**Kernel 6.14 或更新版本（例如 Ubuntu 24.04 + HWE 6.14 / GX10 的 6.17）**：不需要安裝任何東西。內建的 `rtw88_8812au` 會自動綁定——請用上方實測區塊的指令驗證，或參考 [RTL8812AU 驅動程式頁面](/alfa-network/drivers/rtl8812au/)。
+**Kernel 6.14 或更新版本（例如 Ubuntu 24.04 + HWE 6.14 / ARM64 測試平台的 kernel 6.17）**：不需要安裝任何東西。內建的 `rtw88_8812au` 會自動綁定——請用上方實測區塊的指令驗證，或參考 [RTL8812AU 驅動程式頁面](/alfa-network/drivers/rtl8812au/)。
 
 ### 較舊的 kernel（僅限 < 6.14）：DKMS
 
@@ -95,7 +95,7 @@ cd rtl8812au && sudo make dkms_install
 sudo modprobe 8812au
 ```
 
-**預期輸出**：`DKMS: install completed.`，然後 `iw dev` 中出現介面。（這條舊 kernel 路徑未在 GX10 上執行過。）
+**預期輸出**：`DKMS: install completed.`，然後 `iw dev` 中出現介面。（這條舊 kernel 路徑未在測試主機上執行過。）
 
 ```mermaid
 flowchart TD
@@ -110,7 +110,7 @@ flowchart TD
 
 ### 監聽模式 + 注入
 
-在 GX10／桌機上不要執行 `airmon-ng check kill`（會關閉 NetworkManager），請改用 `iw`：
+在桌機上不要執行 `airmon-ng check kill`（會關閉 NetworkManager），請改用 `iw`：
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -132,7 +132,7 @@ RP-SMA 連接埠可接任何 [ALFA 天線](/alfa-network/products/apa-m25/)—�
 
 | 平臺 | 支援 | 注意事項 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 已實測 | 內建 `rtw88_8812au`，不需 DKMS |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 已實測 | 內建 `rtw88_8812au`，不需 DKMS |
 | Linux kernel ≥ 6.14 | ✅ | 內建於核心 |
 | Linux kernel < 6.14（較舊的 Ubuntu/Kali） | 🔧 | 需要社群 DKMS 驅動程式 |
 | Kali Linux | ✅（我們未實機測試） | kernel ≥ 6.14 時內建於核心 |

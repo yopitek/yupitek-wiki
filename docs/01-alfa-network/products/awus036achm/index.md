@@ -2,14 +2,14 @@
 id: alfa-product-awus036achm
 title: ALFA AWUS036ACHM — Budget Dual-Band AC600
 sidebar_position: 7
-description: ALFA AWUS036ACHM — budget MT7610U AC600 dual-band adapter with in-kernel driver (mt76x0u) and working monitor mode and injection. Tested on ASUS GX10 / Ubuntu 24.04 ARM64. Great budget Kali starter.
+description: ALFA AWUS036ACHM — budget MT7610U AC600 dual-band adapter with in-kernel driver (mt76x0u) and working monitor mode and injection. Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17. Great budget Kali starter.
 tags: [alfa, adapter, mt7610u, ac433, budget]
 keywords: [AWUS036ACHM, MT7610U, budget adapter, AC600 Kali]
 ---
 
 # ALFA AWUS036ACHM — Budget Dual-Band AC600
 
-> **Quick Summary**: The **AWUS036ACHM** is the budget dual-band ALFA — a **MT7610U AC600** adapter with one detachable 5 dBi dual-band antenna and, crucially, an **in-kernel driver** (`mt76x0u` since Linux 4.19). Verified on ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17, round 2): monitor and injection on 2.4 and 5 GHz (100 % on both), a 2.4 GHz HT20 and 5 GHz 80 MHz AP with WPA2 and WPA3. An end-to-end WPA handshake capture on our own network passed in round 1. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036ACHM** is the budget dual-band ALFA — a **MT7610U AC600** adapter with one detachable 5 dBi dual-band antenna and, crucially, an **in-kernel driver** (`mt76x0u` since Linux 4.19). Verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (round 2): monitor and injection on 2.4 and 5 GHz (100 % on both), a 2.4 GHz HT20 and 5 GHz 80 MHz AP with WPA2 and WPA3. An end-to-end WPA handshake capture on our own network passed in round 1. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -21,12 +21,12 @@ keywords: [AWUS036ACHM, MT7610U, budget adapter, AC600 Kali]
 | Bands | 2.4 + 5 GHz |
 | Antenna | 1 × detachable 5 dBi dual-band dipole, RP-SMA |
 | Linux driver | `mt76x0u` — **in-kernel since 4.19** |
-| Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 100 % (tested on GX10) |
+| Monitor mode | ✅ 2.4 + 5 GHz (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
+| Packet injection | ✅ 2.4 GHz 100 %, 5 GHz 100 % (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
+**Test environment**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -61,7 +61,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036ACHM on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036achm-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036ACHM on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036achm-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
 - Single-antenna 1×1 card (AC600 class). We did not benchmark it against the ACM; the STA+AP VIF test downloaded at 198 Mbit/s over a 5 GHz link (round 1).
@@ -111,7 +111,7 @@ flowchart LR
 
 ### Monitor mode (no install needed)
 
-Do not run `airmon-ng check kill` on a desktop/GX10 (it stops NetworkManager); use `iw`:
+Do not run `airmon-ng check kill` on a desktop (it stops NetworkManager); use `iw`:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -133,12 +133,12 @@ The RP-SMA ports accept [ALFA antennas](/alfa-network/products/apa-m25/) if you 
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested | In-kernel `mt76x0u` |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested | In-kernel `mt76x0u` |
 | Kali Linux | ✅ In-kernel (not tested on real hardware by us) | |
 | Ubuntu (other versions) | ✅ | In-kernel since 4.19 |
 | NetHunter / Android | ✅ In-kernel (not tested on real hardware by us) | |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel driver; only the GX10 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel driver; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 were tested |
 
 ## Troubleshooting
 

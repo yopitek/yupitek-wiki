@@ -9,11 +9,11 @@ keywords: [RTL8832BU 驅動程式, RTL8852BU, rtw89_8852bu, AWUS036AX, Linux Wi-
 
 # RTL8832BU 驅動程式指南（AWUS036AX / AWUS036AXER）
 
-> **一句話摘要**：**Realtek RTL8832BU** 是 **AWUS036AX** 及其 nano 版兄弟機種 **AWUS036AXER** 內部的 Wi-Fi 6（802.11ax）晶片。在 **kernel ≥ 6.17** 由核心內建的 **`rtw89_8852bu`** 驅動程式支援，插上即可用；ASUS GX10 / Ubuntu 24.04 實測 **monitor 2.4G / 5G 皆可用、封包注入可用**（第二輪 AX 與 AXER 的 2.4G／5G 注入皆為 100%）。只有 **kernel < 6.17** 的舊系統才需要社群 `rtl8852bu` DKMS 驅動程式。
+> **一句話摘要**：**Realtek RTL8832BU** 是 **AWUS036AX** 及其 nano 版兄弟機種 **AWUS036AXER** 內部的 Wi-Fi 6（802.11ax）晶片。在 **kernel ≥ 6.17** 由核心內建的 **`rtw89_8852bu`** 驅動程式支援，插上即可用；ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測 **monitor 2.4G / 5G 皆可用、封包注入可用**（第二輪 AX 與 AXER 的 2.4G／5G 注入皆為 100%）。只有 **kernel < 6.17** 的舊系統才需要社群 `rtl8852bu` DKMS 驅動程式。
 
 ## kernel ≥ 6.17：內建驅動程式（免安裝）
 
-測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。
+測試平台：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。
 
 | 項目 | AWUS036AX | AWUS036AXER |
 |---|---|---|
@@ -39,6 +39,13 @@ iw dev
 ```
 
 `lsusb` 的描述字串在 AWUS036AX 為 `802.11ax WLAN Adapter`，在 AWUS036AXER 為 `802.11ac WLAN Adapter`，ID 相同。若 `lsusb` 顯示 `0bda:1a2b`（光碟模式），執行 `sudo usb_modeswitch -v 0bda -p 1a2b -K` 切換為 WLAN。
+
+### 實測：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 測試平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 內建的 `rtw89_8852bu`，沒有安裝 DKMS 或原廠驅動。
+- AWUS036AX：隨插即用 ✅；監聽模式 ✅；封包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋監聽同時使用 ✅。
+- AWUS036AXER：隨插即用 ✅；監聽模式 ✅；封包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋監聽同時使用 ✅。
+- 資料來源：[ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](/alfa-network/ubuntu-x86-compatibility/) 的相容性總表。
 
 ## 概念：Wi-Fi 6，Realtek 風格
 

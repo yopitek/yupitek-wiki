@@ -12,7 +12,7 @@ keywords: [OpenWrt, GL.iNet, AWUS036AXML, AWUS036ACM, kmod-mt7921u, mt76, active
 
 > **一句话定位**：OpenWrt 路由器（包括 GL.iNet 系列、x86 软路由等）可以通过 USB 外接 ALFA 无线网卡，多出一组独立的无线频段，拿来当第二组无线中继、广播热点，或是无线安全监听节点。这篇文章教你怎么装、也老实告诉你目前有哪些已知的限制。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**OpenWrt 路由器（含 GL.iNet）尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。在 GX10／kernel 6.17 的实测中，AWUS036AXML／AXM 的监听模式与数据包注入未验证；因此请以一般连接与 AP 用途为准。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上进行，**OpenWrt 路由器（含 GL.iNet）尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。AWUS036AXML／AXM 的监听模式与数据包注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 
@@ -116,7 +116,7 @@ wifi config
 - **状态**：该 Issue 在上游已标示为关闭；实际行为可能随内核版本而异，请至 Issue 页面确认最新情况。
 - **实务建议**：
   - 如果你只需要**单纯撷取数据包**（被动监听，例如用 Kismet 或 tcpdump），请使用一般监听模式。
-  - Issue 中指出主动监听在 `mt76x0u` 与 `mt76x2u` 上可运作；需要主动监听时，可以改试 **AWUS036ACM**（`mt76x2u`）或 **AWUS036ACHM**（`mt76x0u`）；在 GX10 的实测中，ACM 的主动监听可设置但 ACK 未验证，ACHM 仅部分可用，两者都尚未在 OpenWrt 上实测。
+  - Issue 中指出主动监听在 `mt76x0u` 与 `mt76x2u` 上可运作；需要主动监听时，可以改试 **AWUS036ACM**（`mt76x2u`）或 **AWUS036ACHM**（`mt76x0u`）；在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测中，ACM 的主动监听可设置但 ACK 未验证，ACHM 仅部分可用，两者都尚未在 OpenWrt 上实测。
 
 ### 限制 2：6GHz 频段的支援情形
 

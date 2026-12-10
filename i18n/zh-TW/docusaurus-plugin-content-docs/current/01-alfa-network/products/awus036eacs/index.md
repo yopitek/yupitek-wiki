@@ -2,14 +2,14 @@
 id: alfa-product-awus036eacs
 title: ALFA AWUS036EACS——Nano WiFi + 藍牙組合
 sidebar_position: 14
-description: ALFA AWUS036EACS——小巧 RTL8821CU AC600 + 藍牙 4.2 組合無線網路卡。kernel ≥ 6.2 內建 rtw88_8821cu 驅動程式，已在 ASUS GX10 / Ubuntu 24.04 ARM64 實測，雙頻注入皆 100%，藍牙可用。
+description: ALFA AWUS036EACS——小巧 RTL8821CU AC600 + 藍牙 4.2 組合無線網路卡。kernel ≥ 6.2 內建 rtw88_8821cu 驅動程式，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測，雙頻注入皆 100%，藍牙可用。
 tags: [alfa, 無線網路卡, rtl8821cu, 藍牙, rtw88]
 keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 藍牙無線網路卡, nano Wi-Fi 無線網路卡]
 ---
 
 # ALFA AWUS036EACS——Nano WiFi + 藍牙組合
 
-> **一句話定位（Quick Summary）**：**AWUS036EACS** 是 ALFA 的 **nano WiFi + 藍牙組合**——一支 **RTL8821CU AC600** 雙頻 dongle，整合 **BT 4.2**。在 **kernel 6.2 或更新版本**由內建的 `rtw88_8821cu` 驅動程式支援；在我們的 ASUS GX10 / Ubuntu 24.04 ARM64 測試中，監聽模式、雙頻 100% 的封包注入、2.4 GHz HT20 與 5 GHz 80 MHz 的 WPA2 與 WPA3 AP，以及藍牙 4.2 皆可用（第二輪）；端到端 handshake 擷取在第一輪通過。Windows 上隨插即用是原廠的說法，我們未測試。僅限在自有或已授權的網路使用。
+> **一句話定位（Quick Summary）**：**AWUS036EACS** 是 ALFA 的 **nano WiFi + 藍牙組合**——一支 **RTL8821CU AC600** 雙頻 dongle，整合 **BT 4.2**。在 **kernel 6.2 或更新版本**由內建的 `rtw88_8821cu` 驅動程式支援；在我們的 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 測試中，監聽模式、雙頻 100% 的封包注入、2.4 GHz HT20 與 5 GHz 80 MHz 的 WPA2 與 WPA3 AP，以及藍牙 4.2 皆可用（第二輪）；端到端 handshake 擷取在第一輪通過。Windows 上隨插即用是原廠的說法，我們未測試。僅限在自有或已授權的網路使用。
 
 ## 規格總覽 (Spec overview)
 
@@ -23,12 +23,12 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 藍牙無線網路卡, na
 | 天線 | 內建 2 dBi（無外接 RP-SMA） |
 | 安全性 | 依原廠規格為 WEP / WPA / WPA2 / WPA3-SAE（Linux 上實測 WPA2 與 WPA3-SAE 的 AP；WEP/WPA 未測試） |
 | Linux 驅動程式 | `rtw88_8821cu`——**kernel ≥ 6.2 內建**（見 [RTL8821CU 驅動程式頁面](/alfa-network/drivers/rtl8821cu/)） |
-| 監聽模式 | ✅ 2.4 + 5 GHz（GX10 實測） |
-| 封包注入 | ✅ 2.4 與 5 GHz 皆 100%（GX10 實測） |
+| 監聽模式 | ✅ 2.4 + 5 GHz（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
+| 封包注入 | ✅ 2.4 與 5 GHz 皆 100%（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測） |
 
-## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
+## 實測：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17
 
-**測試環境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
+**測試環境**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel `6.17.0-1014-nvidia`。第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。標示（第一輪）的項目來自探索性的第一輪（2026-11-16 至 2026-11-20），第二輪沒有重跑。
 
 | 項目 | 結果 |
 |---|---|
@@ -65,7 +65,7 @@ iw dev
 bluetoothctl list
 ```
 
-完整測試報告：[AWUS036EACS 於 ASUS GX10 / Ubuntu 的實測報告](https://yupitek.com/zh-tw/blog/awus036eacs-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036EACS 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036eacs-asus-gx10-ubuntu-test-report/)。
 
 **備註**：
 - 複合裝置：重新插拔後，WiFi 功能的 probe 可能卡住，不會出現 `wlx` 介面。請換一個 USB 連接埠。
@@ -116,7 +116,7 @@ flowchart TD
 
 | 平臺 | 支援 | 注意事項 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 已實測 | 內建於核心，WiFi + 藍牙 |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 已實測 | 內建於核心，WiFi + 藍牙 |
 | Linux kernel ≥ 6.2 | ✅ | 內建 `rtw88_8821cu` |
 | Linux kernel < 6.2 | 🔧 | 僅有社群驅動程式，可能不穩定 |
 | Kali Linux | ✅（我們未實機測試） | kernel ≥ 6.2 時內建於核心 |

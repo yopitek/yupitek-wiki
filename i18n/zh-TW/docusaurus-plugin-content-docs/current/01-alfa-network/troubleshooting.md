@@ -141,7 +141,7 @@ sudo iw dev wlan0mon info   # confirm it really is type monitor
 
 ### 根本原因
 - 你在一個沒有 AP 使用的頻道上（注入需要 AP beacon 來回覆），或 RF 環境是空的（隔離的實驗室）。
-- **AWUS036AXM / AXML（`mt7921u`）**：在 GX10 / kernel 6.17 上，監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始，監聽與注入在該處未驗證，這不是設定問題；在 ARM 平台上請改用已驗證注入的 ACM / ACHM / ACH / ACS / EACS / AX / AXER 等型號做注入。在 Ubuntu 24.04 x86（kernel 7.0）上，AXM / AXML 的監聽與注入都實測通過（2.4／5 GHz 注入皆 30/30，見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)）。
+- **AWUS036AXM / AXML（`mt7921u`）**：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始，監聽與注入在該處未驗證，這不是設定問題；在 ARM 平台上請改用已驗證注入的 ACM / ACHM / ACH / ACS / EACS / AX / AXER 等型號做注入。在 Ubuntu 24.04 x86（kernel 7.0）上，AXM / AXML 的監聽與注入都實測通過（2.4／5 GHz 注入皆 30/30，見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)）。
 - **5 GHz 注入**：需先 `sudo iw reg set US` 解鎖 TX，測完還原（例如 `sudo iw reg set TW`）。
 - 僅適用舊 kernel 的 Realtek DKMS 驅動程式：驅動程式建置時可能沒有正確的監聽/注入支援。
 
@@ -151,9 +151,9 @@ sudo iw dev wlan0mon info   # confirm it really is type monitor
 3. 在無 RF 的區域，用手機熱點在同一個頻道上建立你自己的 AP。
 ---
 
-## 問題 4b：GX10 / Ubuntu ARM64 平台共通注意事項
+## 問題 4b：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 平台共通注意事項
 
-以下為 ASUS GX10（Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia）實測得到的平台注意事項：
+以下為 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測得到的平台注意事項：
 
 1. **不要執行 `airmon-ng check kill`**：會關閉 NetworkManager 使主機斷網；改用 `sudo nmcli dev set <介面> managed no` 並只操作 `wlx*` 介面。
 2. **RX stall**：反覆切換 monitor / AP 後掃不到東西 → **拔插網路卡**復原（USB 重新列舉）。

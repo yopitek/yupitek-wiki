@@ -2,22 +2,22 @@
 id: alfa-driver-rtl8812au
 title: RTL8812AU Driver Guide (AWUS036ACH)
 sidebar_position: 4
-description: RTL8812AU chipset deep-dive — the classic high-power AWUS036ACH. In-kernel rtw88_8812au on kernel 6.14+ (tested on ASUS GX10 / Ubuntu 24.04), DKMS only for older kernels, monitor mode and injection with iw and aircrack-ng.
+description: RTL8812AU chipset deep-dive — the classic high-power AWUS036ACH. In-kernel rtw88_8812au on kernel 6.14+ (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17), DKMS only for older kernels, monitor mode and injection with iw and aircrack-ng.
 tags: [alfa, drivers, rtl8812au, rtw88, dkms, monitor-mode, aircrack-ng]
 keywords: [RTL8812AU driver, AWUS036ACH, rtw88_8812au, rtl8812au-dkms, airmon-ng, packet injection]
 ---
 
 # RTL8812AU Driver Guide (AWUS036ACH)
 
-> **Quick Summary**: The **Realtek RTL8812AU** is the legendary 2×2 dual-band chipset inside the **AWUS036ACH**. On **kernel 6.14 or newer** it is supported by the **in-kernel `rtw88_8812au` driver** — plug it in and it works, no DKMS. We verified this on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia). Only on **older kernels (< 6.14)** do you need to build the community `rtl8812au` driver with DKMS.
+> **Quick Summary**: The **Realtek RTL8812AU** is the 2×2 dual-band chipset inside the **AWUS036ACH**. On **kernel 6.14 or newer** it uses the **in-kernel `rtw88_8812au` driver**, no DKMS; this was tested on x86 (kernel 7.0) and ARM64 (kernel 6.17). Only on **older kernels (< 6.14)** do you need to build the community `rtl8812au` driver with DKMS.
 
 ## Concept: the most famous Wi-Fi hacking chipset
 
 The RTL8812AU drives the AC1200 AWUS036ACH with a high-power (500 mW) radio and two external antennas. Its fame comes from the **aircrack-ng community**: years of pentest work hardened an out-of-tree driver for **monitor mode** and **packet injection**. Those capabilities are now available in the mainline `rtw88_8812au` driver (kernel ≥ 6.14), and the old out-of-tree repositories now point to it.
 
-### Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+### Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-- Platform: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, round 2: 2026-11-23 to 2026-12-01.
+- Platform: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`, round 2: 2026-11-23 to 2026-12-01.
 - USB ID `0bda:8812`, driver `rtw88_8812au` (in-kernel), firmware `rtw88/rtw8812a_fw.bin`. Connected at USB 3.0 (`5000M`).
 - Results: monitor 2.4/5 GHz ✅, injection 100 % on both bands ✅, AP 2.4 GHz HT20 / 5 GHz 80 MHz ✅ with WPA2 and WPA3, STA + monitor ✅, STA + AP ❌ (`interface combinations are not supported`). IBSS returns `-95` and mesh is not listed by `iw`. Round 1 only: end-to-end handshake capture ✅ (round 2 did not capture handshakes), WPA3 needed `sae_pwe=0` for an iPhone 7 Plus, active monitor and P2P return `Operation not supported (-95)`.
 - Known issue: 5 GHz RX can stall after repeated mode / regdomain changes (0 packets); only a replug recovers it. Test 5 GHz right after plugging in.
@@ -32,9 +32,15 @@ flowchart TD
     E --> F["aireplay-ng --test: injection 30/30"]
 ```
 
+### Tested on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0
+
+- Platform: x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 (Ubuntu HWE), December 2026; in-kernel `rtw88_8812au`, no DKMS or vendor driver installed.
+- AWUS036ACH: plug and play ✅; monitor mode ✅; packet injection 2.4 GHz ✅ / 5 GHz ✅; AP WPA2 ✅ / WPA3 ✅; STA + monitor at the same time ✅.
+- Source: the compatibility table on [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](/alfa-network/ubuntu-x86-compatibility/).
+
 ## Prerequisites
 
-- [ ] Linux **kernel 6.14 or newer** (`uname -r`; e.g. Ubuntu 24.04 + HWE 6.14 / GX10 6.17 — tested). Nothing else needed.
+- [ ] Linux **kernel 6.14 or newer** (`uname -r`; e.g. Ubuntu 24.04 + HWE 6.14 / ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 — tested). Nothing else needed.
 - [ ] Older kernel (< 6.14) only: build tools and internet — `sudo apt install -y build-essential dkms git`
 - [ ] `sudo` access
 - [ ] AWUS036ACH
@@ -49,7 +55,7 @@ sudo dmesg | grep -iE 'rtw88_8812au|8812' | tail -5
 iw dev
 ```
 
-**Expected output**: the `0bda:8812` device, `Driver=rtw88_8812au`, and an interface (on the GX10 named `wlx` + MAC). If so, skip the DKMS sections and go to Step 4.
+**Expected output**: the `0bda:8812` device, `Driver=rtw88_8812au`, and an interface (on the test machine named `wlx` + MAC). If so, skip the DKMS sections and go to Step 4.
 
 ## Step 2 (kernel < 6.14 only): Remove the kernel stub
 

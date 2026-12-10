@@ -3,7 +3,7 @@ slug: wifi-adapter-comparison
 id: alfa-wifi-adapter-comparison
 title: ALFA Wi-Fi 無線網路卡比較——你該買哪一款？
 sidebar_position: 2
-description: 我們銷售的每款 ALFA USB Wi-Fi 無線網路卡並排比較——晶片、Wi-Fi 等級、頻段、最高速度、監聽模式與注入實測（ASUS GX10 / Ubuntu 24.04）——加上使用情境建議。
+description: 我們銷售的每款 ALFA USB Wi-Fi 無線網路卡並排比較——晶片、Wi-Fi 等級、頻段、最高速度、監聽模式與注入實測（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17）——加上使用情境建議。
 tags: [alfa, 比較, wifi, 無線網路卡, 監聽模式]
 keywords: [ALFA 無線網路卡比較, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 無線網路卡, Kali 監聽模式]
 ---
@@ -14,7 +14,7 @@ keywords: [ALFA 無線網路卡比較, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 無線
 
 > **x86 實測**：9 款網卡在 x86 筆電＋Ubuntu 24.04（kernel 7.0）上的實測結果，見 [ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](./ubuntu-x86-compatibility.md)。
 
-實測平台：ASUS GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia，第二輪：2026-11-23 至 2026-12-01；ACS 與 AXML 列的是第一輪結果（2026-11-16 至 2026-11-20）。
+實測平台：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia，第二輪：2026-11-23 至 2026-12-01；ACS 與 AXML 列的是第一輪結果（2026-11-16 至 2026-11-20）。
 ![ALFA Wi-Fi 網路卡產品線總覽——四大使用情境](/img/wifi-adapter-comparison/wifi-adapter-comparison-lineup.svg)
 
 *💡 點擊上方圖片可開啟高解析度放大燈箱，清晰檢視完整型號與晶片規格。*
@@ -52,7 +52,7 @@ ACS（55 mm 機身）與 AXER（10.5 g、內建天線）放進揹包就消失。
 
 ### 如果你需要小巧的 WiFi + 藍芽組合 → AWUS036EACS
 
-EACS 在 kernel ≥ 6.2 由內建的 `rtw88_8821cu` 驅動程式支援（舊文件稱「Linux 不推薦」已與實測不符）：ASUS GX10 / Ubuntu 24.04 實測 monitor、注入（2.4G / 5G 皆 100%）、AP、WPA3-SAE 與藍芽皆可用。只有 kernel < 6.2 的舊系統才需要社群 DKMS 驅動程式。整合式 2 dBi 天線讓擷取距離有限；依規格表為 WiFi AC600 + BT 4.2 二合一（Windows 未實測）。
+EACS 在 kernel ≥ 6.2 由內建的 `rtw88_8821cu` 驅動程式支援（舊文件稱「Linux 不推薦」已與實測不符）：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測 monitor、注入（2.4G / 5G 皆 100%）、AP、WPA3-SAE 與藍芽皆可用。只有 kernel < 6.2 的舊系統才需要社群 DKMS 驅動程式。整合式 2 dBi 天線讓擷取距離有限；依規格表為 WiFi AC600 + BT 4.2 二合一（Windows 未實測）。
 
 ```mermaid
 flowchart TD

@@ -2,14 +2,14 @@
 id: alfa-product-awus036ax
 title: ALFA AWUS036AX——Wi-Fi 6 双频 AX1800
 sidebar_position: 10
-description: ALFA AWUS036AX——Wi-Fi 6 RTL8832BU AX1800 双频网卡适配器，支持 WPA3 与 2x2 MIMO。kernel ≥ 6.17 内置 rtw89_8852bu 驱动，已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测监听模式、数据包注入与 handshake 捕获。
+description: ALFA AWUS036AX——Wi-Fi 6 RTL8832BU AX1800 双频网卡适配器，支持 WPA3 与 2x2 MIMO。kernel ≥ 6.17 内置 rtw89_8852bu 驱动，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测监听模式、数据包注入与 handshake 捕获。
 tags: [alfa, 网卡适配器, rtl8832bu, wifi-6, wpa3, ax1800]
 keywords: [AWUS036AX, RTL8832BU, rtw89_8852bu, Wi-Fi 6 网卡适配器, WPA3, AX1800]
 ---
 
 # ALFA AWUS036AX——Wi-Fi 6 双频 AX1800
 
-> **一句话定位（Quick Summary）**：**AWUS036AX** 是 ALFA 的 Wi-Fi 6 入门款——一款 **RTL8832BU AX1800** 双频网卡适配器，支持 **WPA3**、**2×2 MIMO**，并配备两支外置天线。在 **kernel 6.17 或更新版本**使用内置的 `rtw89_8852bu` 驱动（不需 DKMS）。已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测（第二轮）：2.4 与 5 GHz 监听、两频段注入皆 100 %、2.4 GHz 与 5 GHz 80 MHz 的 WPA2 与 WPA3 热点，以及 Wi-Fi 6（HE）热点（含 WPA3 + HE）。端到端 handshake 捕获于第一轮通过。仅限在自有或已授权的网络使用。
+> **一句话定位（Quick Summary）**：**AWUS036AX** 是 ALFA 的 Wi-Fi 6 入门款——一款 **RTL8832BU AX1800** 双频网卡适配器，支持 **WPA3**、**2×2 MIMO**，并配备两支外置天线。在 **kernel 6.17 或更新版本**使用内置的 `rtw89_8852bu` 驱动（不需 DKMS）。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测（第二轮）：2.4 与 5 GHz 监听、两频段注入皆 100 %、2.4 GHz 与 5 GHz 80 MHz 的 WPA2 与 WPA3 热点，以及 Wi-Fi 6（HE）热点（含 WPA3 + HE）。端到端 handshake 捕获于第一轮通过。仅限在自有或已授权的网络使用。
 
 ## 规格总览 (Spec overview)
 
@@ -23,12 +23,12 @@ keywords: [AWUS036AX, RTL8832BU, rtw89_8852bu, Wi-Fi 6 网卡适配器, WPA3, AX
 | 安全性 | WPA3（同时支持 WPA2/WPA） |
 | MIMO | 2×2 |
 | Linux 驱动 | `rtw89_8852bu`——**kernel ≥ 6.17 内置**；较旧的 kernel（< 6.17）：社区 `rtl8852bu` DKMS |
-| 监听模式 | ✅ 2.4 + 5 GHz（GX10 实测） |
-| 数据包注入 | ✅ 2.4 GHz 100 %、5 GHz 100 %（GX10 实测） |
+| 监听模式 | ✅ 2.4 + 5 GHz（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测） |
+| 数据包注入 | ✅ 2.4 GHz 100 %、5 GHz 100 %（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测） |
 
-## 实测：ASUS GX10 / Ubuntu 24.04 ARM64
+## 实测：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17
 
-**测试环境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二轮：2026-11-23 至 2026-12-01，测试设备为 iPhone。标注（第一轮）的项目来自第一轮探索测试（2026-11-16 至 2026-11-20），第二轮未重测。
+**测试环境**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel `6.17.0-1014-nvidia`。第二轮：2026-11-23 至 2026-12-01，测试设备为 iPhone。标注（第一轮）的项目来自第一轮探索测试（2026-11-16 至 2026-11-20），第二轮未重测。
 
 | 项目 | 结果 |
 |---|---|
@@ -66,7 +66,7 @@ iw dev
 
 若 `lsusb` 显示 `0bda:1a2b`（光盘模式），请运行 `sudo usb_modeswitch -v 0bda -p 1a2b -K`。在我们的测试中，这张卡是直接以 WLAN 设备枚举的。
 
-完整测试报告：[AWUS036AX 于 ASUS GX10 / Ubuntu 的实测报告](https://yupitek.com/zh-cn/blog/awus036ax-asus-gx10-ubuntu-test-report/)。
+完整测试报告：[AWUS036AX 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036ax-asus-gx10-ubuntu-test-report/)。
 
 **备注**：
 - 我们这一张卡上没有出现蓝牙接口。
@@ -140,13 +140,13 @@ sudo aireplay-ng --test $IF
 
 | 平台 | 支持 | 注意事项 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 已实测 | 内置于内核，不需 DKMS |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 已实测 | 内置于内核，不需 DKMS |
 | Linux kernel ≥ 6.17 | ✅ | 内置 `rtw89_8852bu` |
 | Linux kernel < 6.17 | 🔧 | 社区 DKMS 驱动 |
 | Kali Linux | ✅（我们未实机测试） | kernel ≥ 6.17 时内置于内核 |
 | NetHunter / Android | ⚠️ | 未测试；属 Realtek 芯片，在手机 kernel 上可能无法编译 |
 | Windows | 我们未测试 | ALFA 官方驱动 |
-| Raspberry Pi / Jetson | 我们未测试 | kernel ≥ 6.17 时内置于内核；仅在 GX10 上实测 |
+| Raspberry Pi / Jetson | 我们未测试 | kernel ≥ 6.17 时内置于内核；仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测 |
 
 ## 疑难排解
 
@@ -162,6 +162,6 @@ sudo aireplay-ng --test $IF
 
 - [RTL8832BU 驱动页面](/alfa-network/drivers/rtl8832bu/)
 - [AWUS036AXER](/alfa-network/products/awus036axer/)——nano Wi-Fi 6 款（相同芯片）
-- [AWUS036AXM](/alfa-network/products/awus036axm/)——MediaTek Wi-Fi 6E + 蓝牙 5.2 款（在实测内核上监听与注入未验证）
+- [AWUS036AXM](/alfa-network/products/awus036axm/)——MediaTek Wi-Fi 6E + 蓝牙 5.2 款（监听与注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证）
 - [Ubuntu 设置指南](/alfa-network/linux-setup-ubuntu/) / [Kali 设置指南](/alfa-network/linux-setup-kali/)
 - [网卡适配器比较](/alfa-network/wifi-adapter-comparison/)

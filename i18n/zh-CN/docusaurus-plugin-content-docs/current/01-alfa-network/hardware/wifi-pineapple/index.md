@@ -12,7 +12,7 @@ keywords: [WiFi Pineapple, Hak5, AWUS036ACM, MT7612U, 5GHz 监听模式, PineAP,
 
 > **一句话定位**：Hak5 WiFi Pineapple Mark VII 出厂只涵盖 2.4 GHz 频段，要涵盖 5 GHz 频段（现在大部分设备都会用到）就需要外置网卡。ALFA AWUS036ACM 用的芯片跟 Hak5 原厂扩充卡完全同款，但外接两支 RP-SMA 天线，可自行换上增益更高的天线，是 Hak5 文档指定的 MT7612U 方案。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**WiFi Pineapple尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。在 GX10 的实测中（第二轮），ACM 的 2.4／5 GHz 监听可用、注入成功率 2.4 GHz 73%／5 GHz 90%，5 GHz 80 MHz 的 WPA2 与 WPA3 热点，以及 2.4 GHz 的 WPA3 热点也可用（手机未连上 2.4 GHz WPA2 热点）。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上进行，**WiFi Pineapple尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测中（第二轮），ACM 的 2.4／5 GHz 监听可用、注入成功率 2.4 GHz 73%／5 GHz 90%，5 GHz 80 MHz 的 WPA2 与 WPA3 热点，以及 2.4 GHz 的 WPA3 热点也可用（手机未连上 2.4 GHz WPA2 热点）。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 

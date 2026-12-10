@@ -2,14 +2,14 @@
 id: alfa-product-awus036acs
 title: ALFA AWUS036ACS——口袋尺寸双频 AC600
 sidebar_position: 9
-description: ALFA AWUS036ACS——55 mm 迷你 RTL8811AU AC600 双频网卡适配器，配备一支 2 dBi 外置天线。kernel ≥ 6.14 内置 rtw88_8821au 驱动，已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测。口袋型 Kali 好伙伴。
+description: ALFA AWUS036ACS——55 mm 迷你 RTL8811AU AC600 双频网卡适配器，配备一支 2 dBi 外置天线。kernel ≥ 6.14 内置 rtw88_8821au 驱动，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测。口袋型 Kali 好伙伴。
 tags: [alfa, 网卡适配器, rtl8811au, ac433, 便携式]
 keywords: [AWUS036ACS, RTL8811AU, rtw88_8821au, 口袋网卡适配器, 便携式 Kali 网卡适配器]
 ---
 
 # ALFA AWUS036ACS——口袋尺寸双频 AC600
 
-> **一句话定位（Quick Summary）**：**AWUS036ACS** 是 55 mm 的口袋型 ALFA——一款 **RTL8811AU AC600** 双频网卡适配器，配备一支可折叠的 2 dBi 天线。在 **kernel 6.14 或更新版本**使用内置的 `rtw88_8821au` 驱动（不需 DKMS）；仅第一轮在 ASUS GX10 / Ubuntu 24.04 ARM64 实测（第二轮缺货）：监听、注入（2.4 GHz 100%、5 GHz 96%）、AP、WPA3 AP（5 GHz，仅 AP 端）与端到端 handshake 捕获。只有较旧的 kernel（< 6.14）才需要 DKMS 建置。仅限在自有或已授权的网络使用。
+> **一句话定位（Quick Summary）**：**AWUS036ACS** 是 55 mm 的口袋型 ALFA——一款 **RTL8811AU AC600** 双频网卡适配器，配备一支可折叠的 2 dBi 天线。在 **kernel 6.14 或更新版本**使用内置的 `rtw88_8821au` 驱动（不需 DKMS）；仅第一轮在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测（第二轮缺货）：监听、注入（2.4 GHz 100%、5 GHz 96%）、AP、WPA3 AP（5 GHz，仅 AP 端）与端到端 handshake 捕获。只有较旧的 kernel（< 6.14）才需要 DKMS 建置。仅限在自有或已授权的网络使用。
 
 ## 规格总览 (Spec overview)
 
@@ -22,12 +22,12 @@ keywords: [AWUS036ACS, RTL8811AU, rtw88_8821au, 口袋网卡适配器, 便携式
 | 天线 | 1 × 外置 2 dBi 双频偶极天线，RP-SMA |
 | 机身 | 约 55 mm——口袋尺寸 |
 | Linux 驱动 | `rtw88_8821au`——**kernel ≥ 6.14 内置**；较旧的 kernel（< 6.14）：社区 `8821au` DKMS |
-| 监听模式 | ✅ 2.4 + 5 GHz（GX10 实测） |
-| 数据包注入 | ✅ 2.4 GHz 100%、5 GHz 96%（GX10 实测） |
+| 监听模式 | ✅ 2.4 + 5 GHz（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测） |
+| 数据包注入 | ✅ 2.4 GHz 100%、5 GHz 96%（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测） |
 
-## 实测：ASUS GX10 / Ubuntu 24.04 ARM64——仅第一轮
+## 实测：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17——仅第一轮
 
-**测试环境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。**仅第一轮**（2026-11-16 至 2026-11-20）：ACS 在第二轮（2026-11-23 至 2026-12-01）缺货，以下全部为第一轮结果，测试设备为 iPhone 7 Plus（WPA3 另用 iPhone 15 Pro）。
+**测试环境**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel `6.17.0-1014-nvidia`。**仅第一轮**（2026-11-16 至 2026-11-20）：ACS 在第二轮（2026-11-23 至 2026-12-01）缺货，以下全部为第一轮结果，测试设备为 iPhone 7 Plus（WPA3 另用 iPhone 15 Pro）。
 
 | 项目 | 结果 |
 |---|---|
@@ -62,7 +62,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整测试报告：[AWUS036ACS 于 ASUS GX10 / Ubuntu 的实测报告](https://yupitek.com/zh-cn/blog/awus036acs-asus-gx10-ubuntu-test-report/)。
+完整测试报告：[AWUS036ACS 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036acs-asus-gx10-ubuntu-test-report/)。
 
 **备注**：
 - 单空间流（1×1）：HT 最大 RX 150 Mbps，VHT 理论上约 433 Mbps。
@@ -92,7 +92,7 @@ cd 8821au-20210708 && sudo sh install-driver.sh
 sudo modprobe 8821au
 ```
 
-**预期输出**：`DKMS: install completed.`，然后 `iw dev` 中出现接口。（这条旧 kernel 路径未在 GX10 上运行过。）
+**预期输出**：`DKMS: install completed.`，然后 `iw dev` 中出现接口。（这条旧 kernel 路径未在测试主机上运行过。）
 
 ```mermaid
 flowchart TD
@@ -121,19 +121,19 @@ sudo aireplay-ng --test --ignore-negative-one $IF
 
 ### 旅行装备
 
-将可折叠天线（运送时保持装着）搭配 [Jetson](/alfa-network/hardware/jetson/) 或笔记本，组成便携式捕获／分析站（我们仅在 GX10 上实测）。把天线折好、放进口袋，就完成了。
+将可折叠天线（运送时保持装着）搭配 [Jetson](/alfa-network/hardware/jetson/) 或笔记本，组成便携式捕获／分析站（我们仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测）。把天线折好、放进口袋，就完成了。
 
 ## 兼容性
 
 | 平台 | 支持 | 注意事项 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ 已实测 | 内置于内核，不需 DKMS |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 已实测 | 内置于内核，不需 DKMS |
 | Linux kernel ≥ 6.14 | ✅ | 内置 `rtw88_8821au` |
 | Linux kernel < 6.14 | 🔧 | 需要社区 DKMS 驱动 |
 | Kali Linux | ✅（我们未实机测试） | kernel ≥ 6.14 时内置于内核 |
 | NetHunter / Android | 🔧 | 未测试；属 Realtek 芯片，不保证可用 |
 | Windows | 我们未测试 | ALFA 官方驱动 |
-| Raspberry Pi / Jetson | 我们未测试 | kernel ≥ 6.14 时内置于内核；仅在 GX10 上实测 |
+| Raspberry Pi / Jetson | 我们未测试 | kernel ≥ 6.14 时内置于内核；仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测 |
 
 ## 疑难排解
 

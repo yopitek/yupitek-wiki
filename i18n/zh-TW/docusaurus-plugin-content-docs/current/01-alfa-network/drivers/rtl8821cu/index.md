@@ -2,18 +2,18 @@
 id: alfa-driver-rtl8821cu
 title: RTL8821CU 驅動程式指南（AWUS036EACS）
 sidebar_position: 7
-description: "RTL8821CU 晶片深入探討——AWUS036EACS 在 kernel ≥ 6.2 由內建 rtw88_8821cu 驅動程式支援，ASUS GX10 / Ubuntu 24.04 實測監聽、注入、AP 與藍芽可用；舊 kernel（< 6.2）才需社群 DKMS 驅動程式。"
+description: "RTL8821CU 晶片深入探討——AWUS036EACS 在 kernel ≥ 6.2 由內建 rtw88_8821cu 驅動程式支援，ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測監聽、注入、AP 與藍芽可用；舊 kernel（< 6.2）才需社群 DKMS 驅動程式。"
 tags: [alfa, 驅動程式, rtl8821cu, rtw88, 藍芽, 監聽模式]
 keywords: [RTL8821CU 驅動程式, AWUS036EACS, rtw88_8821cu, rtl8821cu Linux, AC600 無線網路卡]
 ---
 
 # RTL8821CU 驅動程式指南（AWUS036EACS）
 
-> **一句話定位（One-liner）**：**Realtek RTL8821CU** 是 nano **AWUS036EACS** 內部的 WiFi 5 + 藍芽 4.2 組合晶片。在 **kernel ≥ 6.2** 由核心內建的 **`rtw88_8821cu`** 驅動程式支援，插上即可用；ASUS GX10 / Ubuntu 24.04（kernel 6.17.0-1014-nvidia）實測監聽模式（monitor mode）、封包注入（packet injection）、AP、WPA3-SAE 與藍芽皆可用。只有 **kernel < 6.2** 的舊系統才需要社群 DKMS 驅動程式。
+> **一句話定位（One-liner）**：**Realtek RTL8821CU** 是 nano **AWUS036EACS** 內部的 WiFi 5 + 藍芽 4.2 組合晶片。在 **kernel ≥ 6.2** 由核心內建的 **`rtw88_8821cu`** 驅動程式支援，插上即可用；ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測監聽模式（monitor mode）、封包注入（packet injection）、AP、WPA3-SAE 與藍芽皆可用。只有 **kernel < 6.2** 的舊系統才需要社群 DKMS 驅動程式。
 
 ## kernel ≥ 6.2：內建驅動程式（免安裝）
 
-測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。
+測試平台：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。
 
 | 項目 | 結果 |
 |---|---|
@@ -40,6 +40,12 @@ iw dev
 **預期輸出**：`dmesg` 顯示 `rtw88_8821cu ... Firmware version 24.11.0, H2C version 12`，隨後出現 `wlx...` 介面。
 
 注意：BT+WiFi 複合裝置重插後可能 WiFi probe 卡死（`lsusb` 有 `0bda:c820` 但沒有 `wlx` 介面）——請拔卡、換一個 USB 孔重插。5G 注入前請先 `sudo iw reg set US`，測完還原；請勿使用 `airmon-ng check kill`。
+
+### 實測：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 測試平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 內建的 `rtw88_8821cu`，沒有安裝 DKMS 或原廠驅動。
+- AWUS036EACS：隨插即用 ✅；監聽模式 ✅；封包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋監聽同時使用 ✅。
+- 資料來源：[ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](/alfa-network/ubuntu-x86-compatibility/) 的相容性總表。
 
 ## 舊 kernel（< 6.2）：社群 DKMS 驅動程式（僅適用 kernel < 6.2）
 

@@ -11,7 +11,9 @@ keywords: [MT7610U driver, AWUS036ACHM, mt76x0u, monitor mode Linux]
 
 > **Quick Summary**: The **MediaTek MT7610U** is the 1T1R (one stream) dual-band chipset inside the **AWUS036ACHM** — a budget-friendly AC600 (150 + 433 Mbps) adapter whose `mt76x0u` driver is **in the Linux kernel since 4.19**. Like its big brother the MT7612U, it is plug-and-play on any modern Linux.
 
-> **Tested platform**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia` (round 2: 2026-11-23 to 2026-12-01). The in-kernel `mt76x0u` driver bound automatically (USB ID `0e8d:7610`, firmware `mt7610u.bin`); no DKMS was needed. Monitor works on 2.4/5 GHz, injection reached 100 % on both bands, and a 2.4 GHz HT20 and 5 GHz 80 MHz AP worked with WPA2 and WPA3. Round 1 had needed pure 802.11g / 802.11a for the AP (round 2 supersedes that), and WPA3 needed `sae_pwe=0` for an iPhone 7 Plus (round 1).
+> **Tested platform**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia` (round 2: 2026-11-23 to 2026-12-01). The in-kernel `mt76x0u` driver bound automatically (USB ID `0e8d:7610`, firmware `mt7610u.bin`); no DKMS was needed. Monitor works on 2.4/5 GHz, injection reached 100 % on both bands, and a 2.4 GHz HT20 and 5 GHz 80 MHz AP worked with WPA2 and WPA3. Round 1 had needed pure 802.11g / 802.11a for the AP (round 2 supersedes that), and WPA3 needed `sae_pwe=0` for an iPhone 7 Plus (round 1).
+
+> **Tested platform (x86)**: x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 (Ubuntu HWE), December 2026; in-kernel `mt76x0u`, no DKMS or vendor driver installed. AWUS036ACHM: plug and play ✅; monitor mode ✅; packet injection 2.4 GHz ✅ / 5 GHz ✅; AP WPA2 ✅ / WPA3 ✅; STA + monitor at the same time ✅. Source: the compatibility table on [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](/alfa-network/ubuntu-x86-compatibility/).
 
 ## Concept: the "little brother" chipset
 
@@ -45,7 +47,7 @@ lsusb | grep 0e8d:7610
 sudo dmesg | grep mt76x0u | tail -3
 ```
 
-**Expected output** (measured on the GX10; bus/device numbers and the `wlx` MAC differ on your machine):
+**Expected output** (measured on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; bus/device numbers and the `wlx` MAC differ on your machine):
 
 ```text
 Bus 003 Device 005: ID 0e8d:7610 MediaTek Inc. WiFi
@@ -61,7 +63,7 @@ If `lsusb` sees the device but there is no `mt76x0u` line: `sudo modprobe mt76x0
 iw dev
 ```
 
-**Expected output** (example; on the GX10 the interface is named `wlx` + MAC):
+**Expected output** (example; on the test machine the interface is named `wlx` + MAC):
 
 ```text
 phy#0
@@ -90,7 +92,7 @@ sudo ip link set wlan0 up
 iw dev
 ```
 
-> On a GX10 or any desktop where NetworkManager provides your network, **do not run `airmon-ng check kill`**; use `iw` on the adapter's `wlx...` interface only.
+> On the test machine or any desktop where NetworkManager provides your network, **do not run `airmon-ng check kill`**; use `iw` on the adapter's `wlx...` interface only.
 
 **Expected output**: `type monitor`. Or use Aircrack-ng's helper:
 
@@ -104,7 +106,7 @@ Injection check:
 sudo aireplay-ng --test wlan0mon
 ```
 
-**Expected output**: `Injection is working!` (measured on the GX10: 96–100 % on 2.4 GHz; 5 GHz per-client response rate was not measured, broadcast injection works)
+**Expected output**: `Injection is working!` (measured on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17: 96–100 % on 2.4 GHz; 5 GHz per-client response rate was not measured, broadcast injection works)
 
 ## Step 5: Back to normal
 

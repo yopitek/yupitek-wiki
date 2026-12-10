@@ -2,14 +2,14 @@
 id: alfa-driver-rtl8821cu
 title: RTL8821CU Driver Guide (AWUS036EACS)
 sidebar_position: 7
-description: "RTL8821CU chipset deep-dive for the AWUS036EACS: the in-kernel rtw88_8821cu driver on kernel 6.2+ gives monitor mode, 100 % injection and Bluetooth (tested on ASUS GX10 / Ubuntu 24.04); the community driver is only a fallback for older kernels."
+description: "RTL8821CU chipset deep-dive for the AWUS036EACS: the in-kernel rtw88_8821cu driver on kernel 6.2+ gives monitor mode, 100 % injection and Bluetooth (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17); the community driver is only a fallback for older kernels."
 tags: [alfa, drivers, rtl8821cu, rtw88, bluetooth, windows]
 keywords: [RTL8821CU driver, AWUS036EACS, rtw88_8821cu, rtl8821cu Linux, AC600 adapter]
 ---
 
 # RTL8821CU Driver Guide (AWUS036EACS)
 
-> **Quick Summary**: The **Realtek RTL8821CU** is the WiFi 5 + Bluetooth 4.2 combo chipset inside the nano **AWUS036EACS**. On **kernel 6.2 or newer** the in-kernel **`rtw88_8821cu`** driver supports it, and on an ASUS GX10 (Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia) it passed **monitor mode, injection at 100 % on 2.4 and 5 GHz, AP, WPA3, handshake capture and Bluetooth**. On **Windows it is reported to be plug-and-play (not tested by us)**. Only kernels older than 6.2 are stuck with an unstable community driver.
+> **Quick Summary**: The **Realtek RTL8821CU** is the WiFi 5 + Bluetooth 4.2 combo chipset inside the nano **AWUS036EACS**. On **kernel 6.2 or newer** the in-kernel **`rtw88_8821cu`** driver supports it, and on an ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 it passed **monitor mode, injection at 100 % on 2.4 and 5 GHz, AP, WPA3, handshake capture and Bluetooth**. On **Windows it is reported to be plug-and-play (not tested by us)**. Only kernels older than 6.2 are stuck with an unstable community driver.
 
 ## Concept: a combo chipset that grew up
 
@@ -17,9 +17,9 @@ The RTL8821CU was designed for desktop/laptop users who want **WiFi + Bluetooth 
 
 Older versions of this guide called its Linux support unreliable. That was true while only the community driver existed (`brektrou/rtl8821CU`, which frequently breaks on new kernels). Since the mainline `rtw88_8821cu` driver (USB support in kernel 6.2+; we tested 6.17), **the chip works out of the box**.
 
-### Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+### Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-- Platform: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`, round 2: 2026-11-23 to 2026-12-01.
+- Platform: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`, round 2: 2026-11-23 to 2026-12-01.
 - USB ID `0bda:c820`, driver `rtw88_8821cu` (in-kernel), firmware 24.11.0 (H2C version 12).
 - Results: monitor 2.4/5 GHz ✅, injection 100 % on both bands ✅, AP 2.4 GHz HT20 / 5 GHz 80 MHz ✅ with WPA2 and WPA3, STA + monitor ✅, STA + AP ❌ (`interface combinations are not supported`), Bluetooth 4.2 ✅. IBSS (`-95`) and mesh (not listed by `iw`) are not supported. Round 1 only: end-to-end handshake ✅ (deauth got 79 ACKs; round 2 did not capture handshakes); active monitor and P2P not supported (`-95`).
 - Gotcha: it is a composite device. After re-plugging, the WiFi function can hang during probe and no `wlx` interface appears — plug it into a different USB port.
@@ -32,6 +32,12 @@ flowchart TD
     D -->|"Yes"| E["In-kernel rtw88_8821cu - monitor, injection, BT"]
     D -->|"No"| F["Community driver brektrou/rtl8821CU - may fail to build; upgrade the kernel instead"]
 ```
+
+### Tested on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0
+
+- Platform: x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 (Ubuntu HWE), December 2026; in-kernel `rtw88_8821cu`, no DKMS or vendor driver installed.
+- AWUS036EACS: plug and play ✅; monitor mode ✅; packet injection 2.4 GHz ✅ / 5 GHz ✅; AP WPA2 ✅ / WPA3 ✅; STA + monitor at the same time ✅.
+- Source: the compatibility table on [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](/alfa-network/ubuntu-x86-compatibility/).
 
 ## Prerequisites
 

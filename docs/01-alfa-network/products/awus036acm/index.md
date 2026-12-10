@@ -2,14 +2,14 @@
 id: alfa-product-awus036acm
 title: ALFA AWUS036ACM — The Classic All-Rounder (MT7612U)
 sidebar_position: 8
-description: ALFA AWUS036ACM — the classic MT7612U AC1200 dual-band adapter with in-kernel driver, high power and working monitor mode and injection. Tested on ASUS GX10 / Ubuntu 24.04 ARM64. The recommended beginner Kali adapter.
+description: ALFA AWUS036ACM — the classic MT7612U AC1200 dual-band adapter with in-kernel driver, high power and working monitor mode and injection. Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17. The recommended beginner Kali adapter.
 tags: [alfa, adapter, mt7612u, ac1200, kali, monitor-mode]
 keywords: [AWUS036ACM, MT7612U, recommended Kali adapter, AC1200 USB adapter]
 ---
 
 # ALFA AWUS036ACM — The Classic All-Rounder (MT7612U)
 
-> **Quick Summary**: The **AWUS036ACM** is the community's default recommendation: a **high-power MT7612U AC1200** dual-band adapter whose driver (`mt76x2u`) is **built into the Linux kernel**. No DKMS, no compilation — plug it in on Kali or Ubuntu and monitor mode just works. Verified on ASUS GX10 / Ubuntu 24.04 ARM64 (kernel 6.17, round 2): monitor and injection on 2.4 and 5 GHz, a 5 GHz 80 MHz AP with WPA2 and WPA3, and a 2.4 GHz WPA3 AP (on 2.4 GHz the phone did not connect to the WPA2 AP). An end-to-end WPA handshake capture passed in round 1. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036ACM** is the community's default recommendation: a **high-power MT7612U AC1200** dual-band adapter whose driver (`mt76x2u`) is **built into the Linux kernel**. No DKMS, no compilation — plug it in on Kali or Ubuntu and monitor mode just works. Verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 (round 2): monitor and injection on 2.4 and 5 GHz, a 5 GHz 80 MHz AP with WPA2 and WPA3, and a 2.4 GHz WPA3 AP (on 2.4 GHz the phone did not connect to the WPA2 AP). An end-to-end WPA handshake capture passed in round 1. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -22,12 +22,12 @@ keywords: [AWUS036ACM, MT7612U, recommended Kali adapter, AC1200 USB adapter]
 | Antenna | 2 × external 5 dBi, RP-SMA |
 | TX power | 19–23 dBm depending on mode (about 100–200 mW), per ALFA's spec sheet |
 | Linux driver | `mt76x2u` — **in-kernel since 4.19** |
-| Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 2.4 GHz 73 %, 5 GHz 90 % (tested on GX10) |
+| Monitor mode | ✅ 2.4 + 5 GHz (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
+| Packet injection | ✅ 2.4 GHz 73 %, 5 GHz 90 % (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
+**Test environment**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -62,7 +62,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036ACM on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036acm-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036ACM on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036acm-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
 - Known quirk (round 1): if you connected the adapter to Wi-Fi first and then switched to monitor mode, only the last-used channel was received. Unplug and replug before switching to monitor mode.
@@ -101,7 +101,7 @@ phy#0
 		type managed
 ```
 
-(The `00:c0:ca` prefix is ALFA's MAC OUI — a handy lab-identification trick. On the GX10 the interface is named `wlx` + MAC, e.g. `wlx00c0caxxxxxx`.)
+(The `00:c0:ca` prefix is ALFA's MAC OUI — a handy lab-identification trick. On the test machine the interface is named `wlx` + MAC, e.g. `wlx00c0caxxxxxx`.)
 
 ```mermaid
 flowchart LR
@@ -115,7 +115,7 @@ flowchart LR
 
 ### Monitor mode + injection
 
-On the GX10, do **not** run `airmon-ng check kill` (it stops NetworkManager); use `iw` instead:
+On the test machine, do **not** run `airmon-ng check kill` (it stops NetworkManager); use `iw` instead:
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
@@ -141,12 +141,12 @@ Combine with the [Raspberry Pi guide](/alfa-network/hardware/raspberry-pi/) to b
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested | In-kernel, plug & play |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested | In-kernel, plug & play |
 | Kali Linux | ✅ In-kernel (not tested on real hardware by us) | Zero-setup expected |
 | Ubuntu (other versions) | ✅ | In-kernel since mt76x2u 4.19 |
 | NetHunter / Android | ✅ In-kernel (not tested on real hardware by us) | The standard NetHunter adapter |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel driver; only the GX10 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel driver; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 were tested |
 
 ## Troubleshooting
 
@@ -165,5 +165,5 @@ Combine with the [Raspberry Pi guide](/alfa-network/hardware/raspberry-pi/) to b
 - [Kali setup guide](/alfa-network/linux-setup-kali/)
 - [Ubuntu setup guide](/alfa-network/linux-setup-ubuntu/)
 - [NetHunter setup guide](/alfa-network/linux-setup-nethunter/)
-- [AWUS036AXM](/alfa-network/products/awus036axm/) — the Wi-Fi 6E upgrade (monitor and injection unverified on GX10 / kernel 6.17; Bluetooth 5.2 tested)
+- [AWUS036AXM](/alfa-network/products/awus036axm/) — the Wi-Fi 6E upgrade (monitor and injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified; Bluetooth 5.2 tested)
 - [Adapter comparison](/alfa-network/wifi-adapter-comparison/)

@@ -11,7 +11,12 @@ keywords: [MT7612U 驱动, AWUS036ACM, mt76x2u, Linux 监听模式]
 
 > **一句话定位（One-liner）**：**MediaTek MT7612U** 是 **AWUS036ACM** 内部的芯片组——它的 `mt76x2u` 驱动**自 Linux 内核 4.19 起内置**。仅此一点就让 ACM 成为 Linux 上摩擦最小的 ALFA 网卡适配器：无需安装、无需 DKMS、无需维护。
 
-**实测平台**：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia（第二轮：2026-11-23 至 2026-12-01）；USB ID `0e8d:7612`；固件 `mt7662_rom_patch.bin` / `mt7662.bin`。Monitor 2.4 / 5 GHz ✅；注入 2.4 GHz 73 %、5 GHz 90 %；5 GHz 80 MHz 的 WPA2 与 WPA3 热点 ✅，2.4 GHz 只有 WPA3 热点连上（手机未连上 WPA2 热点）；STA+AP、STA+monitor ✅；IBSS ❌（可切换模式，未加入网络）；mesh 🟡（单机启动，双机未测）。第一轮：AP+monitor VIF ✅、active monitor 🟡（可设置，ACK 未验证）；P2P 未测试。（kernel ≥ 4.19 同样无需 DKMS——MediaTek mt76 自 4.19 起内置。）
+**实测平台**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia（第二轮：2026-11-23 至 2026-12-01）；USB ID `0e8d:7612`；固件 `mt7662_rom_patch.bin` / `mt7662.bin`。Monitor 2.4 / 5 GHz ✅；注入 2.4 GHz 73 %、5 GHz 90 %；5 GHz 80 MHz 的 WPA2 与 WPA3 热点 ✅，2.4 GHz 只有 WPA3 热点连上（手机未连上 WPA2 热点）；STA+AP、STA+monitor ✅；IBSS ❌（可切换模式，未加入网络）；mesh 🟡（单机启动，双机未测）。第一轮：AP+monitor VIF ✅、active monitor 🟡（可设置，ACK 未验证）；P2P 未测试。（kernel ≥ 4.19 同样无需 DKMS——MediaTek mt76 自 4.19 起内置。）
+
+**实测平台（x86）**：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 内建的 `mt76x2u`，没有安装 DKMS 或原厂驱动。
+
+- AWUS036ACM：即插即用 ✅；监听模式 ✅；数据包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋监听同时使用 ✅。
+- 资料来源：[ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](/alfa-network/ubuntu-x86-compatibility/) 的兼容性总表。
 
 ## 概念：「内核内置」对 MT7612U 意味着什么
 
@@ -34,7 +39,7 @@ flowchart LR
 
 ## 前置需求
 
-- [ ] 内核 **4.19 或更新**的 Linux（`uname -r`——Ubuntu 22.04+ / 任意较新 Kali 均可；GX10 实测 kernel 6.17.0-1014-nvidia）
+- [ ] 内核 **4.19 或更新**的 Linux（`uname -r`——Ubuntu 22.04+ / 任意较新 Kali 均可；在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS 实测 kernel 6.17.0-1014-nvidia）
 - [ ] `sudo` 权限
 - [ ] AWUS036ACM（或任意 MT7612U 适配器）
 
@@ -47,7 +52,7 @@ lsusb | grep 0e8d:7612
 sudo dmesg | grep -E 'mt76x2u|usb .*: (Product|Manufacturer)' | tail -8
 ```
 
-**预期输出**（GX10 实测；总线／设备编号与 `wlx` MAC 因机器而异）：
+**预期输出**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测；总线／设备编号与 `wlx` MAC 因机器而异）：
 
 ```text
 Bus 003 Device 003: ID 0e8d:7612 MediaTek Inc. MT7612U 802.11a/b/g/n/ac Wireless Adapter
@@ -69,7 +74,7 @@ mt76x2u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 iw dev
 ```
 
-**预期输出**（示例；在 GX10 上接口名为 `wlx` + MAC）：
+**预期输出**（示例；在测试主机上接口名为 `wlx` + MAC）：
 
 ```text
 phy#0
@@ -104,7 +109,7 @@ iw dev
 sudo airmon-ng start wlan0
 ```
 
-**预期输出**（仅为示例——我们在 GX10 的测试刻意未使用 `airmon-ng`，改用 `iw`）：
+**预期输出**（仅为示例——我们的测试刻意未使用 `airmon-ng`，改用 `iw`）：
 
 ```text
 PHY	Interface	Driver		Chipset
@@ -118,7 +123,7 @@ phy0	wlan0		mt76x2u		MediaTek Inc. MT7612U
 sudo aireplay-ng --test wlan0mon
 ```
 
-**预期输出**：`Injection is working!`；第二轮实测回应率 2.4 GHz 为 73 %、5 GHz 为 90 %（不一定是 30/30）。在 GX10 或任何由 NetworkManager 提供网络的桌面机上，切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）；`hcxdumptool` 在网卡刚重插时可以被动捕获；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复。若先用这张卡连过 Wi-Fi 再切 monitor，请先重新插拔网卡。
+**预期输出**：`Injection is working!`；第二轮实测回应率 2.4 GHz 为 73 %、5 GHz 为 90 %（不一定是 30/30）。在测试主机或任何由 NetworkManager 提供网络的桌面机上，切勿执行 `airmon-ng check kill`（会停掉 NetworkManager）；`hcxdumptool` 在网卡刚重插时可以被动捕获；同一次插入跑过多轮监听／AP 后可能停止捕获，重插即可恢复。若先用这张卡连过 Wi-Fi 再切 monitor，请先重新插拔网卡。
 
 ## 第 5 步：把它关回去
 

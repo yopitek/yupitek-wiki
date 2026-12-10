@@ -2,14 +2,14 @@
 id: alfa-driver-rtl8811au
 title: RTL8811AU Driver Guide (AWUS036ACS)
 sidebar_position: 5
-description: RTL8811AU chipset deep-dive — the pocket-size AWUS036ACS. In-kernel rtw88_8821au on kernel 6.14+ (tested on ASUS GX10 / Ubuntu 24.04), DKMS only for older kernels, monitor mode and injection verification.
+description: RTL8811AU chipset deep-dive — the pocket-size AWUS036ACS. In-kernel rtw88_8821au on kernel 6.14+ (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17), DKMS only for older kernels, monitor mode and injection verification.
 tags: [alfa, drivers, rtl8811au, rtw88, dkms, monitor-mode]
 keywords: [RTL8811AU driver, AWUS036ACS, rtw88_8821au, pocket adapter monitor mode]
 ---
 
 # RTL8811AU Driver Guide (AWUS036ACS)
 
-> **Quick Summary**: The **Realtek RTL8811AU** is the 1×1 AC600 chipset inside the 55 mm **AWUS036ACS** — the pocket-sized monitor-mode companion. On **kernel 6.14 or newer** the in-kernel **`rtw88_8821au`** driver binds automatically (verified on an ASUS GX10, Ubuntu 24.04 ARM64, kernel 6.17.0-1014-nvidia), so no DKMS is needed. Only **older kernels (< 6.14)** need the community `8821au` DKMS driver.
+> **Quick Summary**: The **Realtek RTL8811AU** is the 1×1 AC600 chipset inside the 55 mm **AWUS036ACS** — the pocket-sized monitor-mode companion. On **kernel 6.14 or newer** the in-kernel **`rtw88_8821au`** driver binds automatically (verified on an ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17.0-1014-nvidia), so no DKMS is needed. Only **older kernels (< 6.14)** need the community `8821au` DKMS driver.
 
 ## Concept: same family, one stream
 
@@ -17,9 +17,9 @@ The RTL8811AU is essentially the 1×1 variant of the RTL8812AU family: one spati
 
 The in-kernel `rtw88_8821au` driver also covers the RTL8821AU variant, so the same module name may appear on similar dongles.
 
-### Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+### Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-- Platform: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. **Round 1 only** (2026-11-16 to 2026-11-20): the AWUS036ACS was out of stock for round 2.
+- Platform: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. **Round 1 only** (2026-11-16 to 2026-11-20): the AWUS036ACS was out of stock for round 2.
 - USB ID `0bda:0811`, driver `rtw88_8821au` (in-kernel), firmware 42.4.0 (H2C version 0).
 - Results: monitor 2.4/5 GHz ✅, injection 100 % (2.4 GHz) and 96 % (5 GHz) ✅, AP 2.4/5 GHz ✅ (5 GHz: 802.11a, 20 MHz tested; VHT80 not tested), WPA3-SAE ✅ (AP tested on 5 GHz), end-to-end handshake capture ✅, VIF ✅. IBSS, mesh, active monitor and P2P are not supported (`-95`).
 
@@ -32,6 +32,12 @@ flowchart TD
     D --> E
     E --> F["aireplay-ng --test"]
 ```
+
+### Tested on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0
+
+- Platform: x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 (Ubuntu HWE), December 2026; in-kernel `rtw88_8821au`, no DKMS or vendor driver installed.
+- AWUS036ACS: plug and play ✅; monitor mode ✅; packet injection 2.4 GHz ✅ / 5 GHz ✅; AP WPA2 ✅ / WPA3 ✅; STA + monitor at the same time ✅.
+- Source: the compatibility table on [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](/alfa-network/ubuntu-x86-compatibility/).
 
 ## Prerequisites
 
@@ -48,7 +54,7 @@ sudo dmesg | grep -i 8821au
 iw dev
 ```
 
-**Expected output**: the `0bda:0811` device, a line like `rtw88_8821au ... Firmware version 42.4.0, H2C version 0`, and an interface (named `wlx` + MAC on the GX10). If so, skip to Step 3.
+**Expected output**: the `0bda:0811` device, a line like `rtw88_8821au ... Firmware version 42.4.0, H2C version 0`, and an interface (named `wlx` + MAC on the test machine). If so, skip to Step 3.
 
 ## Step 2 (kernel < 6.14 only): Clone and build with DKMS
 

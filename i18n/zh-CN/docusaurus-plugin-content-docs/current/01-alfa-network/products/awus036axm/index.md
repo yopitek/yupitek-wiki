@@ -2,14 +2,14 @@
 id: alfa-product-awus036axm
 title: ALFA AWUS036AXM——Wi-Fi 6E AXE3000 + 蓝牙 5.2
 sidebar_position: 12
-description: ALFA AWUS036AXM——Wi-Fi 6E MT7921AUN AXE3000 三频网卡适配器，含蓝牙 5.2、USB 3.2 与内置于内核的 mt7921u 驱动。已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测——2.4 / 5 / 6 GHz 的 AP、WPA3 与蓝牙 5.2 可用；监听模式与注入：ARM 平台（kernel 6.17）未验证，Ubuntu 24.04 x86（kernel 7.0）实测通过。
+description: ALFA AWUS036AXM——Wi-Fi 6E MT7921AUN AXE3000 三频网卡适配器，含蓝牙 5.2、USB 3.2 与内置于内核的 mt7921u 驱动。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测——2.4 / 5 / 6 GHz 的 AP、WPA3 与蓝牙 5.2 可用；监听模式与注入：ARM 平台（kernel 6.17）未验证，Ubuntu 24.04 x86（kernel 7.0）实测通过。
 tags: [alfa, 网卡适配器, mt7921au, wifi-6, 蓝牙, ax3000]
 keywords: [AWUS036AXM, MT7921AUN, AX3000, 蓝牙 5.2 网卡适配器, 内置于内核 WiFi 6]
 ---
 
 # ALFA AWUS036AXM——Wi-Fi 6E AXE3000 + 蓝牙 5.2
 
-> **一句话定位（Quick Summary）**：**AWUS036AXM** 是 ALFA 的 **Wi-Fi 6E** 三频 dongle——一支 **MT7921AUN AXE3000** 网卡适配器（2.4 / 5 / 6 GHz，与 AXML 使用相同的 `mt7921u` 驱动），含 **蓝牙 5.2**、USB 3.2、两支天线，而且关键的是**内置于内核的驱动**（自 Linux 5.18 起的 `mt7921u`）。已在 ASUS GX10 / Ubuntu 24.04 ARM64 实测（第二轮）：2.4 GHz、5 GHz（80 MHz）与 6 GHz（HE20）的 AP、三个频段的 WPA3 握手、蓝牙 5.2 与 STA + AP 皆可用。**只有 6 GHz HE20 证实 WPA3 + Wi-Fi 6（HE）**——2.4 与 5 GHz 手机以 HT／VHT 速率连线。**监听模式与数据包注入在 GX10 / kernel 6.17 上未验证**（monitor 收得到帧，但收不到 beacon）；在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)）。仅限在自有或已授权的网络使用。
+> **一句话定位（Quick Summary）**：**AWUS036AXM** 是 ALFA 的 **Wi-Fi 6E** 三频 dongle——一支 **MT7921AUN AXE3000** 网卡适配器（2.4 / 5 / 6 GHz，与 AXML 使用相同的 `mt7921u` 驱动），含 **蓝牙 5.2**、USB 3.2、两支天线，而且关键的是**内置于内核的驱动**（自 Linux 5.18 起的 `mt7921u`）。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测（第二轮）：2.4 GHz、5 GHz（80 MHz）与 6 GHz（HE20）的 AP、三个频段的 WPA3 握手、蓝牙 5.2 与 STA + AP 皆可用。**只有 6 GHz HE20 证实 WPA3 + Wi-Fi 6（HE）**——2.4 与 5 GHz 手机以 HT／VHT 速率连线。**监听模式与数据包注入在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未验证**（monitor 收得到帧，但收不到 beacon）；在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)）。仅限在自有或已授权的网络使用。
 
 ## 规格总览 (Spec overview)
 
@@ -18,17 +18,17 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 蓝牙 5.2 网卡适配器, 内置于�
 | 芯片 | MediaTek MT7921AUN（与 AXML 的 MT7921AUN 属同一个 `mt7921u` 驱动家族） |
 | Wi-Fi 等级 | Wi-Fi 6E，AXE3000 等级——最高 600 / 1200 / 1200 Mbps（2.4 / 5 / 6 GHz），依 ALFA 规格表 |
 | 接口 | USB 3.2（测试经 USB 2.0 OTG 线，为 480M；USB 3 未验证） |
-| 频段 | 2.4 + 5 + 6 GHz（三个频段都在 GX10 上以 AP 实测） |
+| 频段 | 2.4 + 5 + 6 GHz（三个频段都在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上以 AP 实测） |
 | 天线 | 2 × 外置 5 dBi，RP-SMA |
 | 蓝牙 | **BT 5.2**（已测试：HCI version 11） |
 | MIMO | 2×2 |
 | Linux 驱动 | `mt7921u`——**自 5.18 起内置于内核** |
-| 监听模式 | 在 GX10 / kernel 6.17 上未验证（monitor 收得到帧，但收不到 beacon）；Ubuntu 24.04 x86（kernel 7.0）：实测通过 |
-| 数据包注入 | 在 GX10 / kernel 6.17 上未验证（monitor 收不到 beacon，测试无法开始）；Ubuntu 24.04 x86（kernel 7.0）：实测通过（2.4 / 5 GHz 皆 30/30） |
+| 监听模式 | 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未验证（monitor 收得到帧，但收不到 beacon）；Ubuntu 24.04 x86（kernel 7.0）：实测通过 |
+| 数据包注入 | 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未验证（monitor 收不到 beacon，测试无法开始）；Ubuntu 24.04 x86（kernel 7.0）：实测通过（2.4 / 5 GHz 皆 30/30） |
 
-## 实测：ASUS GX10 / Ubuntu 24.04 ARM64
+## 实测：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17
 
-**测试环境**：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel `6.17.0-1014-nvidia`。第二轮：2026-11-23 至 2026-12-01，测试设备为 iPhone。标注（第一轮）的项目来自第一轮探索测试（2026-11-16 至 2026-11-20），第二轮未重测。
+**测试环境**：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel `6.17.0-1014-nvidia`。第二轮：2026-11-23 至 2026-12-01，测试设备为 iPhone。标注（第一轮）的项目来自第一轮探索测试（2026-11-16 至 2026-11-20），第二轮未重测。
 
 | 项目 | 结果 |
 |---|---|
@@ -40,9 +40,9 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 蓝牙 5.2 网卡适配器, 内置于�
 
 | 功能 | 2.4 GHz | 5 GHz | 6 GHz |
 |---|---|---|---|
-| Monitor | 未验证 | 未验证 | — |
-| Injection | 未验证 | 未验证 | — |
-| AP 热点 | ✅（HT20） | ✅（80 MHz） | ✅ HE20（iPhone 15 Pro，HE-MCS 11，2 串流）；HE80：AP 可启动，手机客户端未验证 |
+| Monitor | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | — |
+| Injection | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | — |
+| AP 热点 | ✅（HT20） | ✅（80 MHz） | ✅ HE20（iPhone 15 Pro，HE-MCS 11，2 串流）；HE80：AP 可启动，手机客户端未验证（ARM 平台，kernel 6.17）；Ubuntu 24.04 x86（kernel 7.0）：AXM 在 6 GHz 20 MHz 可以连上，80 MHz 时手机看不到网络 |
 | WPA3-SAE（AP 端） | ✅（客户端为 HT 速率） | ✅（客户端为 VHT 速率） | ✅ HE20——**唯一证实 WPA3 + Wi-Fi 6（HE）的频段** |
 
 | 高级功能 | 结果 |
@@ -51,8 +51,8 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 蓝牙 5.2 网卡适配器, 内置于�
 | WPA3 客户端 | 未测试 |
 | iPhone 7 Plus 需要 `sae_pwe=0` | 第一轮需要（第一轮） |
 | 蓝牙 | ✅ 蓝牙 5.2（HCI version 11）；WiFi 与蓝牙可共存 |
-| WPA handshake 捕获 | 未验证（第二轮未抓 handshake；第一轮无法进行注入） |
-| VIF | ✅ STA + AP；🟡 STA + monitor 可建立，监听未验证 |
+| WPA handshake 捕获 | 未验证（第二轮未抓 handshake；第一轮无法进行注入；注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证） |
+| VIF | ✅ STA + AP；🟡 STA + monitor 可建立；监听：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 |
 | Active monitor | 🟡 `iw` 接受设置，ACK 未验证（第一轮） |
 | IBSS（Ad-hoc） | ❌ `iw` 未列出 |
 | Mesh（802.11s） | ❌ `iw` 未列出 |
@@ -67,12 +67,12 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整测试报告：[AWUS036AXM 于 ASUS GX10 / Ubuntu 的实测报告](https://yupitek.com/zh-cn/blog/awus036axm-asus-gx10-ubuntu-test-report/)。
+完整测试报告：[AWUS036AXM 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036axm-asus-gx10-ubuntu-test-report/)。
 
 **备注**：
-- 监听模式与注入：在 GX10 / kernel 6.17 上，这张卡在监听模式收得到帧但收不到 beacon，因此 `aireplay-ng --test` 无法开始。这是本机的观察，**并不**代表这张卡不能做监听或注入；两者在此皆未验证。`hcxdumptool` 也一样（0 个 beacon）。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过。
+- 监听模式与注入：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，这张卡在监听模式收得到帧但收不到 beacon，因此 `aireplay-ng --test` 无法开始。这是本机的观察，**并不**代表这张卡不能做监听或注入；两者在此皆未验证。`hcxdumptool` 也一样（0 个 beacon）。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过。
 - WPA3：2.4、5、6 GHz 都完成握手。2.4 与 5 GHz 即使 AP 开了 HE，手机仍以 HT／VHT 速率连线，因此不要解读成「WPA3 全频段 HE」。
-- 6 GHz：HE20 搭配 WPA3 已验证（iPhone 15 Pro，HE-MCS 11，2 串流）。6 GHz 80 MHz 时 AP 可启动，但手机客户端未验证。不宣称 160 MHz。
+- 6 GHz：HE20 搭配 WPA3 已验证（iPhone 15 Pro，HE-MCS 11，2 串流）。6 GHz 80 MHz 时 AP 可启动，但手机客户端未验证（ARM 平台，kernel 6.17）。Ubuntu 24.04 x86（kernel 7.0）：AXM 在 6 GHz 20 MHz 可以连上，80 MHz 时手机看不到网络。不宣称 160 MHz。
 - 实测 USB 连接：经 USB-A 母转 USB-C 公 OTG 线为 480M；这张卡是 USB 3 接头，USB 3 未验证。不宣称吞吐量数字与发射功率。
 - Kali 与 NetHunter：未实机测试。
 - 若你现在就需要注入或 handshake 捕获，请选择注入已验证的卡（见[比较页](/alfa-network/wifi-adapter-comparison/)）。
@@ -128,13 +128,13 @@ sudo iw dev $IF set channel 36
 sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 ```
 
-**预期输出**：在 GX10 / kernel 6.17 上收得到帧但收不到 beacon，因此监听模式与注入在本机未验证。在 Ubuntu 24.04 x86（kernel 7.0）上 2.4 与 5 GHz 都收得到 beacon，监听与注入都实测通过。
+**预期输出**：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上收得到帧但收不到 beacon，因此监听模式与注入在本机未验证。在 Ubuntu 24.04 x86（kernel 7.0）上 2.4 与 5 GHz 都收得到 beacon，监听与注入都实测通过。
 
 ## 兼容性
 
 | 平台 | 支持 | 注意事项 |
 |---|---|---|
-| Ubuntu 24.04 ARM64（GX10，kernel 6.17） | ✅ AP（2.4 / 5 / 6 GHz）/ WPA3 / 蓝牙已实测 | 监听与注入未验证 |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ AP（2.4 / 5 / 6 GHz）/ WPA3 / 蓝牙已实测 | 监听与注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 |
 | Ubuntu 24.04 x86（kernel 7.0） | ✅ 监听与注入已实测（2.4 / 5 GHz） | 注入 `aireplay-ng --test` 皆 30/30（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)） |
 | Ubuntu / Kali（其他版本） | ✅ 内置于内核（kernel 5.18+） | 我们未测试 |
 | NetHunter / Android | 未测试 | 手机上需要 5.18+ 的 kernel |
@@ -149,7 +149,7 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 | 看得到设备但没有接口 | 缺少固件 | `sudo apt install linux-firmware`；重新插拔 |
 | 没有蓝牙 | 未加载 `btusb` | `sudo modprobe btusb` |
 | 手机看不到 AP 的 SSID | 监听模式后 `iw` 回报 TX 功率为 3 dBm（第一轮） | 拔下再插回，或把手机靠近 |
-| 注入／deauth 找到 0 个 AP | 在 GX10 / kernel 6.17 上监听收得到帧但收不到 beacon（未验证）；在 Ubuntu 24.04 x86（kernel 7.0）上实测通过 | 在 ARM 平台上请改用注入已验证的卡（ACM、ACHM、ACH、ACS、EACS、AX、AXER） |
+| 注入／deauth 找到 0 个 AP | 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上监听收得到帧但收不到 beacon（未验证）；在 Ubuntu 24.04 x86（kernel 7.0）上实测通过 | 在 ARM 平台上请改用注入已验证的卡（ACM、ACHM、ACH、ACS、EACS、AX、AXER） |
 
 ## 相关资源
 

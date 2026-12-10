@@ -2,14 +2,14 @@
 id: alfa-product-awus036eacs
 title: ALFA AWUS036EACS — Nano WiFi + Bluetooth Combo
 sidebar_position: 14
-description: ALFA AWUS036EACS — the tiny RTL8821CU AC600 + Bluetooth 4.2 combo adapter. In-kernel rtw88_8821cu on kernel 6.2+, tested on ASUS GX10 / Ubuntu 24.04 ARM64 with 100 % injection on both bands and working Bluetooth.
+description: ALFA AWUS036EACS — the tiny RTL8821CU AC600 + Bluetooth 4.2 combo adapter. In-kernel rtw88_8821cu on kernel 6.2+, tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 with 100 % injection on both bands and working Bluetooth.
 tags: [alfa, adapter, rtl8821cu, bluetooth, windows]
 keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 Bluetooth adapter, nano Wi-Fi adapter]
 ---
 
 # ALFA AWUS036EACS — Nano WiFi + Bluetooth Combo
 
-> **Quick Summary**: The **AWUS036EACS** is ALFA's **nano WiFi + Bluetooth combo** — an **RTL8821CU AC600** dual-band dongle with integrated **BT 4.2**. On **kernel 6.2 or newer** the in-kernel `rtw88_8821cu` driver supports it and, in our ASUS GX10 / Ubuntu 24.04 ARM64 tests, it delivered monitor mode, injection at 100 % on both bands, a 2.4 GHz HT20 and 5 GHz 80 MHz AP with WPA2 and WPA3, and working Bluetooth 4.2 (round 2); end-to-end handshake capture passed in round 1. Plug-and-play on Windows is the vendor's claim; we did not test it. Use only on your own or authorized networks.
+> **Quick Summary**: The **AWUS036EACS** is ALFA's **nano WiFi + Bluetooth combo** — an **RTL8821CU AC600** dual-band dongle with integrated **BT 4.2**. On **kernel 6.2 or newer** the in-kernel `rtw88_8821cu` driver supports it and, in our ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 tests, it delivered monitor mode, injection at 100 % on both bands, a 2.4 GHz HT20 and 5 GHz 80 MHz AP with WPA2 and WPA3, and working Bluetooth 4.2 (round 2); end-to-end handshake capture passed in round 1. Plug-and-play on Windows is the vendor's claim; we did not test it. Use only on your own or authorized networks.
 
 ## Specifications Overview (Spec overview)
 
@@ -23,12 +23,12 @@ keywords: [AWUS036EACS, RTL8821CU, rtw88_8821cu, AC600 Bluetooth adapter, nano W
 | Antenna | Integrated 2 dBi (no external RP-SMA) |
 | Security | WEP / WPA / WPA2 / WPA3-SAE per the vendor spec (WPA2 and WPA3-SAE APs tested on Linux; WEP/WPA not tested) |
 | Linux driver | `rtw88_8821cu` — **in-kernel on kernel ≥ 6.2** (see [RTL8821CU driver page](/alfa-network/drivers/rtl8821cu/)) |
-| Monitor mode | ✅ 2.4 + 5 GHz (tested on GX10) |
-| Packet injection | ✅ 100 % on 2.4 and 5 GHz (tested on GX10) |
+| Monitor mode | ✅ 2.4 + 5 GHz (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
+| Packet injection | ✅ 100 % on 2.4 and 5 GHz (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
 
-## Tested on ASUS GX10 / Ubuntu 24.04 ARM64
+## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
-**Test environment**: ASUS Ascent GX10 (NVIDIA GB10), Ubuntu 24.04 LTS ARM64, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
+**Test environment**: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. Round 2: 2026-11-23 to 2026-12-01, against an iPhone. Items marked (round 1) come from the exploratory round 1 (2026-11-16 to 2026-11-20) and were not re-run in round 2.
 
 | Item | Result |
 |---|---|
@@ -65,7 +65,7 @@ iw dev
 bluetoothctl list
 ```
 
-Full test report: [AWUS036EACS on ASUS GX10 / Ubuntu](https://yupitek.com/en/blog/awus036eacs-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036EACS on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036eacs-asus-gx10-ubuntu-test-report/).
 
 **Notes**:
 - Composite device: after re-plugging, WiFi probing can hang and no `wlx` interface appears. Try a different USB port.
@@ -116,7 +116,7 @@ flowchart TD
 
 | Platform | Support | Notes |
 |---|---|---|
-| Ubuntu 24.04 ARM64 (GX10, kernel 6.17) | ✅ Tested | In-kernel, WiFi + BT |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested | In-kernel, WiFi + BT |
 | Linux kernel ≥ 6.2 | ✅ | In-kernel `rtw88_8821cu` |
 | Linux kernel < 6.2 | 🔧 | Community driver only, may be unstable |
 | Kali Linux | ✅ (not tested on real hardware by us) | In-kernel on kernel ≥ 6.2 |

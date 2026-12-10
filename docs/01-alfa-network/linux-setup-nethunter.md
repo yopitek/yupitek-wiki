@@ -110,7 +110,7 @@ iwconfig
 aireplay-ng --test wlan0mon
 ```
 
-**Expected output**: `30/30: 100%` and `Injection is working!` (not tested by us on Android). On the MT7921 cards (AWUS036AXM / AXML) monitor mode and injection are unverified on GX10 / kernel 6.17 in our desktop tests, so do not count on this step with them.
+**Expected output**: `30/30: 100%` and `Injection is working!` (not tested by us on Android). On the MT7921 cards (AWUS036AXM / AXML), monitor mode and injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified. NetHunter on Android was not tested, so do not count on this step with them.
 
 ## What about Realtek chipsets?
 

@@ -9,7 +9,7 @@ keywords: [RTL8811AU 驱动, AWUS036ACS, rtl8811au, 口袋网卡监听模式]
 
 # RTL8811AU 驱动指南（AWUS036ACS）
 
-> **一句话摘要**：**Realtek RTL8811AU** 是 55 mm **AWUS036ACS** 内部的 1×1 AC600 芯片——口袋尺寸的监听模式好伙伴。**kernel ≥ 6.14 起，内核已内置 `rtw88_8821au` 驱动**，插上即用（ASUS GX10、Ubuntu 24.04、kernel 6.17.0-1014-nvidia 实测，USB ID `0bda:0811`，固件 42.4.0，免安装、免 DKMS）。只有旧内核（< 6.14）才需要像它的大哥 RTL8812AU 一样，通过 DKMS 安装社区驱动。
+> **一句话摘要**：**Realtek RTL8811AU** 是 55 mm **AWUS036ACS** 内部的 1×1 AC600 芯片——口袋尺寸的监听模式好伙伴。**kernel ≥ 6.14 起，内核已内置 `rtw88_8821au` 驱动**，插上即用（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测，USB ID `0bda:0811`，固件 42.4.0，免安装、免 DKMS）。只有旧内核（< 6.14）才需要像它的大哥 RTL8812AU 一样，通过 DKMS 安装社区驱动。
 
 ## 内核内置驱动（kernel ≥ 6.14）
 
@@ -22,6 +22,12 @@ iw dev
 ```
 
 `dmesg` 预期可看到 `rtw88_8821au ... Firmware version 42.4.0, H2C version 0`。实测结果（**仅第一轮**，2026-11-16 至 2026-11-20；AWUS036ACS 在第二轮缺货）：2.4 / 5 GHz monitor 均 ✅；注入 2.4 GHz 100%、5 GHz 96%（5 GHz 注入前先 `sudo iw reg set US`，测完还原）；AP 2.4 / 5 GHz ✅（5 GHz 为 802.11a、20 MHz 实测；VHT80 未测）；WPA3-SAE ✅（AP 于 5 GHz 实测）；handshake 端到端 ✅。IBSS、Mesh、Active monitor、P2P 均不支持（`-95`）。以下「步骤 1～2」的 DKMS 流程**仅适用于 kernel < 6.14**。
+
+### 实测：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 测试平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 内建的 `rtw88_8821au`，没有安装 DKMS 或原厂驱动。
+- AWUS036ACS：即插即用 ✅；监听模式 ✅；数据包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋监听同时使用 ✅。
+- 资料来源：[ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](/alfa-network/ubuntu-x86-compatibility/) 的兼容性总表。
 
 ## 概念：同一家族，单一流
 
@@ -40,7 +46,7 @@ flowchart LR
 
 ## 前置需求
 
-- [ ] kernel ≥ 6.14（如 Ubuntu 24.04 + HWE 6.14 / GX10 6.17）：不需要以下 DKMS 前置需求
+- [ ] kernel ≥ 6.14（如 Ubuntu 24.04 + HWE 6.14 / ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17）：不需要以下 DKMS 前置需求
 - [ ] 仅 kernel < 6.14：`sudo apt install -y build-essential dkms git`
 - [ ] `sudo` 权限
 - [ ] AWUS036ACS
@@ -54,7 +60,7 @@ cd 8821au-20210708
 sudo sh install-driver.sh
 ```
 
-**预期输出**（示例；DKMS 路径未在我们的 GX10 上测试）：
+**预期输出**（示例；DKMS 路径未在我们的测试主机上测试）：
 
 ```text
 DKMS: install completed.
@@ -87,14 +93,14 @@ sudo iw dev $IF set channel 6
 sudo aireplay-ng --test $IF
 ```
 
-**预期输出**（GX10 实测）：
+**预期输出**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测）：
 
 ```text
 Injection is working!
 30/30: 100%
 ```
 
-GX10 实测：2.4 GHz 30/30（100%）、5 GHz 29/30（96%）。
+ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测：2.4 GHz 30/30（100%）、5 GHz 29/30（96%）。
 
 ## 步骤 4：恢复正常
 

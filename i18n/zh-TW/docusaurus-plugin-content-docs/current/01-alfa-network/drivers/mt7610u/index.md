@@ -11,9 +11,15 @@ keywords: [MT7610U 驅動程式, AWUS036ACHM, mt76x0u, Linux 監聽模式]
 
 > **一句話定位（One-liner）**：**MediaTek MT7610U** 是 **AWUS036ACHM** 內部的 1T1R（單串流）雙頻晶片——一款平價 AC600（150 + 433 Mbps）無線網路卡，其 `mt76x0u` 驅動程式**自 4.19 起內建於 Linux 核心**。就像它的老大哥 MT7612U 一樣，在任何現代 Linux 上都是隨插即用。
 
-## 實測：ASUS GX10 / Ubuntu 24.04 ARM64
+## 實測：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17
 
-測試平台：ASUS Ascent GX10（NVIDIA GB10）、Ubuntu 24.04 LTS ARM64、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。AWUS036ACHM（USB ID `0e8d:7610`，韌體 `mt7610u.bin`）由內建的 `mt76x0u` 驅動，插上即可用，不需 DKMS。實測：monitor 2.4G / 5G ✅；injection 2.4G / 5G 皆 100%；AP 2.4G HT20 / 5G 80 MHz ✅，WPA2 與 WPA3 皆可用；STA+AP ✅（同頻道）、STA+monitor ✅；mesh ✅（2.4 GHz ch1 加入）；IBSS 未驗證（`iw` 有列出，但沒有加入網路）；P2P 未測試（需第二台設備）。第一輪曾需要純 802.11g／802.11a 才能開 AP（已由第二輪取代）；WPA3 需要 `sae_pwe=0` 才能讓 iPhone 7 Plus 連上、active monitor 🟡、handshake 端到端（皆為第一輪；第二輪未擷取 handshake）。
+測試平台：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia（第二輪：2026-11-23 至 2026-12-01）。AWUS036ACHM（USB ID `0e8d:7610`，韌體 `mt7610u.bin`）由內建的 `mt76x0u` 驅動，插上即可用，不需 DKMS。實測：monitor 2.4G / 5G ✅；injection 2.4G / 5G 皆 100%；AP 2.4G HT20 / 5G 80 MHz ✅，WPA2 與 WPA3 皆可用；STA+AP ✅（同頻道）、STA+monitor ✅；mesh ✅（2.4 GHz ch1 加入）；IBSS 未驗證（`iw` 有列出，但沒有加入網路）；P2P 未測試（需第二台設備）。第一輪曾需要純 802.11g／802.11a 才能開 AP（已由第二輪取代）；WPA3 需要 `sae_pwe=0` 才能讓 iPhone 7 Plus 連上、active monitor 🟡、handshake 端到端（皆為第一輪；第二輪未擷取 handshake）。
+
+## 實測：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 測試平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 內建的 `mt76x0u`，沒有安裝 DKMS 或原廠驅動。
+- AWUS036ACHM：隨插即用 ✅；監聽模式 ✅；封包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋監聽同時使用 ✅。
+- 資料來源：[ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](/alfa-network/ubuntu-x86-compatibility/) 的相容性總表。
 
 ## 概念：「小老弟」晶片
 
@@ -47,7 +53,7 @@ lsusb | grep 0e8d:7610
 sudo dmesg | grep mt76x0u | tail -3
 ```
 
-**預期輸出**（GX10 實測；匯流排／裝置編號與 `wlx` MAC 會因機器而異）：
+**預期輸出**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測；匯流排／裝置編號與 `wlx` MAC 會因機器而異）：
 
 ```text
 Bus 003 Device 005: ID 0e8d:7610 MediaTek Inc. WiFi
@@ -63,7 +69,7 @@ mt76x0u 3-1:1.0 wlx00c0caxxxxxx: renamed from wlan0
 iw dev
 ```
 
-**預期輸出**（範例；在 GX10 上介面名稱為 `wlx` + MAC）：
+**預期輸出**（範例；在測試主機上介面名稱為 `wlx` + MAC）：
 
 ```text
 phy#0
@@ -98,7 +104,7 @@ iw dev
 sudo airmon-ng start wlan0
 ```
 
-> 在 GX10 或任何由 NetworkManager 提供網路的桌機上，**請勿執行 `airmon-ng check kill`**；只對該網卡的 `wlx...` 介面使用 `iw`。
+> 在測試主機或任何由 NetworkManager 提供網路的桌機上，**請勿執行 `airmon-ng check kill`**；只對該網卡的 `wlx...` 介面使用 `iw`。
 
 注入檢查：
 

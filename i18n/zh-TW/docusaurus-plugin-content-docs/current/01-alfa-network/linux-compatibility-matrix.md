@@ -3,14 +3,14 @@ slug: linux-compatibility-matrix
 id: alfa-linux-compatibility-matrix
 title: ALFA Linux 相容性矩陣
 sidebar_position: 3
-description: 哪款 ALFA 無線網路卡能在哪個作業系統上運作——含驅動程式、晶片、內建於核心的版本需求，以及 ASUS GX10 / Ubuntu 24.04（kernel 6.17）的實測結果。
+description: 哪款 ALFA 無線網路卡能在哪個作業系統上運作——含驅動程式、晶片、內建於核心的版本需求，以及 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測結果。
 tags: [alfa, 相容性, kali, ubuntu, nethunter, 驅動程式]
 keywords: [ALFA 相容性, Kali Linux 無線網路卡, Ubuntu Wi-Fi 無線網路卡, NetHunter, MT7612U, RTL8812AU, kernel 版本]
 ---
 
 # ALFA Linux 相容性矩陣
 
-> **結論先行（Bottom line）**：九款無線網路卡在 **kernel ≥ 6.17** 上都由 **kernel 內建驅動程式**支援，插上即可用，**不需要 DKMS**（ASUS GX10 / Ubuntu 24.04 + kernel 6.17.0-1014-nvidia 實測）。MediaTek mt76 系列（ACM、ACHM、AXM、AXML）更早就內建（`mt76x2u` / `mt76x0u` 自 4.19、`mt7921u` 自 5.18）；Realtek 系列各有自己的起始版本（EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17），**kernel 低於該版本時才需要社群 DKMS 驅動程式**（ACM、ACHM、AXM、AXML 完全不需要 DKMS）。另有一項注意事項：AXM / AXML 的監聽模式與封包注入：**ARM 平台（kernel 6.17）：未驗證；Ubuntu 24.04 x86（kernel 7.0）：實測通過**（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。
+> **結論先行（Bottom line）**：九款無線網路卡在 **kernel ≥ 6.17** 上都由 **kernel 內建驅動程式**支援，插上即可用，**不需要 DKMS**（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測）。MediaTek mt76 系列（ACM、ACHM、AXM、AXML）更早就內建（`mt76x2u` / `mt76x0u` 自 4.19、`mt7921u` 自 5.18）；Realtek 系列各有自己的起始版本（EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17），**kernel 低於該版本時才需要社群 DKMS 驅動程式**（ACM、ACHM、AXM、AXML 完全不需要 DKMS）。另有一項注意事項：AXM / AXML 的監聽模式與封包注入：**ARM 平台（kernel 6.17）：未驗證；Ubuntu 24.04 x86（kernel 7.0）：實測通過**（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。
 
 > **x86 實測**：9 款網卡在 x86 筆電＋Ubuntu 24.04（kernel 7.0）上的實測結果，見 [ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](./ubuntu-x86-compatibility.md)。
 
@@ -38,7 +38,7 @@ flowchart TD
 
 ### 驅動程式與 DKMS 需求
 
-| 無線網路卡 | 晶片 | 驅動程式 | 內建於核心的版本 | 是否需要 DKMS | GX10 / Ubuntu 24.04 實測 | Kali Linux | NetHunter / Android |
+| 無線網路卡 | 晶片 | 驅動程式 | 內建於核心的版本 | 是否需要 DKMS | ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測 | Kali Linux | NetHunter / Android |
 |---|---|---|---|---|---|---|---|
 | AWUS036ACM | MT7612U | `mt76x2u` | ✅ 自 4.19 起 | 否 | ✅ 插上即用 | 未實機測試 | 未實機測試 |
 | AWUS036ACHM | MT7610U | `mt76x0u` | ✅ 自 4.19 起 | 否 | ✅ 插上即用 | 未實機測試 | 未實機測試 |
@@ -50,7 +50,7 @@ flowchart TD
 | AWUS036AXM | MT7921AUN | `mt7921u` | ✅ 自 5.18 起 | 否 | ✅ AP（2.4 / 5 / 6 GHz）／ WPA3 ／藍芽；監聽與注入：ARM（kernel 6.17）未驗證；x86（kernel 7.0）實測通過 | 未實機測試 | 未實機測試 |
 | AWUS036AXML | MT7921AUN | `mt7921u` | ✅ 自 5.18 起 | 否 | ✅ AP ／ WPA3 ／ 6 GHz ／藍芽（第一輪；第二輪待測）；監聽與注入：ARM（kernel 6.17）未驗證；x86（kernel 7.0）實測通過 | 未實機測試 | 未實機測試 |
 
-### 功能簡表（ASUS GX10 / Ubuntu 24.04 / kernel 6.17.0-1014-nvidia 實測）
+### 功能簡表（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測）
 
 第二輪：2026-11-23 至 2026-12-01，測試裝置為 iPhone。ACS（第二輪缺貨）與 AXML（第二輪待測）列的是第一輪結果（2026-11-16 至 2026-11-20）。注入百分比為 `aireplay-ng --test` 回應率。AP 與 WPA3：手機完成 WPA2／WPA3 交握。
 
@@ -63,10 +63,10 @@ flowchart TD
 | AWUS036EACS | ✅ / ✅ | ✅ 100% | ✅ 100% | ✅ HT20 ／ ✅ 80 MHz | ✅（2.4 + 5 GHz） |
 | AWUS036AX | ✅ / ✅ | ✅ 100% | ✅ 100% | ✅ ／ ✅ 80 MHz，Wi-Fi 6（HE） | ✅（2.4 + 5 GHz；5 GHz 為 WPA3 + HE） |
 | AWUS036AXER | ✅ / ✅ | ✅ 100% | ✅ 100% | ✅ ／ ✅ 80 MHz | ✅（2.4 + 5 GHz） |
-| AWUS036AXM | 未驗證 | 未驗證 | 未驗證 | ✅ HT20 ／ ✅ 80 MHz；✅ 6 GHz HE20 | ✅（2.4 + 5 + 6 GHz；只有 6 GHz HE20 為 WPA3 + HE） |
-| AWUS036AXML（第一輪；第二輪待測） | 未驗證 | 未驗證 | 未驗證 | ✅ ／ ✅ 80 MHz；✅ 6 GHz | ✅（2.4 + 6 GHz） |
+| AWUS036AXM | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | ✅ HT20 ／ ✅ 80 MHz；✅ 6 GHz HE20 | ✅（2.4 + 5 + 6 GHz；只有 6 GHz HE20 為 WPA3 + HE） |
+| AWUS036AXML（第一輪；第二輪待測） | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | ✅ ／ ✅ 80 MHz；✅ 6 GHz | ✅（2.4 + 6 GHz） |
 
-> AXM / AXML 的監聽模式與注入：在 GX10 / kernel 6.17 上，MT7921 的卡在監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始。兩者在**本機上都未驗證**——這不代表這兩張卡不能做監聽或注入。在 Ubuntu 24.04 x86（kernel 7.0）上兩者都實測通過（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。AXM 的 WPA3：2.4 與 5 GHz 時手機以 HT／VHT 速率連線；只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 擷取（`.22000`）在第一輪有七張卡通過（第二輪未擷取 handshake）。`hcxdumptool` 在網卡剛重新插上時可以被動擷取（ACM、ACHM、ACH、AX、AXER）。Kali Linux 與 NetHunter 皆未實機測試，僅在 Ubuntu（GX10）實測。
+> AXM / AXML 的監聽模式與注入：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，MT7921 的卡在監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始。兩者在**本機上都未驗證**——這不代表這兩張卡不能做監聽或注入。在 Ubuntu 24.04 x86（kernel 7.0）上兩者都實測通過（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。AXM 的 WPA3：2.4 與 5 GHz 時手機以 HT／VHT 速率連線；只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 擷取（`.22000`）在第一輪有七張卡通過（第二輪未擷取 handshake）。`hcxdumptool` 在網卡剛重新插上時可以被動擷取（ACM、ACHM、ACH、AX、AXER）。Kali Linux 與 NetHunter 皆未實機測試，僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測。
 
 ## 「內建於核心」對你意味著什麼
 
@@ -77,7 +77,7 @@ flowchart TD
 ## 各作業系統注意事項
 
 ### Kali Linux
-未實機測試（本表僅在 Ubuntu 24.04 + GX10 實測）。Kali（rolling 發行版）核心通常較新，kernel ≥ 6.17 時預期九款都可使用內建驅動程式；若你的 Kali 核心較舊，只有內建版本高於你核心的 Realtek 機型（ACH、ACS 6.14；EACS 6.2；AX、AXER 6.17）才需要社群 DKMS 驅動程式。Kali/NetHunter 未實機測試，版本判斷依 kernel 版本。完整教學：[Kali 設定指南](/alfa-network/linux-setup-kali/)。
+未實機測試（本表僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測）。Kali（rolling 發行版）核心通常較新，kernel ≥ 6.17 時預期九款都可使用內建驅動程式；若你的 Kali 核心較舊，只有內建版本高於你核心的 Realtek 機型（ACH、ACS 6.14；EACS 6.2；AX、AXER 6.17）才需要社群 DKMS 驅動程式。Kali/NetHunter 未實機測試，版本判斷依 kernel 版本。完整教學：[Kali 設定指南](/alfa-network/linux-setup-kali/)。
 
 ### Ubuntu
 **Ubuntu 24.04 + HWE / kernel 6.17 實測**：九款全部插上即可用，不需 DKMS。MediaTek 機型的內建需求較低（`mt7921u` 需 kernel ≥ 5.18）；Realtek 機型需 EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17。Ubuntu 24.04 GA kernel 6.8 內建 ACM、ACHM、AXM、AXML、EACS 的驅動；HWE 6.14 再加上 ACH、ACS；AX 與 AXER 需 kernel 6.17 以上。核心低於該版本時，Realtek 機型另需社群 DKMS 驅動程式。完整教學：[Ubuntu 設定指南](/alfa-network/linux-setup-ubuntu/)。
@@ -96,7 +96,7 @@ uname -r
 **預期輸出**（範例）：
 
 ```text
-6.17.0-1014-nvidia      # GX10 / Ubuntu 24.04 — 實測平台，全部內建
+6.17.0-1014-nvidia      # ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 / Ubuntu 24.04 — 實測平台，全部內建
 6.8.0-51-generic        # Ubuntu 24.04 GA — ACM / ACHM / AXM / AXML / EACS 內建；ACH、ACS、AX、AXER 需 DKMS
 6.14.0-27-generic       # Ubuntu 24.04 HWE — 再加上 ACH、ACS 內建；AX、AXER 仍需 DKMS
 5.15.0-91-generic       # Ubuntu 22.04 base — 低於 5.18，mt7921u 不可用

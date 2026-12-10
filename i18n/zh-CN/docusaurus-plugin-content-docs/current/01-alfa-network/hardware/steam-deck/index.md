@@ -12,7 +12,7 @@ keywords: [Steam Deck, UP Squared Pro, AWUS036ACH, RTL8812AU, wfb-ng, 无人机,
 
 > **一句话定位**：这是一个比较高端、专门的应用情境——用 UP Squared Pro 当机载边缘运算主机、Steam Deck 当掌上型地面控制站，中间通过 ALFA AWUS036ACH 创建一条长距离、低延迟的单向影像与遥测传输链路，常见于无人载具系统（UAS，例如自制空拍机、地面机器人）的研究与社区项目。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ASUS GX10／Ubuntu 24.04 ARM64／kernel 6.17 上进行，**Steam Deck、UP Squared Pro 与 wfb-ng尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。AWUS036ACH 的内核内置驱动（`rtw88_8812au`，kernel 6.14 起）在 GX10 上只验证过监听与数据包注入（2.4／5 GHz 均为 100%），并未验证 wfb-ng；下方是否需要 DKMS 驱动，取决于 SteamOS 的内核版本。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上进行，**Steam Deck、UP Squared Pro 与 wfb-ng尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。AWUS036ACH 的内核内置驱动（`rtw88_8812au`，kernel 6.14 起）在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上只验证过监听与数据包注入（2.4／5 GHz 均为 100%），并未验证 wfb-ng；下方是否需要 DKMS 驱动，取决于 SteamOS 的内核版本。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 
@@ -52,7 +52,7 @@ keywords: [Steam Deck, UP Squared Pro, AWUS036ACH, RTL8812AU, wfb-ng, 无人机,
 
 **ALFA AWUS036ACH** 使用的 Realtek RTL8812AU 芯片，搭配独立的功率放大器（PA）与信号放大器（LNA），加上双外置天线接口，因此是社区的 `wfb-ng` 设置中最常被提到的型号。
 
-> **老实说明**：Yupitek 并未实测 `wfb-ng`、Steam Deck 或 UP Squared Pro。其他型号（如 AWUS036AXML、AWUS036ACM）在 `wfb-ng` 框架下没有任何实测数据，这篇文章不对它们做推断；尤其 AXML 在 GX10 的实测中数据包注入未验证，不要依赖于注入的链路。如果你想尝试其他型号，建议先自行做小规模测试验证。
+> **老实说明**：Yupitek 并未实测 `wfb-ng`、Steam Deck 或 UP Squared Pro。其他型号（如 AWUS036AXML、AWUS036ACM）在 `wfb-ng` 框架下没有任何实测数据，这篇文章不对它们做推断；AXML 的数据包注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证。如果你想尝试其他型号，建议先自行做小规模测试验证。
 
 ---
 
@@ -151,7 +151,7 @@ SteamOS 有一个容易让人踩坑的机制：**A/B 分区覆盖**。每次进�
 - **解决方法**：只要想起来，随时运行 `sudo steamos-readonly enable` 补回来即可，不会有无法复原的问题，但建议养成安装完立刻重新激活的习惯，避免忘记。
 
 ### Q4：能不能用其他型号的 ALFA 网卡（AXML / ACM）试试看？
-- **原因**：Yupitek 并未实测 `wfb-ng`，本页只以 AWUS036ACH 为参考配置；AXML 在 GX10 的实测中数据包注入未验证，ACM 的注入成功率为 2.4 GHz 73%、5 GHz 90%（第二轮）。
+- **原因**：Yupitek 并未实测 `wfb-ng`，本页只以 AWUS036ACH 为参考配置；AXML 的数据包注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证；ACM 的注入成功率为 2.4 GHz 73%、5 GHz 90%（第二轮）。
 - **解决方法**：技术上可以尝试 ACM，但 AXML 不建议；请先自己做小规模、短距离的测试，确认延迟与可靠度符合你的需求后，再应用到正式场景。
 
 ---

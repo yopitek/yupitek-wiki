@@ -9,7 +9,14 @@ keywords: [RTL8832BU 驱动, RTL8852BU, AWUS036AX, rtl8852bu, Linux Wi-Fi 6, WPA
 
 # RTL8832BU 驱动指南（AWUS036AX / AWUS036AXER）
 
-> **一句话摘要**：**Realtek RTL8832BU** 是 **AWUS036AX** 及其 nano 版兄弟机型 **AWUS036AXER** 内部的 Wi-Fi 6（802.11ax）芯片。**kernel ≥ 6.17 起，内核内置 `rtw89_8852bu` 驱动**，插上即用，即可享有 AX1800 速度与 **WPA3** 支持（ASUS GX10、Ubuntu 24.04、kernel 6.17.0-1014-nvidia 实测，USB ID `0bda:b832`，固件 `rtw8852b_fw` 0.29.29.5）。只有旧内核（< 6.17）才需要构建社区的 `rtl8852bu` DKMS 驱动。内核内置驱动**实测支持监听模式与数据包注入**——请参阅[监听模式与数据包注入](#monitor-mode-and-injection)。
+> **一句话摘要**：**Realtek RTL8832BU** 是 **AWUS036AX** 及其 nano 版兄弟机型 **AWUS036AXER** 内部的 Wi-Fi 6（802.11ax）芯片。**kernel ≥ 6.17 起，内核内置 `rtw89_8852bu` 驱动**，插上即用，即可享有 AX1800 速度与 **WPA3** 支持（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测，USB ID `0bda:b832`，固件 `rtw8852b_fw` 0.29.29.5）。只有旧内核（< 6.17）才需要构建社区的 `rtl8852bu` DKMS 驱动。内核内置驱动**实测支持监听模式与数据包注入**——请参阅[监听模式与数据包注入](#monitor-mode-and-injection)。
+
+## 实测：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0
+
+- 测试平台：x86_64、Ubuntu 24.04.5 LTS、kernel 7.0（Ubuntu HWE），2026 年 12 月；使用 kernel 内建的 `rtw89_8852bu`，没有安装 DKMS 或原厂驱动。
+- AWUS036AX：即插即用 ✅；监听模式 ✅；数据包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋监听同时使用 ✅。
+- AWUS036AXER：即插即用 ✅；监听模式 ✅；数据包注入 2.4 GHz ✅／5 GHz ✅；AP WPA2 ✅／WPA3 ✅；STA＋监听同时使用 ✅。
+- 资料来源：[ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](/alfa-network/ubuntu-x86-compatibility/) 的兼容性总表。
 
 ## 概念：Wi-Fi 6，Realtek 风格
 
@@ -78,7 +85,7 @@ iw dev wlan0 link
 
 ## 监听模式与数据包注入 {#monitor-mode-and-injection}
 
-旧版社区 DKMS 驱动的 README 曾指出不支持监听模式；但 **kernel ≥ 6.17 的内核内置 `rtw89_8852bu` 在 GX10 实测支持监听模式**：
+旧版社区 DKMS 驱动的 README 曾指出不支持监听模式；但 **kernel ≥ 6.17 的内核内置 `rtw89_8852bu` 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测支持监听模式**：
 
 | 项目 | AWUS036AX | AWUS036AXER |
 |---|---|---|
@@ -90,7 +97,7 @@ iw dev wlan0 link
 | IBSS / Mesh | ❌ `iw` 未列出 | ❌ `iw` 未列出 |
 | Active monitor | N/A（第一轮） | N/A（第一轮） |
 
-测试平台：ASUS GX10、Ubuntu 24.04 ARM64、kernel 6.17.0-1014-nvidia（第二轮：2026-11-23 至 2026-12-01）。固件版本：第一轮为 0.29.29.5；第二轮 `rtw89` 未回报版本。USB：ALFA 官方规格为 USB 3.2 Gen 1；实测设备宣告 bcdUSB 2.00，测试经 USB 2.0 OTG 线；USB 3 未验证，重测待排。本机实测没有蓝牙接口；P2P 未测试。监听与注入指令：
+测试平台：ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia（第二轮：2026-11-23 至 2026-12-01）。固件版本：第一轮为 0.29.29.5；第二轮 `rtw89` 未回报版本。USB：ALFA 官方规格为 USB 3.2 Gen 1；实测设备宣告 bcdUSB 2.00，测试经 USB 2.0 OTG 线；USB 3 未验证，重测待排。本机实测没有蓝牙接口；P2P 未测试。监听与注入指令：
 
 ```bash
 IF=$(ls /sys/class/net | grep '^wlx' | head -1)
