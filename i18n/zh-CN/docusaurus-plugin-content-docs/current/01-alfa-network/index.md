@@ -65,7 +65,7 @@ flowchart TD
 | **RTL8832BU** | AWUS036AX / AWUS036AXER | ✅ `rtw89_8852bu`（自内核 6.17 起进入主线） | ✅ 监听 + 注入，双频均为 100 %（AX 与 AXER） | Wi-Fi 6 + AP 热点；AXER 接收能力最强 |
 | **RTL8821CU** | AWUS036EACS | ✅ `rtw88_8821cu`（自内核 6.2 起进入主线） | ✅ 监听 + 注入，双频均为 100 % | Wi-Fi + 蓝牙二合一，双频注入均为 100 % |
 
-这七种芯片在我们的测试平台（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia）上都使用内核内置驱动，不需要 DKMS。
+这七种芯片在我们的测试平台（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0）上都使用内核内置驱动，不需要 DKMS。
 
 > **你可能想知道**——*「什么是 DKMS？」* 它是一个系统，会在你的 Linux 内核每次更新时自动重新构建第三方驱动程序。只有当你的内核比上表所列版本更旧时才需要（例如 RTL8812AU 的驱动自内核 6.14 起已内置）；在旧内核上，DKMS 会让社区驱动在历次更新中保持可用。我们在 [Ubuntu 指南](/alfa-network/linux-setup-ubuntu/) 中逐步讲解。
 

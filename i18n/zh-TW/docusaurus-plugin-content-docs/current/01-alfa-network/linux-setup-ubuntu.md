@@ -17,7 +17,7 @@ keywords: [ALFA Ubuntu, 安裝 RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, AW
 
 在碰終端機之前，先了解*為什麼*不同環境的設定會不同。這裡有兩種情況：
 
-1. **kernel ≥ 6.17：全部內建**（各卡最低版本：ACM / ACHM 4.19、AXM / AXML 5.18、EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）——九款無線網路卡的驅動程式都已編譯進核心，插上 → 即可使用，**不需要 DKMS**。MediaTek：**MT7612U**（AWUS036ACM，`mt76x2u`）、**MT7610U**（AWUS036ACHM，`mt76x0u`）、**MT7921AUN**（AWUS036AXM / AXML，`mt7921u`，核心 5.18+ 即內建）；Realtek：**RTL8812AU**（ACH，`rtw88_8812au`）、**RTL8811AU**（ACS，`rtw88_8821au`）、**RTL8821CU**（EACS，`rtw88_8821cu`）、**RTL8832BU**（AX / AXER，`rtw89_8852bu`）。ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測。
+1. **kernel ≥ 6.17：全部內建**（各卡最低版本：ACM / ACHM 4.19、AXM / AXML 5.18、EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）——九款無線網路卡的驅動程式都已編譯進核心，插上 → 即可使用，**不需要 DKMS**。MediaTek：**MT7612U**（AWUS036ACM，`mt76x2u`）、**MT7610U**（AWUS036ACHM，`mt76x0u`）、**MT7921AUN**（AWUS036AXM / AXML，`mt7921u`，核心 5.18+ 即內建）；Realtek：**RTL8812AU**（ACH，`rtw88_8812au`）、**RTL8811AU**（ACS，`rtw88_8821au`）、**RTL8821CU**（EACS，`rtw88_8821cu`）、**RTL8832BU**（AX / AXER，`rtw89_8852bu`）。ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測。
 2. **舊 kernel：只有內建版本高於你 kernel 的 Realtek 機型需要 DKMS**（EACS < 6.2、ACH / ACS < 6.14、AX / AXER < 6.17）——這些驅動程式不在你的核心內，所以你編譯一次社群驅動程式，之後 **DKMS** 會在每次核心更新後自動重新建置。MediaTek 機型不受影響。
 
 ```mermaid

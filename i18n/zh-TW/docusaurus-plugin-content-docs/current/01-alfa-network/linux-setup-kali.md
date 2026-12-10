@@ -24,7 +24,7 @@ Ubuntu 把 Wi-Fi 無線網路卡當成*有禮貌的使用者端*：它們只擷�
 
 > **注意**：Kali/NetHunter 未實機測試，版本判斷依 kernel 版本。
 
-各卡內建起始版本（依 Linux Kernel Driver Database）：ACM（MT7612U）、ACHM（MT7610U）4.19；AXM、AXML（MT7921AUN(N)）5.18；EACS（RTL8821CU）6.2；ACH（RTL8812AU）、ACS（RTL8811AU）6.14；AX、AXER（RTL8832BU）6.17。用 `uname -r` 確認。一般 Kali rolling 核心通常夠新；ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上九款皆不需 DKMS。
+各卡內建起始版本（依 Linux Kernel Driver Database）：ACM（MT7612U）、ACHM（MT7610U）4.19；AXM、AXML（MT7921AUN(N)）5.18；EACS（RTL8821CU）6.2；ACH（RTL8812AU）、ACS（RTL8811AU）6.14；AX、AXER（RTL8832BU）6.17。用 `uname -r` 確認。一般 Kali rolling 核心通常夠新；ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上九款皆不需 DKMS。
 
 ```mermaid
 flowchart TD

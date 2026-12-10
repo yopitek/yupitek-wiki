@@ -17,7 +17,7 @@ keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 |---|---|
 | Chipset | MediaTek MT7921AUN |
 | Wi-Fi class | AXE3000 — up to 600 / 1200 / 1200 Mbps (2.4 / 5 / 6 GHz), per ALFA's spec sheet |
-| Bands | 2.4 + 5 + **6 GHz** (6 GHz verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) |
+| Bands | 2.4 + 5 + **6 GHz** (6 GHz verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0: the AXML accepted a phone at 6 GHz with both 20 MHz and 80 MHz) |
 | Interface | **USB-C** |
 | Antenna | 2 × external 5 dBi, RP-SMA |
 | Bluetooth | BT 5.2 (tested working) |

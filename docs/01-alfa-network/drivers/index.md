@@ -2,14 +2,14 @@
 id: alfa-drivers-index
 title: ALFA Driver Guides — Overview
 sidebar_position: 1
-description: Every ALFA Linux driver guide in one place — all seven chipsets are supported by in-kernel drivers (Realtek chipsets need kernel 6.2 / 6.14 / 6.17 or newer depending on the card; older kernels need a community DKMS driver), verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17.
+description: Every ALFA Linux driver guide in one place — all seven chipsets are supported by in-kernel drivers (Realtek chipsets need kernel 6.2 / 6.14 / 6.17 or newer depending on the card; older kernels need a community DKMS driver), verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0.
 tags: [alfa, drivers, linux, mt76, realtek, rtw88, rtw89, dkms]
 keywords: [ALFA drivers, AWUS036ACM driver, AWUS036ACH driver, MT7612U, RTL8812AU, rtw88, rtw89, DKMS, in-kernel]
 ---
 
 # ALFA Driver Guides — Overview
 
-> **Quick Summary**: Every ALFA wireless adapter on Linux is powered by one of **seven chipsets**, and **all of them are supported by in-kernel drivers** — the three MediaTek chipsets since kernel 4.19 / 5.18, and the four Realtek chipsets (`rtw88` / `rtw89`) from **kernel 6.2 (RTL8821CU), 6.14 (RTL8812AU, RTL8811AU) or 6.17 (RTL8832BU)**. We verified all nine adapters on an ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17: plug in and go, no DKMS. Only **kernels older than the chipset's in-kernel version need a community DKMS driver for the Realtek chipsets**. Find your chipset below and jump to its guide.
+> **Quick Summary**: Every ALFA wireless adapter on Linux is powered by one of **seven chipsets**, and **all of them are supported by in-kernel drivers** — the three MediaTek chipsets since kernel 4.19 / 5.18, and the four Realtek chipsets (`rtw88` / `rtw89`) from **kernel 6.2 (RTL8821CU), 6.14 (RTL8812AU, RTL8811AU) or 6.17 (RTL8832BU)**. We verified all nine adapters on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0: plug in and go, no DKMS. Only **kernels older than the chipset's in-kernel version need a community DKMS driver for the Realtek chipsets**. Find your chipset below and jump to its guide.
 
 ```mermaid
 flowchart LR

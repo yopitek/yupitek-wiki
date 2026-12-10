@@ -2,7 +2,7 @@
 id: alfa-driver-rtl8832bu
 title: RTL8832BU Driver Guide (AWUS036AX / AWUS036AXER)
 sidebar_position: 6
-description: RTL8832BU chipset deep-dive — the Wi-Fi 6 chipset behind the AWUS036AX and AWUS036AXER. In-kernel rtw89_8852bu on kernel 6.17+ with working monitor mode and injection (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17); DKMS only for older kernels.
+description: RTL8832BU chipset deep-dive — the Wi-Fi 6 chipset behind the AWUS036AX and AWUS036AXER. In-kernel rtw89_8852bu on kernel 6.17+ with working monitor mode and injection (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0); DKMS only for older kernels.
 tags: [alfa, drivers, rtl8832bu, rtw89, wifi-6, dkms, wpa3]
 keywords: [RTL8832BU driver, RTL8852BU, rtw89_8852bu, AWUS036AX, Wi-Fi 6 Linux, WPA3, monitor mode]
 ---

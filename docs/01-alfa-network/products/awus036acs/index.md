@@ -2,7 +2,7 @@
 id: alfa-product-awus036acs
 title: ALFA AWUS036ACS — Pocket-Size Dual-Band AC600
 sidebar_position: 9
-description: ALFA AWUS036ACS — tiny 55 mm RTL8811AU AC600 dual-band adapter with one 2 dBi external antenna. In-kernel rtw88_8821au on kernel 6.14+, tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17. The pocket Kali companion.
+description: ALFA AWUS036ACS — tiny 55 mm RTL8811AU AC600 dual-band adapter with one 2 dBi external antenna. In-kernel rtw88_8821au on kernel 6.14+, tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0. The pocket Kali companion.
 tags: [alfa, adapter, rtl8811au, ac433, portable]
 keywords: [AWUS036ACS, RTL8811AU, rtw88_8821au, pocket adapter, portable Kali adapter]
 ---

@@ -3,14 +3,14 @@ slug: linux-compatibility-matrix
 id: alfa-linux-compatibility-matrix
 title: ALFA Linux Compatibility Matrix
 sidebar_position: 3
-description: Which ALFA adapter works on which OS — Ubuntu, Kali Linux and NetHunter/Android — with driver, in-kernel version, DKMS requirement and real test results from ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17.
+description: Which ALFA adapter works on which OS — Ubuntu, Kali Linux and NetHunter/Android — with driver, in-kernel version, DKMS requirement and real test results from ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0.
 tags: [alfa, compatibility, kali, ubuntu, nethunter, drivers]
 keywords: [ALFA compatibility, Kali Linux adapter, Ubuntu Wi-Fi adapter, NetHunter, MT7612U, RTL8812AU, rtw88, rtw89]
 ---
 
 # ALFA Linux Compatibility Matrix
 
-> **Bottom Line Up Front**: All nine ALFA adapters are supported by **in-kernel drivers**. The MediaTek models (AWUS036ACM, ACHM, AXM, AXML) have been in the kernel since 4.19 / 5.18; the Realtek models are supported by the in-kernel `rtw88` / `rtw89` drivers from **kernel 6.2 (EACS), 6.14 (ACH, ACS) and 6.17 (AX, AXER)**. We tested all nine on an ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17: plug in and use, **no DKMS**. The community DKMS drivers are only needed for the Realtek models on kernels older than the version above for that card (ACM, ACHM, AXM and AXML never need DKMS). One caveat for the MT7921 models (AXM, AXML), monitor mode and packet injection: **ARM platform (kernel 6.17): unverified; Ubuntu 24.04 x86 (kernel 7.0): passed** (see the [x86 test page](./ubuntu-x86-compatibility.md)).
+> **Bottom Line Up Front**: All nine ALFA adapters are supported by **in-kernel drivers**. The MediaTek models (AWUS036ACM, ACHM, AXM, AXML) have been in the kernel since 4.19 / 5.18; the Realtek models are supported by the in-kernel `rtw88` / `rtw89` drivers from **kernel 6.2 (EACS), 6.14 (ACH, ACS) and 6.17 (AX, AXER)**. We tested all nine on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0: plug in and use, **no DKMS**. The community DKMS drivers are only needed for the Realtek models on kernels older than the version above for that card (ACM, ACHM, AXM and AXML never need DKMS). One caveat for the MT7921 models (AXM, AXML), monitor mode and packet injection: **ARM platform (kernel 6.17): unverified; Ubuntu 24.04 x86 (kernel 7.0): passed** (see the [x86 test page](./ubuntu-x86-compatibility.md)).
 
 > **x86 test results**: For our results on an x86 laptop with Ubuntu 24.04 (kernel 7.0), see [ALFA USB Adapters on Ubuntu 24.04 (x86) — Compatibility Test Results](./ubuntu-x86-compatibility.md).
 

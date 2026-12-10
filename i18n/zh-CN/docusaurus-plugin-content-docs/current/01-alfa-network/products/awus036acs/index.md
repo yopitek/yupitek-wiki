@@ -2,7 +2,7 @@
 id: alfa-product-awus036acs
 title: ALFA AWUS036ACS——口袋尺寸双频 AC600
 sidebar_position: 9
-description: ALFA AWUS036ACS——55 mm 迷你 RTL8811AU AC600 双频网卡适配器，配备一支 2 dBi 外置天线。kernel ≥ 6.14 内置 rtw88_8821au 驱动，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测。口袋型 Kali 好伙伴。
+description: ALFA AWUS036ACS——55 mm 迷你 RTL8811AU AC600 双频网卡适配器，配备一支 2 dBi 外置天线。kernel ≥ 6.14 内置 rtw88_8821au 驱动，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测。口袋型 Kali 好伙伴。
 tags: [alfa, 网卡适配器, rtl8811au, ac433, 便携式]
 keywords: [AWUS036ACS, RTL8811AU, rtw88_8821au, 口袋网卡适配器, 便携式 Kali 网卡适配器]
 ---

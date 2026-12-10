@@ -3,7 +3,7 @@ slug: wifi-adapter-comparison
 id: alfa-wifi-adapter-comparison
 title: ALFA 无线网卡对比——你该买哪一款？
 sidebar_position: 2
-description: 我们销售的每一款 ALFA USB Wi-Fi 网卡适配器并排对比——芯片组、Wi-Fi 等级、频段、最高速度、监听模式支持（含 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测）——以及按使用场景的推荐。
+description: 我们销售的每一款 ALFA USB Wi-Fi 网卡适配器并排对比——芯片组、Wi-Fi 等级、频段、最高速度、监听模式支持（含 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测）——以及按使用场景的推荐。
 tags: [alfa, 对比, wifi, 网卡适配器, 监听模式]
 keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡适配器, Kali 监听模式]
 ---
@@ -75,6 +75,6 @@ flowchart TD
 
 ## 如果无法决定——买 ACM
 
-AWUS036ACM 是社区共识之选：内核内置驱动、久经考验的监听模式 + 注入（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测可用）、双频、高功率，而且完全在学生预算之内。你会在[故障排查](/alfa-network/troubleshooting/)和[驱动](/alfa-network/drivers/mt7612u/)页面中到处看到它被称作「无聊但可靠的选择」——而在这个世界里，无聊意味着*它就是能用*。
+AWUS036ACM 是社区共识之选：内核内置驱动、久经考验的监听模式 + 注入（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测可用）、双频、高功率，而且完全在学生预算之内。你会在[故障排查](/alfa-network/troubleshooting/)和[驱动](/alfa-network/drivers/mt7612u/)页面中到处看到它被称作「无聊但可靠的选择」——而在这个世界里，无聊意味着*它就是能用*。
 
 下一步：在[兼容性矩阵](/alfa-network/linux-compatibility-matrix/)中核对你的操作系统，或直接进入 [Ubuntu](/alfa-network/linux-setup-ubuntu/) / [Kali](/alfa-network/linux-setup-kali/) 设置指南。

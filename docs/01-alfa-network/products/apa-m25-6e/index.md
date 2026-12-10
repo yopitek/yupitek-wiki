@@ -86,8 +86,8 @@ The `6135 MHz` line proves you are on the **6 GHz band** — the whole point of 
 
 | With | Result |
 |---|---|
-| AWUS036AXML (6 GHz radio, RP-SMA) | ✅ Perfect match — unlocks 6 GHz range (6 GHz tested working on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; round 1 results, round 2 pending) |
-| AWUS036AXM (RP-SMA) | ✅ Works on 2.4/5 GHz; 6 GHz HE20 AP verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 |
+| AWUS036AXML (6 GHz radio, RP-SMA) | ✅ Perfect match — unlocks 6 GHz range (6 GHz tested working on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; round 1 results, round 2 pending; on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0: the AXML accepted a phone at 6 GHz with both 20 MHz and 80 MHz) |
+| AWUS036AXM (RP-SMA) | ✅ Works on 2.4/5 GHz; 6 GHz HE20 AP verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0: the AXM accepted a phone at 20 MHz, but at 80 MHz the phone could not see the network |
 | Any ALFA adapter with RP-SMA antenna ports | ✅ Works (2.4/5 GHz) |
 | 6 GHz-only gear (Wi-Fi 6E APs) | ✅ Designed for it |
 | Adapters with integrated antennas (AXER, EACS) | ❌ No connector to attach to |

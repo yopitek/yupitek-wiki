@@ -24,7 +24,7 @@ Not every chipset can do both. On our ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, ker
 
 > **Note**: Kali/NetHunter were not tested on real hardware. The driver advice here is decided by kernel version only.
 
-In-kernel start versions (from the Linux Kernel Driver Database): ACM (MT7612U) and ACHM (MT7610U) 4.19; AXM and AXML (MT7921AUN) 5.18; EACS (RTL8821CU) 6.2; ACH (RTL8812AU) and ACS (RTL8811AU) 6.14; AX and AXER (RTL8832BU) 6.17. Check yours with `uname -r`. A current Kali rolling kernel is normally new enough for all nine; ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 had all nine working without DKMS.
+In-kernel start versions (from the Linux Kernel Driver Database): ACM (MT7612U) and ACHM (MT7610U) 4.19; AXM and AXML (MT7921AUN) 5.18; EACS (RTL8821CU) 6.2; ACH (RTL8812AU) and ACS (RTL8811AU) 6.14; AX and AXER (RTL8832BU) 6.17. Check yours with `uname -r`. A current Kali rolling kernel is normally new enough for all nine; ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 had all nine working without DKMS.
 
 ```mermaid
 flowchart TD

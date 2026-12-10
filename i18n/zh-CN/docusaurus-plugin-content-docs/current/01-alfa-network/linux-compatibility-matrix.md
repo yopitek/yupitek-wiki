@@ -3,7 +3,7 @@ slug: linux-compatibility-matrix
 id: alfa-linux-compatibility-matrix
 title: ALFA Linux 兼容性矩阵
 sidebar_position: 3
-description: 哪款 ALFA 网卡适配器能在哪个操作系统上工作——Kali Linux、Ubuntu 和 NetHunter/Android——含驱动、芯片组、内核内置状态，以及 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测结果。
+description: 哪款 ALFA 网卡适配器能在哪个操作系统上工作——Kali Linux、Ubuntu 和 NetHunter/Android——含驱动、芯片组、内核内置状态，以及 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 的实测结果。
 tags: [alfa, 兼容性, kali, ubuntu, nethunter, 驱动程序]
 keywords: [ALFA 兼容性, Kali Linux 网卡适配器, Ubuntu 无线网卡, NetHunter, MT7612U, RTL8812AU]
 ---
@@ -95,7 +95,7 @@ flowchart TD
 
 ### Kali Linux
 
-**未实机测试**（本次仅在 Ubuntu ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上实测）。从内核版本推断：Kali（滚动发行版）的内核通常较新，kernel ≥ 6.17 时九款应与 Ubuntu 一样内置驱动（更旧的内核则依各型号版本：EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）；若是旧内核且 DKMS 构建失败，请使用 **aircrack-ng** 维护的驱动仓库（如 `aircrack-ng/rtl8812au`），它们会跟进新内核。完整教程：[Kali 设置指南](/alfa-network/linux-setup-kali/)。
+**未实机测试**（本次仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上实测）。从内核版本推断：Kali（滚动发行版）的内核通常较新，kernel ≥ 6.17 时九款应与 Ubuntu 一样内置驱动（更旧的内核则依各型号版本：EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）；若是旧内核且 DKMS 构建失败，请使用 **aircrack-ng** 维护的驱动仓库（如 `aircrack-ng/rtl8812au`），它们会跟进新内核。完整教程：[Kali 设置指南](/alfa-network/linux-setup-kali/)。
 
 ### NetHunter / Android
 

@@ -2,7 +2,7 @@
 id: alfa-product-awus036axer
 title: ALFA AWUS036AXER — Wi-Fi 6 Nano (Internal Antenna)
 sidebar_position: 11
-description: ALFA AWUS036AXER — the 10.5 g Wi-Fi 6 nano adapter with internal antenna, RTL8832BU AX1800, WPA3 and USB 3.2. In-kernel rtw89_8852bu on kernel 6.17+, tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17.
+description: ALFA AWUS036AXER — the 10.5 g Wi-Fi 6 nano adapter with internal antenna, RTL8832BU AX1800, WPA3 and USB 3.2. In-kernel rtw89_8852bu on kernel 6.17+, tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0.
 tags: [alfa, adapter, rtl8832bu, wifi-6, nano, internal-antenna]
 keywords: [AWUS036AXER, RTL8832BU nano, rtw89_8852bu, 10.5g adapter, internal antenna Wi-Fi 6]
 ---

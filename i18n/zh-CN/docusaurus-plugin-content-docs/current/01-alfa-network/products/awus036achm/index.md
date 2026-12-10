@@ -2,7 +2,7 @@
 id: alfa-product-awus036achm
 title: ALFA AWUS036ACHM——平价双频 AC600
 sidebar_position: 7
-description: ALFA AWUS036ACHM——平价 MT7610U AC600 双频网卡适配器，内置于内核的驱动（mt76x0u），监听模式与数据包注入实测可用。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测。绝佳的平价 Kali 入门款。
+description: ALFA AWUS036ACHM——平价 MT7610U AC600 双频网卡适配器，内置于内核的驱动（mt76x0u），监听模式与数据包注入实测可用。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测。绝佳的平价 Kali 入门款。
 tags: [alfa, 网卡适配器, mt7610u, ac433, 平价]
 keywords: [AWUS036ACHM, MT7610U, 平价网卡适配器, AC600 Kali]
 ---

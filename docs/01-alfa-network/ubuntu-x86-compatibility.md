@@ -33,7 +33,7 @@ Legend: ✅ passed in our test, ❌ not supported, — not declared by the drive
 |---|---|---|---|---|---|---|
 | [AWUS036ACM](https://yupitek.com/en/products/alfa/awus036acm/) | `mt76x2u` | ✅ | ✅ | ✅ / ✅ | ✅ / ✅ | ✅ |
 | [AWUS036ACH](https://yupitek.com/en/products/alfa/awus036ach/) | `rtw88_8812au` | ✅ | ✅ | ✅ / ✅ | ✅ / ✅ | ✅ |
-| [AWUS036AXM](https://yupitek.com/en/products/alfa/awus036axm/) | `mt7921u` | ✅ | ✅ (note 1) | ✅ / ✅ (note 1) | ✅ / ✅ | ✅ |
+| [AWUS036AXM](https://yupitek.com/en/products/alfa/awus036axm/) | `mt7921u` | ✅ | ✅ (note 1) | ✅ / ✅ (note 1) | ✅ / ✅ | ✅ (note 4) |
 | [AWUS036AXML](https://yupitek.com/en/products/alfa/awus036axml/) | `mt7921u` | ✅ | ✅ (note 1) | ✅ / ✅ (note 1) | ✅ / ✅ | ✅ (note 2) |
 | [AWUS036AX](https://yupitek.com/en/products/alfa/awus036ax/) | `rtw89_8852bu` | ✅ | ✅ | ✅ / ✅ | ✅ / ✅ | ✅ |
 | [AWUS036AXER](https://yupitek.com/en/products/alfa/awus036axer/) | `rtw89_8852bu` | ✅ | ✅ | ✅ / ✅ | ✅ / ✅ | ✅ |
@@ -43,6 +43,7 @@ Legend: ✅ passed in our test, ❌ not supported, — not declared by the drive
 
 - **Note 1**: Monitor mode and packet injection on the AWUS036AXM / AXML: **Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified**.
 - **Note 2**: AWUS036AXML STA + monitor: monitor capture works; in one run the ping over the STA connection got no reply, and a re-test worked.
+- **Note 4**: AWUS036AXM STA + monitor: on the first run, ping over the STA connection got 0 replies out of 3; after re-plugging the adapter, a re-test got 3 replies out of 3; cause not determined.
 - We also tested a 6 GHz AP on the AWUS036AXM / AXML: the AXML accepted a phone at 6 GHz with both 20 MHz and 80 MHz; the AXM accepted a phone at 20 MHz, but at 80 MHz the phone could not see the network.
 - "STA + AP at the same time" is supported by only some of the drivers and is not listed here.
 

@@ -86,8 +86,8 @@ channel 37 (6135 MHz)
 
 | 搭配 | 结果 |
 |---|---|
-| AWUS036AXML（6 GHz 无线电，RP-SMA） | ✅ 完美匹配——解锁 6 GHz 覆盖（6 GHz 已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测可用；第一轮结果，第二轮待测） |
-| AWUS036AXM（RP-SMA） | ✅ 2.4/5 GHz 可用；6 GHz HE20 AP 已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测 |
+| AWUS036AXML（6 GHz 无线电，RP-SMA） | ✅ 完美匹配——解锁 6 GHz 覆盖（6 GHz 已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测可用；第一轮结果，第二轮待测；x86_64、Ubuntu 24.04.5 LTS、kernel 7.0：AXML 在 6 GHz（20 MHz 与 80 MHz）都能让手机连上） |
+| AWUS036AXM（RP-SMA） | ✅ 2.4/5 GHz 可用；6 GHz HE20 AP 已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测；x86_64、Ubuntu 24.04.5 LTS、kernel 7.0：AXM 在 6 GHz 20 MHz 可以连上，80 MHz 时手机看不到网络 |
 | 任何带 RP-SMA 天线端口的 ALFA 网卡适配器 | ✅ 可用（2.4/5 GHz） |
 | 仅 6 GHz 的设备（Wi-Fi 6E 接入点） | ✅ 为它而设计 |
 | 集成天线的网卡适配器（AXER、EACS） | ❌ 没有可连接的接口 |
