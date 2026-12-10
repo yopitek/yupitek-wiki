@@ -3,7 +3,7 @@ slug: wifi-adapter-comparison
 id: alfa-wifi-adapter-comparison
 title: ALFA 无线网卡对比——你该买哪一款？
 sidebar_position: 2
-description: 我们销售的每一款 ALFA USB Wi-Fi 网卡适配器并排对比——芯片组、Wi-Fi 等级、频段、最高速度、监听模式支持（含 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测）——以及按使用场景的推荐。
+description: 我们销售的每一款 ALFA USB Wi-Fi 网卡适配器并排对比——芯片组、Wi-Fi 等级、频段、最高速度，附 ARM64 与 x86_64 两个平台的监听与注入实测结果——以及按使用场景的推荐。
 tags: [alfa, 对比, wifi, 网卡适配器, 监听模式]
 keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡适配器, Kali 监听模式]
 ---
