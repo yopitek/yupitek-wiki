@@ -24,7 +24,7 @@ keywords: [MT7921AUN 驱动, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036AXM]
 | VIF | AXM ✅ STA + AP；AXML ✅（第一轮） |
 | WPA handshake 抓取 | 未验证（注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证） |
 | IBSS / Mesh | ❌ `iw` 未列出；Active monitor 🟡（第一轮）；P2P 未测试 |
-| 6 GHz | AXM ✅（第二轮：HE20 + WPA3，iPhone 15 Pro HE-MCS 11、2 串流；6 GHz 80 MHz 时 AP 可启动、手机客户端未验证；不宣称 160 MHz）；AXML ✅（第一轮：6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 连上） |
+| 6 GHz | AXM ✅（第二轮：HE20 + WPA3，iPhone 15 Pro HE-MCS 11、2 串流；6 GHz 80 MHz 时 AP 可启动、手机客户端未验证（ARM 平台，kernel 6.17）；Ubuntu 24.04 x86（kernel 7.0）：AXM 在 6 GHz 20 MHz 可以连上，80 MHz 时手机看不到网络；不宣称 160 MHz）；AXML ✅（第一轮：6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 连上） |
 | 蓝牙 | AXM ✅ 蓝牙 5.2（第二轮：HCI version 11，WiFi 与蓝牙可共存）；AXML ✅（第一轮：控制器 UP、扫到 31 个 BLE + 1 个经典蓝牙设备，Wi-Fi 与蓝牙可共存） |
 
 **监听与注入**：在本机，MT7921 的卡在监听模式收得到帧但**收不到 beacon**，因此 `aireplay-ng --test` 无法开始，`hcxdumptool` 也是 0 个 beacon。所以 AXM 与 AXML 的监听模式、注入、deauth 与 WPA handshake 抓取**在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上皆未验证**。这是本机在此内核与固件下的观察，并不代表这两张卡不能做监听或注入。监听模式后 `iw` 回报 txpower 3 dBm（第一轮）；若 AP 的 beacon 弱到手机看不到 SSID，请重新插拔网卡。不宣称发射功率。在 Ubuntu 24.04 x86（kernel 7.0）上，AXM 与 AXML 的监听模式（2.4 与 5 GHz 都收得到 beacon）与注入（`aireplay-ng --test` 2.4 与 5 GHz 皆 30/30）都实测通过（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)）。若在 ARM 平台上需要注入／handshake，请改用注入已验证的卡——ACM、ACHM、ACH、ACS、EACS、AX 或 AXER。

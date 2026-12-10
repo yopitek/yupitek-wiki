@@ -42,7 +42,7 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, Bluetooth 5.2 adapter, in-kernel WiFi 
 |---|---|---|---|
 | Monitor | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | — |
 | Injection | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | — |
-| AP | ✅ (HT20) | ✅ (80 MHz) | ✅ HE20 (iPhone 15 Pro, HE-MCS 11, 2 streams); HE80: the AP starts, a phone client was not verified |
+| AP | ✅ (HT20) | ✅ (80 MHz) | ✅ HE20 (iPhone 15 Pro, HE-MCS 11, 2 streams); HE80: the AP starts, a phone client was not verified (ARM platform, kernel 6.17); Ubuntu 24.04 x86 (kernel 7.0): the AXM accepted a phone at 20 MHz, but at 80 MHz the phone could not see the network |
 | WPA3-SAE (AP side) | ✅ (client at HT rates) | ✅ (client at VHT rates) | ✅ HE20 — **the only band where WPA3 + Wi-Fi 6 (HE) is proven** |
 
 | Advanced feature | Result |
@@ -72,7 +72,7 @@ Full test report: [AWUS036AXM on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6
 **Notes**:
 - Monitor mode and injection: on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 the card received frames in monitor mode but no beacons, so `aireplay-ng --test` could not start. This is an observation on this host, **not** a statement that the adapter cannot do monitor mode or injection; both are unverified here. `hcxdumptool` saw the same (0 beacons). On Ubuntu 24.04 x86 (kernel 7.0) monitor mode and injection passed (30/30 on 2.4 and 5 GHz).
 - WPA3: handshakes completed on 2.4, 5 and 6 GHz. On 2.4 and 5 GHz the phone connected with HT / VHT rates even with HE enabled on the AP, so do not read this as "WPA3 HE on all bands".
-- 6 GHz: HE20 with WPA3 verified (iPhone 15 Pro, HE-MCS 11, 2 streams). At 80 MHz on 6 GHz the AP starts but a phone client was not verified. 160 MHz is not claimed.
+- 6 GHz: HE20 with WPA3 verified (iPhone 15 Pro, HE-MCS 11, 2 streams). At 80 MHz on 6 GHz the AP starts but a phone client was not verified (ARM platform, kernel 6.17). Ubuntu 24.04 x86 (kernel 7.0): the AXM accepted a phone at 20 MHz, but at 80 MHz the phone could not see the network. 160 MHz is not claimed.
 - USB link as tested: 480M through a USB-A female to USB-C male OTG cable; the card has a USB 3 connector, USB 3 not verified. Throughput numbers and transmit power are not claimed.
 - Kali and NetHunter: not tested on real hardware.
 - On ARM hosts, if you need injection or handshake capture today, choose a card with verified injection (see the [comparison](/alfa-network/wifi-adapter-comparison/)).

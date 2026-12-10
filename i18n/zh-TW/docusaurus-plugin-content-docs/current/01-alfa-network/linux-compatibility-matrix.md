@@ -66,7 +66,7 @@ flowchart TD
 | AWUS036AXM | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | ✅ HT20 ／ ✅ 80 MHz；✅ 6 GHz HE20 | ✅（2.4 + 5 + 6 GHz；只有 6 GHz HE20 為 WPA3 + HE） |
 | AWUS036AXML（第一輪；第二輪待測） | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | ✅ ／ ✅ 80 MHz；✅ 6 GHz | ✅（2.4 + 6 GHz） |
 
-> AXM / AXML 的監聽模式與注入：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，MT7921 的卡在監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始。兩者在**本機上都未驗證**——這不代表這兩張卡不能做監聽或注入。在 Ubuntu 24.04 x86（kernel 7.0）上兩者都實測通過（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。AXM 的 WPA3：2.4 與 5 GHz 時手機以 HT／VHT 速率連線；只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 擷取（`.22000`）在第一輪有七張卡通過（第二輪未擷取 handshake）。`hcxdumptool` 在網卡剛重新插上時可以被動擷取（ACM、ACHM、ACH、AX、AXER）。Kali Linux 與 NetHunter 皆未實機測試，僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測。
+> AXM / AXML 的監聽模式與注入：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，MT7921 的卡在監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始。兩者在**本機上都未驗證**——這不代表這兩張卡不能做監聽或注入。在 Ubuntu 24.04 x86（kernel 7.0）上兩者都實測通過（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。AXM 的 WPA3：2.4 與 5 GHz 時手機以 HT／VHT 速率連線；只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 擷取（`.22000`）在第一輪有七張卡通過（第二輪未擷取 handshake）。`hcxdumptool` 在網卡剛重新插上時可以被動擷取（ACM、ACHM、ACH、AX、AXER）。Kali Linux 與 NetHunter 皆未實機測試，僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測。
 
 ## 「內建於核心」對你意味著什麼
 

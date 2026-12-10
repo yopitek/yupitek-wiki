@@ -42,7 +42,7 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 蓝牙 5.2 网卡适配器, 内置于�
 |---|---|---|---|
 | Monitor | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | — |
 | Injection | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | — |
-| AP 热点 | ✅（HT20） | ✅（80 MHz） | ✅ HE20（iPhone 15 Pro，HE-MCS 11，2 串流）；HE80：AP 可启动，手机客户端未验证 |
+| AP 热点 | ✅（HT20） | ✅（80 MHz） | ✅ HE20（iPhone 15 Pro，HE-MCS 11，2 串流）；HE80：AP 可启动，手机客户端未验证（ARM 平台，kernel 6.17）；Ubuntu 24.04 x86（kernel 7.0）：AXM 在 6 GHz 20 MHz 可以连上，80 MHz 时手机看不到网络 |
 | WPA3-SAE（AP 端） | ✅（客户端为 HT 速率） | ✅（客户端为 VHT 速率） | ✅ HE20——**唯一证实 WPA3 + Wi-Fi 6（HE）的频段** |
 
 | 高级功能 | 结果 |
@@ -72,7 +72,7 @@ iw dev
 **备注**：
 - 监听模式与注入：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，这张卡在监听模式收得到帧但收不到 beacon，因此 `aireplay-ng --test` 无法开始。这是本机的观察，**并不**代表这张卡不能做监听或注入；两者在此皆未验证。`hcxdumptool` 也一样（0 个 beacon）。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过。
 - WPA3：2.4、5、6 GHz 都完成握手。2.4 与 5 GHz 即使 AP 开了 HE，手机仍以 HT／VHT 速率连线，因此不要解读成「WPA3 全频段 HE」。
-- 6 GHz：HE20 搭配 WPA3 已验证（iPhone 15 Pro，HE-MCS 11，2 串流）。6 GHz 80 MHz 时 AP 可启动，但手机客户端未验证。不宣称 160 MHz。
+- 6 GHz：HE20 搭配 WPA3 已验证（iPhone 15 Pro，HE-MCS 11，2 串流）。6 GHz 80 MHz 时 AP 可启动，但手机客户端未验证（ARM 平台，kernel 6.17）。Ubuntu 24.04 x86（kernel 7.0）：AXM 在 6 GHz 20 MHz 可以连上，80 MHz 时手机看不到网络。不宣称 160 MHz。
 - 实测 USB 连接：经 USB-A 母转 USB-C 公 OTG 线为 480M；这张卡是 USB 3 接头，USB 3 未验证。不宣称吞吐量数字与发射功率。
 - Kali 与 NetHunter：未实机测试。
 - 若你现在就需要注入或 handshake 捕获，请选择注入已验证的卡（见[比较页](/alfa-network/wifi-adapter-comparison/)）。

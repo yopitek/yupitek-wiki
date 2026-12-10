@@ -14,7 +14,7 @@ keywords: [MT7921AU driver, MT7921AUN driver, mt7921u, AWUS036AXML, Wi-Fi 6E Lin
 ## Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17
 
 - Platform: ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel `6.17.0-1014-nvidia`. AXM: round 2 (2026-11-23 to 2026-12-01). AXML: round 1 results (2026-11-16 to 2026-11-20); round 2 pending. USB ID `0e8d:7961`, driver `mt7921u` (in-kernel).
-- AXM (round 2): AP on 2.4 GHz (HT20), 5 GHz (80 MHz) and 6 GHz (HE20, iPhone 15 Pro at HE-MCS 11, 2 streams); WPA3 handshakes on all three bands, with **WPA3 + Wi-Fi 6 (HE) proven only on 6 GHz HE20** (on 2.4 and 5 GHz the phone connected with HT / VHT rates); Bluetooth 5.2 (HCI version 11) and WiFi + BT coexistence; STA + AP. On 6 GHz at 80 MHz the AP starts but a phone client was not verified; 160 MHz is not claimed.
+- AXM (round 2): AP on 2.4 GHz (HT20), 5 GHz (80 MHz) and 6 GHz (HE20, iPhone 15 Pro at HE-MCS 11, 2 streams); WPA3 handshakes on all three bands, with **WPA3 + Wi-Fi 6 (HE) proven only on 6 GHz HE20** (on 2.4 and 5 GHz the phone connected with HT / VHT rates); Bluetooth 5.2 (HCI version 11) and WiFi + BT coexistence; STA + AP. On 6 GHz at 80 MHz the AP starts but a phone client was not verified (ARM platform, kernel 6.17); Ubuntu 24.04 x86 (kernel 7.0): the AXM accepted a phone at 20 MHz, but at 80 MHz the phone could not see the network; 160 MHz is not claimed.
 - AXML (round 1): AP 2.4 GHz and 5 GHz (80 MHz), WPA3-SAE, VIF; **6 GHz AP verified** (WPA3-SAE AP on ch37 / 6135 MHz, iPhone 15 Pro joined at 802.11ax); **Bluetooth verified** (controller up, 31 BLE + 1 classic device scanned, WiFi + BT coexist).
 - IBSS and mesh are not listed by `iw`; active monitor 🟡 (round 1); P2P not tested.
 
