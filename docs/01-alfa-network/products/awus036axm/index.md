@@ -18,7 +18,7 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, Bluetooth 5.2 adapter, in-kernel WiFi 
 | Chipset | MediaTek MT7921AUN (same `mt7921u` driver family as the AXML's MT7921AUN) |
 | Wi-Fi class | Wi-Fi 6E, AXE3000 class — up to 600 / 1200 / 1200 Mbps (2.4 / 5 / 6 GHz), per ALFA's spec sheet |
 | Interface | USB 3.2 (tested through a USB 2.0 OTG cable at 480M; USB 3 not verified) |
-| Bands | 2.4 + 5 + 6 GHz (all three tested as an AP on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0: AP passed, and on 6 GHz AP the AXM accepted a phone at 20 MHz, but at 80 MHz the phone could not see the network) |
+| Bands | 2.4 + 5 + 6 GHz (all three tested as an AP on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0, 6 GHz AP: the AXM accepted a phone at 20 MHz, but at 80 MHz the phone could not see the network) |
 | Antenna | 2 × external 5 dBi, RP-SMA |
 | Bluetooth | **BT 5.2** (tested: HCI version 11) |
 | MIMO | 2×2 |

@@ -3,7 +3,7 @@ slug: linux-setup-ubuntu
 id: alfa-linux-setup-ubuntu
 title: ALFA 無線網路卡在 Ubuntu 上的完整設定指南
 sidebar_position: 4
-description: 每款 ALFA Wi-Fi 無線網路卡的逐步 Ubuntu 設定——kernel ≥ 6.17（Ubuntu 24.04 + 6.17 實測）九款全部內建驅動程式、插上即用；各卡有自己的最低 kernel 版本，kernel 低於該版本的 Realtek 晶片才需 DKMS 安裝。
+description: 每款 ALFA Wi-Fi 無線網路卡的逐步 Ubuntu 設定——kernel ≥ 6.17（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測）九款全部內建驅動程式、插上即用；各卡有自己的最低 kernel 版本，kernel 低於該版本的 Realtek 晶片才需 DKMS 安裝。
 tags: [alfa, ubuntu, dkms, 驅動程式, 設定]
 keywords: [ALFA Ubuntu, 安裝 RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, AWUS036ACM Ubuntu]
 ---
