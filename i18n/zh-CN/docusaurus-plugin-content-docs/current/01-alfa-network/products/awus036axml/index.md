@@ -40,8 +40,8 @@ keywords: [AWUS036AXML, Wi-Fi 6E 网卡适配器, 6 GHz, USB-C, AXE3000]
 
 | 功能 | 2.4 GHz | 5 GHz |
 |---|---|---|
-| Monitor | 未验证 | 未验证 |
-| Injection | 未验证 | 未验证 |
+| Monitor | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 |
+| Injection | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 |
 | AP 热点 | ✅ | ✅（80 MHz） |
 
 | 高级功能 | 结果 |
@@ -49,7 +49,7 @@ keywords: [AWUS036AXML, Wi-Fi 6E 网卡适配器, 6 GHz, USB-C, AXE3000]
 | WPA3-SAE（AP 端） | ✅ iPhone 15 Pro 在 2.4 GHz 连入（`sae_pwe=0`、`MFP: yes`）；6 GHz 也成功（见下列）；5 GHz 与 WPA3 客户端未测试 |
 | 6 GHz | ✅ 以 AXML 作为 AP 实测：ch37 / 6135 MHz 的 WPA3-SAE（H2E、`sae_pwe=1`）AP，iPhone 15 Pro 以 802.11ax（HE-NSS 2）加入并取得 IP。办公室没有 6 GHz AP（6 GHz 扫描扫到 0 个 BSS），所以 6 GHz 客户端模式与 6 GHz 监听捕获皆未测试 |
 | 蓝牙 | ✅ 实测：控制器可启动（HCI 5.2），扫描到 31 个 BLE + 1 个经典蓝牙设备，WiFi 与蓝牙可共存 |
-| WPA handshake 捕获 | 未验证（注入未验证） |
+| WPA handshake 捕获 | 未验证（注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证） |
 | VIF | ✅ |
 | Active monitor | 🟡 `iw` 接受设置，ACK 未验证 |
 | IBSS（Ad-hoc） | ❌ `iw` 未列出 |
@@ -166,7 +166,7 @@ AXML 原厂的偶极天线已经够用，但[三频面板天线](/alfa-network/p
 
 | 平台 | 支持 | 注意事项 |
 |---|---|---|
-| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 第一轮已实测（AP、WPA3 AP、6 GHz AP、蓝牙） | 监听与注入未验证；客户端模式未测试 |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ 第一轮已实测（AP、WPA3 AP、6 GHz AP、蓝牙） | 监听与注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证；客户端模式未测试 |
 | Ubuntu 24.04 x86（kernel 7.0） | ✅ 监听与注入已实测（2.4 / 5 GHz） | 注入 `aireplay-ng --test` 皆 30/30（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)） |
 | Ubuntu / Kali（其他版本） | ✅ 内置于内核（kernel 5.18+） | 我们未测试 |
 | NetHunter / Android | 未测试 | 手机上需要 5.18+ 的 kernel |

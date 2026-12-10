@@ -80,7 +80,7 @@ The `6135 MHz` line proves you are on the **6 GHz band** — the whole point of 
 
 - **6 GHz link pairs**: for a full 6 GHz point-to-point link you need 6 GHz-capable gear on both ends (AP + client). The panel is the client-side piece.
 - **Polarization discipline**: keep both ends' polarization vertical (or both horizontal). A 90° mismatch wastes more gain than the antenna provides.
-- **Lab experiments**: use the panel with monitor mode to focus a capture field down one direction — great for wireless-communication coursework. Note that on the AWUS036AXML (round 1 results; round 2 pending) and the AWUS036AXM, monitor mode and packet injection are unverified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; for capture work pair a panel with an adapter that has verified monitor mode (e.g. AWUS036ACH or AWUS036AX).
+- **Lab experiments**: use the panel with monitor mode to focus a capture field down one direction — great for wireless-communication coursework. Note that for the AWUS036AXML (round 1 results; round 2 pending) and the AWUS036AXM, monitor mode and packet injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified; for capture work on an ARM host, pair a panel with an adapter whose monitor mode is verified on ARM (e.g. AWUS036ACH or AWUS036AX).
 
 ## Compatibility
 

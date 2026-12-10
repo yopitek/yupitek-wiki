@@ -146,7 +146,7 @@ sudo aireplay-ng --test $IF
 | Kali Linux | ✅ (not tested on real hardware by us) | In-kernel on kernel ≥ 6.17 |
 | NetHunter / Android | ⚠️ | Not tested; Realtek, may not build on phone kernels |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.17; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.17; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 were tested |
 
 ## Troubleshooting
 
@@ -162,6 +162,6 @@ sudo aireplay-ng --test $IF
 
 - [RTL8832BU driver page](/alfa-network/drivers/rtl8832bu/)
 - [AWUS036AXER](/alfa-network/products/awus036axer/) — the nano Wi-Fi 6 variant (same chip)
-- [AWUS036AXM](/alfa-network/products/awus036axm/) — the MediaTek Wi-Fi 6E + Bluetooth 5.2 model (monitor and injection unverified on the tested kernel)
+- [AWUS036AXM](/alfa-network/products/awus036axm/) — the MediaTek Wi-Fi 6E + Bluetooth 5.2 model (monitor and injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified)
 - [Ubuntu setup guide](/alfa-network/linux-setup-ubuntu/) / [Kali setup guide](/alfa-network/linux-setup-kali/)
 - [Adapter comparison](/alfa-network/wifi-adapter-comparison/)

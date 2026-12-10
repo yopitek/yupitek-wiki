@@ -121,7 +121,7 @@ sudo aireplay-ng --test --ignore-negative-one $IF
 
 ### Travel rig
 
-Pair the fold-out antenna (it stays attached in transit) with a [Jetson](/alfa-network/hardware/jetson/) or laptop for a portable capture/analysis station (we only tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17). Fold the antenna, drop it in the pocket, done.
+Pair the fold-out antenna (it stays attached in transit) with a [Jetson](/alfa-network/hardware/jetson/) or laptop for a portable capture/analysis station (we only tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0). Fold the antenna, drop it in the pocket, done.
 
 ## Compatibility
 
@@ -133,7 +133,7 @@ Pair the fold-out antenna (it stays attached in transit) with a [Jetson](/alfa-n
 | Kali Linux | ✅ (not tested on real hardware by us) | In-kernel on kernel ≥ 6.14 |
 | NetHunter / Android | 🔧 | Not tested; Realtek, so not guaranteed |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.14; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.14; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 were tested |
 
 ## Troubleshooting
 

@@ -62,8 +62,8 @@ flowchart TD
 | AWUS036EACS | ✅ / ✅ | ✅ 100 % | ✅ 100 % | ✅ HT20 / ✅ 80 MHz | ✅（2.4 + 5 GHz） |
 | AWUS036AX | ✅ / ✅ | ✅ 100 % | ✅ 100 % | ✅ / ✅ 80 MHz，Wi-Fi 6（HE） | ✅（2.4 + 5 GHz；5 GHz 为 WPA3 + HE） |
 | AWUS036AXER | ✅ / ✅ | ✅ 100 % | ✅ 100 % | ✅ / ✅ 80 MHz | ✅（2.4 + 5 GHz） |
-| AWUS036AXM | 未验证 | 未验证 | 未验证 | ✅ HT20 / ✅ 80 MHz；✅ 6 GHz HE20 | ✅（2.4 + 5 + 6 GHz；WPA3 + HE 仅 6 GHz HE20） |
-| AWUS036AXML（第一轮；第二轮待测） | 未验证 | 未验证 | 未验证 | ✅ / ✅ 80 MHz；✅ 6 GHz | ✅（2.4 + 6 GHz） |
+| AWUS036AXM | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | ✅ HT20 / ✅ 80 MHz；✅ 6 GHz HE20 | ✅（2.4 + 5 + 6 GHz；WPA3 + HE 仅 6 GHz HE20） |
+| AWUS036AXML（第一轮；第二轮待测） | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | ✅ / ✅ 80 MHz；✅ 6 GHz | ✅（2.4 + 6 GHz） |
 
 > AXM / AXML 的监听模式与注入：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，MT7921 的卡在监听模式收得到帧但收不到 beacon，因此 `aireplay-ng --test` 无法开始。两者**在本机未验证**——这并不代表这两张卡不能做监听或注入。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过（见 [x86 实测页](./ubuntu-x86-compatibility.md)）。AXM 的 WPA3：2.4 与 5 GHz 手机以 HT／VHT 速率连线；只有 6 GHz HE20 证实 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 捕获（`.22000`）于第一轮在 7 张卡上通过（第二轮未抓 handshake）。`hcxdumptool` 在网卡刚重插时可以被动捕获（ACM、ACHM、ACH、AX、AXER）。P2P（Wi-Fi Direct）未测试（需第二台设备）。
 

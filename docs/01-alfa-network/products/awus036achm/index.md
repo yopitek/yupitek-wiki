@@ -138,7 +138,7 @@ The RP-SMA ports accept [ALFA antennas](/alfa-network/products/apa-m25/) if you 
 | Ubuntu (other versions) | ✅ | In-kernel since 4.19 |
 | NetHunter / Android | ✅ In-kernel (not tested on real hardware by us) | |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel driver; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel driver; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 were tested |
 
 ## Troubleshooting
 

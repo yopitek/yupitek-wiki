@@ -40,8 +40,8 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 蓝牙 5.2 网卡适配器, 内置于�
 
 | 功能 | 2.4 GHz | 5 GHz | 6 GHz |
 |---|---|---|---|
-| Monitor | 未验证 | 未验证 | — |
-| Injection | 未验证 | 未验证 | — |
+| Monitor | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | — |
+| Injection | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | — |
 | AP 热点 | ✅（HT20） | ✅（80 MHz） | ✅ HE20（iPhone 15 Pro，HE-MCS 11，2 串流）；HE80：AP 可启动，手机客户端未验证 |
 | WPA3-SAE（AP 端） | ✅（客户端为 HT 速率） | ✅（客户端为 VHT 速率） | ✅ HE20——**唯一证实 WPA3 + Wi-Fi 6（HE）的频段** |
 
@@ -51,8 +51,8 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 蓝牙 5.2 网卡适配器, 内置于�
 | WPA3 客户端 | 未测试 |
 | iPhone 7 Plus 需要 `sae_pwe=0` | 第一轮需要（第一轮） |
 | 蓝牙 | ✅ 蓝牙 5.2（HCI version 11）；WiFi 与蓝牙可共存 |
-| WPA handshake 捕获 | 未验证（第二轮未抓 handshake；第一轮无法进行注入） |
-| VIF | ✅ STA + AP；🟡 STA + monitor 可建立，监听未验证 |
+| WPA handshake 捕获 | 未验证（第二轮未抓 handshake；第一轮无法进行注入；注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证） |
+| VIF | ✅ STA + AP；🟡 STA + monitor 可建立；监听：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 |
 | Active monitor | 🟡 `iw` 接受设置，ACK 未验证（第一轮） |
 | IBSS（Ad-hoc） | ❌ `iw` 未列出 |
 | Mesh（802.11s） | ❌ `iw` 未列出 |
@@ -134,7 +134,7 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 
 | 平台 | 支持 | 注意事项 |
 |---|---|---|
-| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ AP（2.4 / 5 / 6 GHz）/ WPA3 / 蓝牙已实测 | 监听与注入未验证 |
+| ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 | ✅ AP（2.4 / 5 / 6 GHz）/ WPA3 / 蓝牙已实测 | 监听与注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 |
 | Ubuntu 24.04 x86（kernel 7.0） | ✅ 监听与注入已实测（2.4 / 5 GHz） | 注入 `aireplay-ng --test` 皆 30/30（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)） |
 | Ubuntu / Kali（其他版本） | ✅ 内置于内核（kernel 5.18+） | 我们未测试 |
 | NetHunter / Android | 未测试 | 手机上需要 5.18+ 的 kernel |

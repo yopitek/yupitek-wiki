@@ -12,7 +12,7 @@ keywords: [Unitree ALFA, 宇树 机器狗 无线网卡, Go2 遥测, AWUS036AXML 
 
 > **一句话定位**：Unitree 机器狗（Go2、B2、A1）机载的是 NVIDIA Jetson，但随附的内置 Wi-Fi 天线很弱。装上一支搭配外置天线的 ALFA 无线网卡，能把机器人的无线控制链接范围，从「只能跟着你在房间里走」变成「在场地另一端也能稳定指挥它」。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上进行，**Unitree 机器人尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。机器人上的实际距离与延迟都未测量。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上进行，**Unitree 机器人尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。机器人上的实际距离与延迟都未测量。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 

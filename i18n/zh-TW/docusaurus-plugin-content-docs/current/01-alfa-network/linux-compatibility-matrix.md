@@ -63,8 +63,8 @@ flowchart TD
 | AWUS036EACS | ✅ / ✅ | ✅ 100% | ✅ 100% | ✅ HT20 ／ ✅ 80 MHz | ✅（2.4 + 5 GHz） |
 | AWUS036AX | ✅ / ✅ | ✅ 100% | ✅ 100% | ✅ ／ ✅ 80 MHz，Wi-Fi 6（HE） | ✅（2.4 + 5 GHz；5 GHz 為 WPA3 + HE） |
 | AWUS036AXER | ✅ / ✅ | ✅ 100% | ✅ 100% | ✅ ／ ✅ 80 MHz | ✅（2.4 + 5 GHz） |
-| AWUS036AXM | 未驗證 | 未驗證 | 未驗證 | ✅ HT20 ／ ✅ 80 MHz；✅ 6 GHz HE20 | ✅（2.4 + 5 + 6 GHz；只有 6 GHz HE20 為 WPA3 + HE） |
-| AWUS036AXML（第一輪；第二輪待測） | 未驗證 | 未驗證 | 未驗證 | ✅ ／ ✅ 80 MHz；✅ 6 GHz | ✅（2.4 + 6 GHz） |
+| AWUS036AXM | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | ✅ HT20 ／ ✅ 80 MHz；✅ 6 GHz HE20 | ✅（2.4 + 5 + 6 GHz；只有 6 GHz HE20 為 WPA3 + HE） |
+| AWUS036AXML（第一輪；第二輪待測） | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | ✅ ／ ✅ 80 MHz；✅ 6 GHz | ✅（2.4 + 6 GHz） |
 
 > AXM / AXML 的監聽模式與注入：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，MT7921 的卡在監聽模式收得到訊框但收不到 beacon，因此 `aireplay-ng --test` 無法開始。兩者在**本機上都未驗證**——這不代表這兩張卡不能做監聽或注入。在 Ubuntu 24.04 x86（kernel 7.0）上兩者都實測通過（見 [x86 實測頁](./ubuntu-x86-compatibility.md)）。AXM 的 WPA3：2.4 與 5 GHz 時手機以 HT／VHT 速率連線；只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）。端到端 WPA handshake 擷取（`.22000`）在第一輪有七張卡通過（第二輪未擷取 handshake）。`hcxdumptool` 在網卡剛重新插上時可以被動擷取（ACM、ACHM、ACH、AX、AXER）。Kali Linux 與 NetHunter 皆未實機測試，僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測。
 
@@ -77,7 +77,7 @@ flowchart TD
 ## 各作業系統注意事項
 
 ### Kali Linux
-未實機測試（本表僅在 Ubuntu 24.04 + ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測）。Kali（rolling 發行版）核心通常較新，kernel ≥ 6.17 時預期九款都可使用內建驅動程式；若你的 Kali 核心較舊，只有內建版本高於你核心的 Realtek 機型（ACH、ACS 6.14；EACS 6.2；AX、AXER 6.17）才需要社群 DKMS 驅動程式。Kali/NetHunter 未實機測試，版本判斷依 kernel 版本。完整教學：[Kali 設定指南](/alfa-network/linux-setup-kali/)。
+未實機測試（本表僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測）。Kali（rolling 發行版）核心通常較新，kernel ≥ 6.17 時預期九款都可使用內建驅動程式；若你的 Kali 核心較舊，只有內建版本高於你核心的 Realtek 機型（ACH、ACS 6.14；EACS 6.2；AX、AXER 6.17）才需要社群 DKMS 驅動程式。Kali/NetHunter 未實機測試，版本判斷依 kernel 版本。完整教學：[Kali 設定指南](/alfa-network/linux-setup-kali/)。
 
 ### Ubuntu
 **Ubuntu 24.04 + HWE / kernel 6.17 實測**：九款全部插上即可用，不需 DKMS。MediaTek 機型的內建需求較低（`mt7921u` 需 kernel ≥ 5.18）；Realtek 機型需 EACS ≥ 6.2、ACH / ACS ≥ 6.14、AX / AXER ≥ 6.17。Ubuntu 24.04 GA kernel 6.8 內建 ACM、ACHM、AXM、AXML、EACS 的驅動；HWE 6.14 再加上 ACH、ACS；AX 與 AXER 需 kernel 6.17 以上。核心低於該版本時，Realtek 機型另需社群 DKMS 驅動程式。完整教學：[Ubuntu 設定指南](/alfa-network/linux-setup-ubuntu/)。

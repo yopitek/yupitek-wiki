@@ -12,7 +12,7 @@ keywords: [Raspberry Pi ALFA, 樹莓派 無線網路卡, AWUS036ACH 樹莓派, A
 
 > **一句話定位**：Raspberry Pi 內建的 Wi-Fi 只有單天線，訊號弱、範圍小。裝上一支 ALFA 無線網路卡，就能把 Pi 變成一台平價的 Wi-Fi 實驗室工作站——拿來擷取封包做課堂作業，或當成一個真正有訊號範圍的無線基地台。
 
-> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上進行，**Raspberry Pi尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。請僅在您自己擁有或已獲授權的網路上測試。
+> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上進行，**Raspberry Pi尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。請僅在您自己擁有或已獲授權的網路上測試。
 
 ## 這篇文章適合你嗎？
 

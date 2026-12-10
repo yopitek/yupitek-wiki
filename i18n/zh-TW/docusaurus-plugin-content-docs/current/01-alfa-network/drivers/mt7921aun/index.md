@@ -17,13 +17,13 @@ keywords: [MT7921AUN 驅動程式, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036
 
 | 項目 | AWUS036AXM（第二輪） | AWUS036AXML（第一輪；第二輪待測） |
 |---|---|---|
-| Monitor 2.4G / 5G | 未驗證 / 未驗證 | 未驗證 / 未驗證 |
-| Injection 2.4G / 5G | 未驗證 / 未驗證 | 未驗證 / 未驗證 |
+| Monitor 2.4G / 5G | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 |
+| Injection 2.4G / 5G | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 |
 | AP 2.4G / 5G | ✅ HT20 / ✅ 80 MHz | ✅ / ✅（80 MHz） |
 | 6 GHz | ✅ HE20 AP（iPhone 15 Pro，HE-MCS 11，2 串流）；HE80：AP 可啟動，手機用戶端未驗證 | ✅ 實測可運作（6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 連上） |
 | WPA3-SAE（AP 端） | ✅ 2.4／5／6 GHz 皆完成交握；**只有 6 GHz HE20 證實 WPA3 + Wi-Fi 6（HE）**（2.4／5 GHz 用戶端為 HT／VHT） | ✅（2.4 + 6 GHz） |
-| VIF | ✅ STA+AP；🟡 STA+monitor 可建立，監聽未驗證 | ✅ |
-| WPA handshake 擷取 | 未驗證（第二輪未擷取 handshake） | 未驗證（注入未驗證） |
+| VIF | ✅ STA+AP；🟡 STA+monitor 可建立；監聽：Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證 | ✅ |
+| WPA handshake 擷取 | 未驗證（第二輪未擷取 handshake） | 未驗證（注入：Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證） |
 | Active monitor | 🟡（第一輪） | 🟡 |
 | IBSS / mesh | ❌（`iw` 沒有列出） | ❌（`iw` 沒有列出） |
 | P2P | 未測試（需第二台設備） | 未測試（需第二台設備） |

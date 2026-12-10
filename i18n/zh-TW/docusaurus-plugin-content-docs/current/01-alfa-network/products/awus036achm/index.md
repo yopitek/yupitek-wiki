@@ -138,7 +138,7 @@ sudo aireplay-ng --test $IF
 | Ubuntu（其他版本） | ✅ | 自 4.19 起內建於核心 |
 | NetHunter / Android | ✅ 內建於核心（我們未實機測試） | |
 | Windows | 我們未測試 | ALFA 官方驅動程式 |
-| Raspberry Pi / Jetson | 我們未測試 | 內建於核心驅動；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測 |
+| Raspberry Pi / Jetson | 我們未測試 | 內建於核心驅動；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測 |
 
 ## 疑難排解
 

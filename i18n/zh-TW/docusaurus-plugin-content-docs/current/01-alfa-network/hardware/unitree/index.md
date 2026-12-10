@@ -12,7 +12,7 @@ keywords: [Unitree ALFA, 宇樹 機器狗 無線網路卡, Go2 遙測, AWUS036AX
 
 > **一句話定位**：Unitree 機器狗（Go2、B2、A1）機載的是 NVIDIA Jetson，但隨附的內建 Wi-Fi 天線很弱。裝上一支搭配外接天線的 ALFA 無線網路卡，能把機器人的無線控制連結範圍，從「只能跟著你在房間裡走」變成「在場地另一端也能穩定指揮它」。
 
-> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上進行，**Unitree 機器人尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。機器人上的實際距離與延遲都未量測。請僅在您自己擁有或已獲授權的網路上測試。
+> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上進行，**Unitree 機器人尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。機器人上的實際距離與延遲都未量測。請僅在您自己擁有或已獲授權的網路上測試。
 
 ## 這篇文章適合你嗎？
 

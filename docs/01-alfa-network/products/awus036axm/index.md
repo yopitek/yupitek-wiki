@@ -40,8 +40,8 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, Bluetooth 5.2 adapter, in-kernel WiFi 
 
 | Feature | 2.4 GHz | 5 GHz | 6 GHz |
 |---|---|---|---|
-| Monitor | Unverified | Unverified | — |
-| Injection | Unverified | Unverified | — |
+| Monitor | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | — |
+| Injection | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | — |
 | AP | ✅ (HT20) | ✅ (80 MHz) | ✅ HE20 (iPhone 15 Pro, HE-MCS 11, 2 streams); HE80: the AP starts, a phone client was not verified |
 | WPA3-SAE (AP side) | ✅ (client at HT rates) | ✅ (client at VHT rates) | ✅ HE20 — **the only band where WPA3 + Wi-Fi 6 (HE) is proven** |
 
@@ -51,8 +51,8 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, Bluetooth 5.2 adapter, in-kernel WiFi 
 | WPA3 client side | Not tested |
 | `sae_pwe=0` for the iPhone 7 Plus | Needed in round 1 (round 1) |
 | Bluetooth | ✅ Bluetooth 5.2 (HCI version 11); WiFi + Bluetooth coexist |
-| WPA handshake capture | Not verified (round 2 did not capture handshakes; round 1 could not run injection) |
-| VIF | ✅ STA + AP; 🟡 STA + monitor can be created, monitor unverified |
+| WPA handshake capture | Not verified (round 2 did not capture handshakes; round 1 could not run injection; injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified) |
+| VIF | ✅ STA + AP; 🟡 STA + monitor can be created; monitor: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified |
 | Active monitor | 🟡 accepted by `iw`, ACK not verified (round 1) |
 | IBSS (ad-hoc) | ❌ not listed by `iw` |
 | Mesh (802.11s) | ❌ not listed by `iw` |
@@ -134,7 +134,7 @@ sudo timeout 8 tcpdump -l -i $IF -nn -e -c 200
 
 | Platform | Support | Notes |
 |---|---|---|
-| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested for AP (2.4 / 5 / 6 GHz) / WPA3 / Bluetooth | Monitor and injection unverified |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested for AP (2.4 / 5 / 6 GHz) / WPA3 / Bluetooth | Monitor and injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified |
 | Ubuntu 24.04 x86 (kernel 7.0) | ✅ Tested for monitor mode / injection | Monitor and injection passed (30/30 on 2.4 and 5 GHz); see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/) |
 | Ubuntu / Kali (other versions) | ✅ In-kernel (kernel 5.18+) | Not tested by us |
 | NetHunter / Android | Not tested | Needs a 5.18+ kernel on the phone |

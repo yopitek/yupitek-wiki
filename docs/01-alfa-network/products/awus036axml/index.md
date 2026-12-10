@@ -40,8 +40,8 @@ keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 
 | Feature | 2.4 GHz | 5 GHz |
 |---|---|---|
-| Monitor | Unverified | Unverified |
-| Injection | Unverified | Unverified |
+| Monitor | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified |
+| Injection | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified |
 | AP | ✅ | ✅ (80 MHz) |
 
 | Advanced feature | Result |
@@ -49,7 +49,7 @@ keywords: [AWUS036AXML, Wi-Fi 6E adapter, 6 GHz, USB-C, AXE3000]
 | WPA3-SAE (AP side) | ✅ iPhone 15 Pro connected on 2.4 GHz (`sae_pwe=0`, `MFP: yes`); also on 6 GHz (below); 5 GHz and WPA3 client side not tested |
 | 6 GHz | ✅ tested with the AXML as the AP: WPA3-SAE (H2E, `sae_pwe=1`) AP on ch37 / 6135 MHz, iPhone 15 Pro joined at 802.11ax (HE-NSS 2) and got an IP. The office has no 6 GHz AP (a 6 GHz scan found 0 BSS), so 6 GHz client mode and 6 GHz monitor capture were not tested |
 | Bluetooth | ✅ tested: controller up (HCI 5.2), 31 BLE + 1 classic device scanned, WiFi + BT coexist |
-| WPA handshake capture | Not verified (injection unverified) |
+| WPA handshake capture | Not verified (injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified) |
 | VIF | ✅ |
 | Active monitor | 🟡 accepted by `iw`, ACK not verified |
 | IBSS (ad-hoc) | ❌ not listed by `iw` |
@@ -166,7 +166,7 @@ The AXML's stock dipoles are fine, but a [tri-band panel](/alfa-network/products
 
 | Platform | Support | Notes |
 |---|---|---|
-| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested in round 1 (AP, WPA3 AP, 6 GHz AP, BT) | Monitor and injection unverified; client mode not tested |
+| ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | ✅ Tested in round 1 (AP, WPA3 AP, 6 GHz AP, BT) | Monitor and injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified; client mode not tested |
 | Ubuntu 24.04 x86 (kernel 7.0) | ✅ Tested for monitor mode / injection | Monitor and injection passed (30/30 on 2.4 and 5 GHz); see the [x86 test results](/alfa-network/ubuntu-x86-compatibility/) |
 | Ubuntu / Kali (other versions) | ✅ In-kernel (kernel 5.18+) | Not tested by us |
 | NetHunter / Android | Not tested | Needs a 5.18+ kernel on the phone |

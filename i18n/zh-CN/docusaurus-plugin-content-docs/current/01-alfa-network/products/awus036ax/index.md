@@ -146,7 +146,7 @@ sudo aireplay-ng --test $IF
 | Kali Linux | ✅（我们未实机测试） | kernel ≥ 6.17 时内置于内核 |
 | NetHunter / Android | ⚠️ | 未测试；属 Realtek 芯片，在手机 kernel 上可能无法编译 |
 | Windows | 我们未测试 | ALFA 官方驱动 |
-| Raspberry Pi / Jetson | 我们未测试 | kernel ≥ 6.17 时内置于内核；仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测 |
+| Raspberry Pi / Jetson | 我们未测试 | kernel ≥ 6.17 时内置于内核；仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测 |
 
 ## 疑难排解
 
@@ -162,6 +162,6 @@ sudo aireplay-ng --test $IF
 
 - [RTL8832BU 驱动页面](/alfa-network/drivers/rtl8832bu/)
 - [AWUS036AXER](/alfa-network/products/awus036axer/)——nano Wi-Fi 6 款（相同芯片）
-- [AWUS036AXM](/alfa-network/products/awus036axm/)——MediaTek Wi-Fi 6E + 蓝牙 5.2 款（在实测内核上监听与注入未验证）
+- [AWUS036AXM](/alfa-network/products/awus036axm/)——MediaTek Wi-Fi 6E + 蓝牙 5.2 款（监听与注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证）
 - [Ubuntu 设置指南](/alfa-network/linux-setup-ubuntu/) / [Kali 设置指南](/alfa-network/linux-setup-kali/)
 - [网卡适配器比较](/alfa-network/wifi-adapter-comparison/)

@@ -146,7 +146,7 @@ Combine with the [Raspberry Pi guide](/alfa-network/hardware/raspberry-pi/) to b
 | Ubuntu (other versions) | ✅ | In-kernel since mt76x2u 4.19 |
 | NetHunter / Android | ✅ In-kernel (not tested on real hardware by us) | The standard NetHunter adapter |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel driver; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel driver; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 were tested |
 
 ## Troubleshooting
 
@@ -165,5 +165,5 @@ Combine with the [Raspberry Pi guide](/alfa-network/hardware/raspberry-pi/) to b
 - [Kali setup guide](/alfa-network/linux-setup-kali/)
 - [Ubuntu setup guide](/alfa-network/linux-setup-ubuntu/)
 - [NetHunter setup guide](/alfa-network/linux-setup-nethunter/)
-- [AWUS036AXM](/alfa-network/products/awus036axm/) — the Wi-Fi 6E upgrade (monitor and injection unverified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17; Bluetooth 5.2 tested)
+- [AWUS036AXM](/alfa-network/products/awus036axm/) — the Wi-Fi 6E upgrade (monitor and injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified; Bluetooth 5.2 tested)
 - [Adapter comparison](/alfa-network/wifi-adapter-comparison/)

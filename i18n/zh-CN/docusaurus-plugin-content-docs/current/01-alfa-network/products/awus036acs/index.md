@@ -121,7 +121,7 @@ sudo aireplay-ng --test --ignore-negative-one $IF
 
 ### 旅行装备
 
-将可折叠天线（运送时保持装着）搭配 [Jetson](/alfa-network/hardware/jetson/) 或笔记本，组成便携式捕获／分析站（我们仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测）。把天线折好、放进口袋，就完成了。
+将可折叠天线（运送时保持装着）搭配 [Jetson](/alfa-network/hardware/jetson/) 或笔记本，组成便携式捕获／分析站（我们仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测）。把天线折好、放进口袋，就完成了。
 
 ## 兼容性
 
@@ -133,7 +133,7 @@ sudo aireplay-ng --test --ignore-negative-one $IF
 | Kali Linux | ✅（我们未实机测试） | kernel ≥ 6.14 时内置于内核 |
 | NetHunter / Android | 🔧 | 未测试；属 Realtek 芯片，不保证可用 |
 | Windows | 我们未测试 | ALFA 官方驱动 |
-| Raspberry Pi / Jetson | 我们未测试 | kernel ≥ 6.14 时内置于内核；仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测 |
+| Raspberry Pi / Jetson | 我们未测试 | kernel ≥ 6.14 时内置于内核；仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测 |
 
 ## 疑难排解
 

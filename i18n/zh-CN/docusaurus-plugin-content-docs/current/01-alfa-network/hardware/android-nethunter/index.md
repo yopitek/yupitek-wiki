@@ -12,7 +12,7 @@ keywords: [Kali NetHunter, Android OTG, AWUS036ACH, AWUS036NEH, AWUS036NHA, RTL8
 
 > **一句话定位**：手机的 USB 端口供电能力有限，直接接上高功率的 ALFA 网卡常常会让手机重开机或网卡断线。这篇文章教你怎么用一条 Y-Cable 解决供电问题，并在 Kali NetHunter 上正确设置你的 ALFA 网卡。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上进行，**Kali NetHunter 与 Android 手机尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。型号清单出自 Kali NetHunter 官方文档；驱动是否可用须按手机上的 NetHunter 内核版本判断。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上进行，**Kali NetHunter 与 Android 手机尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。型号清单出自 Kali NetHunter 官方文档；驱动是否可用须按手机上的 NetHunter 内核版本判断。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 

@@ -22,7 +22,7 @@ keywords: [MT7921AUN 驱动, mt7921u, AWUS036AXML, Linux Wi-Fi 6E, AWUS036AXM]
 | AP 2.4 GHz / 5 GHz | ✅ / ✅（80 MHz）；AXM 2.4 GHz 为 HT20 |
 | WPA3-SAE（AP 端） | AXM ✅（2.4 + 5 + 6 GHz；**只有 6 GHz HE20 证实 WPA3 + Wi-Fi 6（HE）**，2.4 与 5 GHz 手机为 HT／VHT 速率）；AXML ✅（2.4 + 6 GHz，第一轮） |
 | VIF | AXM ✅ STA + AP；AXML ✅（第一轮） |
-| WPA handshake 抓取 | 未验证（注入未验证） |
+| WPA handshake 抓取 | 未验证（注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证） |
 | IBSS / Mesh | ❌ `iw` 未列出；Active monitor 🟡（第一轮）；P2P 未测试 |
 | 6 GHz | AXM ✅（第二轮：HE20 + WPA3，iPhone 15 Pro HE-MCS 11、2 串流；6 GHz 80 MHz 时 AP 可启动、手机客户端未验证；不宣称 160 MHz）；AXML ✅（第一轮：6 GHz WPA3-SAE AP，ch37 / 6135 MHz，iPhone 15 Pro 以 802.11ax 连上） |
 | 蓝牙 | AXM ✅ 蓝牙 5.2（第二轮：HCI version 11，WiFi 与蓝牙可共存）；AXML ✅（第一轮：控制器 UP、扫到 31 个 BLE + 1 个经典蓝牙设备，Wi-Fi 与蓝牙可共存） |

@@ -144,7 +144,7 @@ sudo aireplay-ng --test $IF
 | Kali Linux | ✅ (not tested on real hardware by us) | In-kernel on kernel ≥ 6.17 |
 | NetHunter / Android | ⚠️ | Not tested; Realtek, internal antenna, low priority |
 | Windows | Not tested by us | Official driver from ALFA |
-| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.17; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 was tested |
+| Raspberry Pi / Jetson | Not tested by us | In-kernel on kernel ≥ 6.17; only ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0 were tested |
 
 ## Troubleshooting
 
@@ -160,5 +160,5 @@ sudo aireplay-ng --test $IF
 
 - [RTL8832BU driver page](/alfa-network/drivers/rtl8832bu/)
 - [AWUS036AX](/alfa-network/products/awus036ax/) — same engine, external antennas, higher injection rate
-- [AWUS036AXM](/alfa-network/products/awus036axm/) — Wi-Fi 6E with a MediaTek chip (monitor and injection unverified on the tested kernel; Bluetooth 5.2 tested)
+- [AWUS036AXM](/alfa-network/products/awus036axm/) — Wi-Fi 6E with a MediaTek chip (monitor and injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified; Bluetooth 5.2 tested)
 - [Adapter comparison](/alfa-network/wifi-adapter-comparison/)

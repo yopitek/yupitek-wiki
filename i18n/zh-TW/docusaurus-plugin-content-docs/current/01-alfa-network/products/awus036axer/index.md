@@ -144,7 +144,7 @@ sudo aireplay-ng --test $IF
 | Kali Linux | ✅（我們未實機測試） | kernel ≥ 6.17 時內建於核心 |
 | NetHunter / Android | ⚠️ | 未測試；屬 Realtek 晶片、內建天線，優先度低 |
 | Windows | 我們未測試 | ALFA 官方驅動程式 |
-| Raspberry Pi / Jetson | 我們未測試 | kernel ≥ 6.17 時內建於核心；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測 |
+| Raspberry Pi / Jetson | 我們未測試 | kernel ≥ 6.17 時內建於核心；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測 |
 
 ## 疑難排解
 
@@ -160,5 +160,5 @@ sudo aireplay-ng --test $IF
 
 - [RTL8832BU 驅動程式頁面](/alfa-network/drivers/rtl8832bu/)
 - [AWUS036AX](/alfa-network/products/awus036ax/)——相同引擎、外接天線、注入成功率更高
-- [AWUS036AXM](/alfa-network/products/awus036axm/)——採用 MediaTek 晶片的 Wi-Fi 6E 款（監聽與注入在實測核心上未驗證；藍牙 5.2 已測試）
+- [AWUS036AXM](/alfa-network/products/awus036axm/)——採用 MediaTek 晶片的 Wi-Fi 6E 款（監聽與注入：Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證；藍牙 5.2 已測試）
 - [無線網路卡比較](/alfa-network/wifi-adapter-comparison/)

@@ -146,7 +146,7 @@ sudo aireplay-ng --test $IF
 | Ubuntu（其他版本） | ✅ | 自 mt76x2u 4.19 起內建於核心 |
 | NetHunter / Android | ✅ 內建於核心（我們未實機測試） | 標準的 NetHunter 無線網路卡 |
 | Windows | 我們未測試 | ALFA 官方驅動程式 |
-| Raspberry Pi / Jetson | 我們未測試 | 內建於核心驅動；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測 |
+| Raspberry Pi / Jetson | 我們未測試 | 內建於核心驅動；僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測 |
 
 ## 疑難排解
 
@@ -165,5 +165,5 @@ sudo aireplay-ng --test $IF
 - [Kali 設定指南](/alfa-network/linux-setup-kali/)
 - [Ubuntu 設定指南](/alfa-network/linux-setup-ubuntu/)
 - [NetHunter 設定指南](/alfa-network/linux-setup-nethunter/)
-- [AWUS036AXM](/alfa-network/products/awus036axm/)——Wi-Fi 6E 升級款（監聽與注入在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上未驗證；藍牙 5.2 已測試）
+- [AWUS036AXM](/alfa-network/products/awus036axm/)——Wi-Fi 6E 升級款（監聽與注入：Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證；藍牙 5.2 已測試）
 - [無線網路卡比較](/alfa-network/wifi-adapter-comparison/)

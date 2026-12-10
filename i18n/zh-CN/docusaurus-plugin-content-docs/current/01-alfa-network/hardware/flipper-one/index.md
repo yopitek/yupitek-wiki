@@ -12,7 +12,7 @@ keywords: [Flipper One, Flipper Zero, AWUS036AXML, MT7921AUN, Wi-Fi 6E, USB Host
 
 > **一句话定位**：Flipper One 本身就内置了一颗 Wi-Fi 6E 芯片，很多情况下不用外置网卡就够用。但如果你需要更远的距离、更强的信号，或想同时做「连接」加「监听」两件事，外置一支 ALFA 网卡会是更好的选择。这篇文章帮你搞懂什么时候该加装、该怎么接。
 
-> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上进行，**Flipper One尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测中，AWUS036AXML／AXM 的监听模式与数据包注入未验证；作为一般连接与接入点（AP，含 6 GHz WPA3-SAE）可正常运行。请仅在您自己拥有或已获授权的网络上测试。
+> ⚠️ **实测范围**：Yupitek 的 ALFA 兼容性测试仅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上进行，**Flipper One尚未实测**。本页关于驱动是否可用的说明，是依平台内核版本与各驱动进入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推断，并非在该硬件上验证。AWUS036AXML／AXM 的监听模式与数据包注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证；在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上作为一般连接与接入点（AP，含 6 GHz WPA3-SAE）可正常运行。请仅在您自己拥有或已获授权的网络上测试。
 
 ## 这篇文章适合你吗？
 
@@ -128,7 +128,7 @@ sudo ip link set mon0 up
 - **解决方法**：无法通过任何转接线解决，这是硬件本身的限制。如果你需要外置网卡的功能，需要使用 Flipper One。
 
 ### Q2：6 GHz 频段可以正常连接，但数据包注入用不了？
-- **原因**：这不是 6 GHz 独有的情况：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测中，AWUS036AXML 在 2.4／5 GHz 的监听模式与数据包注入同样未验证。Flipper One 上尚未实测。
+- **原因**：这不是 6 GHz 独有的情况。AWUS036AXML 在 2.4／5 GHz 的监听模式与数据包注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证。Flipper One 上尚未实测。
 - **解决方法**：需要数据包注入时，改用 AWUS036ACM（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 第二轮实测 5 GHz 注入成功率 90%）；AXML 建议用于一般连接与 AP。
 
 ### Q3：内置芯片跟外置网卡可以同时开监听模式吗？

@@ -12,7 +12,7 @@ keywords: [Jetson Orin ALFA, Jetson Wi-Fi 6E, AWUS036AXML Jetson, 機器人無�
 
 > **一句話定位**：Jetson 內建的 Wi-Fi 天線很弱，做機器人或電腦視覺專案時常常撐不住。裝上一支 ALFA 無線網路卡，就能讓 Jetson 用 6 GHz 頻段（Wi-Fi 6E）低延遲串流影像，或啟用監聽模式做無線研究。
 
-> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上進行，**NVIDIA Jetson尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。實際請以 `uname -r` 為準。請僅在您自己擁有或已獲授權的網路上測試。
+> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上進行，**NVIDIA Jetson尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。實際請以 `uname -r` 為準。請僅在您自己擁有或已獲授權的網路上測試。
 
 ## 這篇文章適合你嗎？
 
@@ -191,7 +191,7 @@ sudo airmon-ng start wlan0
 sudo aireplay-ng --test wlan0mon
 ```
 
-**預期結果**：介面會變成 `wlan0mon`，代表監聽模式已啟用。`aireplay-ng --test` 的注入成功率因網路卡而異：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的第二輪實測中，ACM 在 2.4 GHz 為 73%；**AXM／AXML 的監聽與注入在該處未驗證**（監聽收不到 beacon，注入測試無法開始）。以上在 Jetson 上尚未實測。
+**預期結果**：介面會變成 `wlan0mon`，代表監聽模式已啟用。`aireplay-ng --test` 的注入成功率因網路卡而異：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的第二輪實測中，ACM 在 2.4 GHz 為 73%；**AXM／AXML 的監聽與注入：Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證**（ARM 上監聽收不到 beacon，注入測試無法開始）。以上在 Jetson 上尚未實測。
 
 > ⚠️ **供電提醒**：Orin Nano 的 USB 連接埠在高負載下可能供電不穩。如果你的網路卡是高功率型號，建議搭配**有獨立供電的 USB Hub**。另外也留意 Jetson 的電源模式（`nvpmodel`）——如果目前是降頻的省電模式，也可能影響 USB 供電穩定度，可以嘗試切換到較高效能的電源模式。
 

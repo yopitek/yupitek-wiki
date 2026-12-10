@@ -12,7 +12,7 @@ keywords: [Flipper One, Flipper Zero, AWUS036AXML, MT7921AUN, Wi-Fi 6E, USB Host
 
 > **一句話定位**：Flipper One 本身就內建了一顆 Wi-Fi 6E 晶片，很多情況下不用外接網路卡就夠用。但如果你需要更遠的距離、更強的訊號，或想同時做「連線」加「監聽」兩件事，外接一支 ALFA 網路卡會是更好的選擇。這篇文章幫你搞懂什麼時候該加裝、該怎麼接。
 
-> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上進行，**Flipper One尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測中，AWUS036AXML／AXM 的監聽模式與封包注入未驗證（監聽收得到訊框但收不到 beacon）；作為一般連線與 AP（含 6 GHz WPA3-SAE）則可正常運作。請僅在您自己擁有或已獲授權的網路上測試。
+> ⚠️ **實測範圍**：Yupitek 的 ALFA 相容性測試僅在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上進行，**Flipper One尚未實測**。本頁關於驅動是否可用的說明，是依平台核心版本與各驅動進入 mainline 的版本（ACM／ACHM 4.19、AXM／AXML 5.18、EACS 6.2、ACH／ACS 6.14、AX／AXER 6.17）推論，並非在該硬體上驗證。AWUS036AXML／AXM 的監聽模式與封包注入：Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證（ARM 上監聽收得到訊框但收不到 beacon）；在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上作為一般連線與 AP（含 6 GHz WPA3-SAE）可正常運作。請僅在您自己擁有或已獲授權的網路上測試。
 
 ## 這篇文章適合你嗎？
 
@@ -128,7 +128,7 @@ sudo ip link set mon0 up
 - **解決方法**：無法透過任何轉接線解決，這是硬體本身的限制。如果你需要外接網路卡的功能，需要使用 Flipper One。
 
 ### Q2：6 GHz 頻段可以正常連線，但封包注入用不了？
-- **原因**：AWUS036AXML 的監聽與封包注入不只 6 GHz 未驗證：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測中，2.4／5 GHz 的監聽也收不到 beacon，因此注入測試無法開始，兩者在該處都未驗證。Flipper One 上尚未實測。
+- **原因**：這不只是 6 GHz 的情況。AWUS036AXML 在 2.4／5 GHz 的監聽與封包注入：Ubuntu 24.04 x86（kernel 7.0）：實測通過；ARM 平台（kernel 6.17）：未驗證（ARM 上監聽收不到 beacon，注入測試無法開始）。Flipper One 上尚未實測。
 - **解決方法**：需要封包注入時，改用 AWUS036ACM（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 第二輪實測 5 GHz 注入成功率 90%）；AXML 建議用於一般連線與 AP。
 
 ### Q3：內建晶片跟外接網路卡可以同時開監聽模式嗎？

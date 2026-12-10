@@ -59,7 +59,7 @@ flowchart TD
 |---|---|---|---|---|
 | **MT7612U** | AWUS036ACM | ✅ `mt76x2u`（自内核 4.19 起进入主线） | ✅ 监听 + 注入（2.4 GHz 为 73 %、5 GHz 为 90 %） | Mesh 实验、通用监听模式 |
 | **MT7610U** | AWUS036ACHM | ✅ `mt76x0u`（自内核 4.19 起进入主线） | ✅ 监听 + 注入，双频均为 100 % | 单天线预算款、Mesh 实验 |
-| **MT7921AUN** | AWUS036AXM / AWUS036AXML | ✅ `mt7921u`（自内核 5.18 起进入主线） | 在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上监听与注入未验证 | Wi-Fi 6E 客户端 / AP 热点，另有蓝牙；两者都验证了 6 GHz AP（AXML 为第一轮） |
+| **MT7921AUN** | AWUS036AXM / AWUS036AXML | ✅ `mt7921u`（自内核 5.18 起进入主线） | 监听与注入：Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证 | Wi-Fi 6E 客户端 / AP 热点，另有蓝牙；两者都验证了 6 GHz AP（AXML 为第一轮） |
 | **RTL8812AU** | AWUS036ACH | ✅ `rtw88_8812au`（自内核 6.14 起进入主线） | ✅ 监听 + 注入，双频均为 100 % | 注入 + 握手包捕获、远距离监听 |
 | **RTL8811AU** | AWUS036ACS | ✅ `rtw88_8821au`（自内核 6.14 起进入主线） | ✅ 监听 + 注入（2.4 GHz 为 100 %、5 GHz 为 96 %；仅第一轮） | 口袋大小，适合注入 + 握手包捕获 |
 | **RTL8832BU** | AWUS036AX / AWUS036AXER | ✅ `rtw89_8852bu`（自内核 6.17 起进入主线） | ✅ 监听 + 注入，双频均为 100 %（AX 与 AXER） | Wi-Fi 6 + AP 热点；AXER 接收能力最强 |

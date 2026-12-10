@@ -59,7 +59,7 @@ Here is the simplified map — details in the [comparison page](/alfa-network/wi
 |---|---|---|---|---|
 | **MT7612U** | AWUS036ACM | ✅ `mt76x2u` (mainline since kernel 4.19) | ✅ monitor + injection (73 % on 2.4 GHz, 90 % on 5 GHz) | Mesh experiments, general monitor mode |
 | **MT7610U** | AWUS036ACHM | ✅ `mt76x0u` (mainline since kernel 4.19) | ✅ monitor + injection 100 % on both bands | Single-antenna budget adapter, mesh experiments |
-| **MT7921AUN** | AWUS036AXM / AWUS036AXML | ✅ `mt7921u` (mainline since kernel 5.18) | Monitor and injection unverified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 | Wi-Fi 6E client / AP hotspot with BT; 6 GHz AP verified on both (AXML in round 1) |
+| **MT7921AUN** | AWUS036AXM / AWUS036AXML | ✅ `mt7921u` (mainline since kernel 5.18) | Monitor and injection: Ubuntu 24.04 x86 (kernel 7.0): passed in our test; ARM platform (kernel 6.17): unverified | Wi-Fi 6E client / AP hotspot with BT; 6 GHz AP verified on both (AXML in round 1) |
 | **RTL8812AU** | AWUS036ACH | ✅ `rtw88_8812au` (mainline since kernel 6.14) | ✅ monitor + injection 100 % on both bands | Injection + handshake capture, long-range monitor |
 | **RTL8811AU** | AWUS036ACS | ✅ `rtw88_8821au` (mainline since kernel 6.14) | ✅ monitor + injection (100 % on 2.4 GHz, 96 % on 5 GHz; round 1 only) | Tiny pocket adapter for injection + handshake capture |
 | **RTL8832BU** | AWUS036AX / AWUS036AXER | ✅ `rtw89_8852bu` (mainline since kernel 6.17) | ✅ monitor + injection 100 % on both bands (AX and AXER) | Wi-Fi 6 + AP hotspot; AXER for the strongest RX |
