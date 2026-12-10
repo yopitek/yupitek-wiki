@@ -65,7 +65,7 @@ Here is the simplified map — details in the [comparison page](/alfa-network/wi
 | **RTL8832BU** | AWUS036AX / AWUS036AXER | ✅ `rtw89_8852bu` (mainline since kernel 6.17) | ✅ monitor + injection 100 % on both bands (AX and AXER) | Wi-Fi 6 + AP hotspot; AXER for the strongest RX |
 | **RTL8821CU** | AWUS036EACS | ✅ `rtw88_8821cu` (mainline since kernel 6.2) | ✅ monitor + injection 100 % on both bands | Wi-Fi + Bluetooth combo, 100% injection both bands |
 
-All seven chipsets use in-kernel drivers on our test platform (ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17.0-1014-nvidia) — no DKMS.
+All seven chipsets use in-kernel drivers on our test platforms (ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0) — no DKMS.
 
 > **You might be wondering** — *"What is DKMS?"* It is a system that rebuilds a third-party driver automatically every time your Linux kernel updates. You only need it when your kernel is older than the version in the table above (for example, the RTL8812AU driver is in the kernel from 6.14); on an older kernel DKMS keeps a community driver alive across updates. We explain it step by step in the [Ubuntu guide](/alfa-network/linux-setup-ubuntu/).
 

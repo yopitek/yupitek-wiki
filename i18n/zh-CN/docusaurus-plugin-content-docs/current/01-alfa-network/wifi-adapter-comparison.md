@@ -3,14 +3,14 @@ slug: wifi-adapter-comparison
 id: alfa-wifi-adapter-comparison
 title: ALFA 无线网卡对比——你该买哪一款？
 sidebar_position: 2
-description: 我们销售的每一款 ALFA USB Wi-Fi 网卡适配器并排对比——芯片组、Wi-Fi 等级、频段、最高速度、监听模式支持（含 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测）——以及按使用场景的推荐。
+description: 我们销售的每一款 ALFA USB Wi-Fi 网卡适配器并排对比——芯片组、Wi-Fi 等级、频段、最高速度、监听模式支持（含 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测）——以及按使用场景的推荐。
 tags: [alfa, 对比, wifi, 网卡适配器, 监听模式]
 keywords: [ALFA 网卡适配器对比, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 网卡适配器, Kali 监听模式]
 ---
 
 # ALFA 无线网卡对比
 
-> **结论先行（Bottom line）**：如果你是使用 Kali Linux 做课程或实验的大学生，买 **AWUS036ACM**——它的 MediaTek MT7612U 芯片组内置于 Linux 内核，监听模式开箱即用，而且价格低于旗舰型号。如果你需要 Wi-Fi 6E，**AWUS036AXM** 与 **AWUS036AXML**（USB-C）都已实测为 6 GHz AP（AXM 于第二轮、AXML 于第一轮）——两者的监听模式与数据包注入：**ARM 平台（kernel 6.17）：未验证；Ubuntu 24.04 x86（kernel 7.0）：实测通过**（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)），在 ARM 平台上注入／渗透用途暂时不要依赖它们。如果你需要紧凑的 WiFi + 蓝牙组合，**AWUS036EACS** 在 kernel ≥ 6.2 的 Linux 上由内核内置 `rtw88_8821cu` 支持（监听与注入实测可用，蓝牙实测可用；Windows 未实测）。**内核够新（kernel ≥ 6.17）时，9 款网卡全部由内核内置驱动支持，插上即用。**
+> **结论先行（Bottom line）**：如果你是使用 Kali Linux 做课程或实验的大学生，买 **AWUS036ACM**——它的 MediaTek MT7612U 芯片组内置于 Linux 内核，监听模式开箱即用，而且价格低于旗舰型号。如果你需要 Wi-Fi 6E，**AWUS036AXM** 与 **AWUS036AXML**（USB-C）都已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测为 6 GHz AP（AXM 于第二轮、AXML 于第一轮；x86_64、Ubuntu 24.04.5 LTS、kernel 7.0：AXML 在 6 GHz（20 MHz 与 80 MHz）都能让手机连上；AXM 在 6 GHz 20 MHz 可以连上，80 MHz 时手机看不到网络）——两者的监听模式与数据包注入：**ARM 平台（kernel 6.17）：未验证；Ubuntu 24.04 x86（kernel 7.0）：实测通过**（见 [x86 实测页](/alfa-network/ubuntu-x86-compatibility/)），在 ARM 平台上注入／渗透用途暂时不要依赖它们。如果你需要紧凑的 WiFi + 蓝牙组合，**AWUS036EACS** 在 kernel ≥ 6.2 的 Linux 上由内核内置 `rtw88_8821cu` 支持（监听与注入实测可用，蓝牙实测可用；Windows 未实测）。**内核够新（kernel ≥ 6.17）时，9 款网卡全部由内核内置驱动支持，插上即用。**
 
 > **x86 实测**：9 款网卡在 x86 笔记本电脑＋Ubuntu 24.04（kernel 7.0）上的实测结果，见 [ALFA USB 网卡 × Ubuntu 24.04（x86）兼容性实测](./ubuntu-x86-compatibility.md)。
 
@@ -75,6 +75,6 @@ flowchart TD
 
 ## 如果无法决定——买 ACM
 
-AWUS036ACM 是社区共识之选：内核内置驱动、久经考验的监听模式 + 注入（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 实测可用）、双频、高功率，而且完全在学生预算之内。你会在[故障排查](/alfa-network/troubleshooting/)和[驱动](/alfa-network/drivers/mt7612u/)页面中到处看到它被称作「无聊但可靠的选择」——而在这个世界里，无聊意味着*它就是能用*。
+AWUS036ACM 是社区共识之选：内核内置驱动、久经考验的监听模式 + 注入（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测可用）、双频、高功率，而且完全在学生预算之内。你会在[故障排查](/alfa-network/troubleshooting/)和[驱动](/alfa-network/drivers/mt7612u/)页面中到处看到它被称作「无聊但可靠的选择」——而在这个世界里，无聊意味着*它就是能用*。
 
 下一步：在[兼容性矩阵](/alfa-network/linux-compatibility-matrix/)中核对你的操作系统，或直接进入 [Ubuntu](/alfa-network/linux-setup-ubuntu/) / [Kali](/alfa-network/linux-setup-kali/) 设置指南。

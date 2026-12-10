@@ -18,7 +18,7 @@ keywords: [AWUS036AXM, MT7921AUN, AX3000, 藍牙 5.2 無線網路卡, 內建於�
 | 晶片 | MediaTek MT7921AUN（與 AXML 的 MT7921AUN 屬同一個 `mt7921u` 驅動程式家族） |
 | Wi-Fi 等級 | Wi-Fi 6E，AXE3000 等級——最高 600 / 1200 / 1200 Mbps（2.4 / 5 / 6 GHz），依 ALFA 規格表 |
 | 介面 | USB 3.2（經 USB 2.0 OTG 線測試，480M；USB 3 未驗證） |
-| 頻段 | 2.4 + 5 + 6 GHz（三個頻段皆已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 以 AP 實測） |
+| 頻段 | 2.4 + 5 + 6 GHz（三個頻段皆已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 以 AP 實測；x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 的 6 GHz AP：AXM 在 6 GHz 20 MHz 可以連上，80 MHz 時手機看不到網路） |
 | 天線 | 2 × 外接 5 dBi，RP-SMA |
 | 藍牙 | **BT 5.2**（已測試：HCI version 11） |
 | MIMO | 2×2 |

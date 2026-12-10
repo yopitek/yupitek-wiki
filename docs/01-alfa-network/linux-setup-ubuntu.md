@@ -3,7 +3,7 @@ slug: linux-setup-ubuntu
 id: alfa-linux-setup-ubuntu
 title: ALFA Adapters on Ubuntu — Complete Setup Guide
 sidebar_position: 4
-description: Step-by-step Ubuntu setup for every ALFA Wi-Fi adapter — on kernel 6.17 or newer (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17) all nine are in-kernel and plug-and-play; each card has its own minimum kernel, and DKMS is only for the Realtek chipsets on older kernels.
+description: Step-by-step Ubuntu setup for every ALFA Wi-Fi adapter — on kernel 6.17 or newer (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0) all nine are in-kernel and plug-and-play; each card has its own minimum kernel, and DKMS is only for the Realtek chipsets on older kernels.
 tags: [alfa, ubuntu, dkms, drivers, setup]
 keywords: [ALFA Ubuntu, install RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, AWUS036ACM Ubuntu, rtw88, rtw89]
 ---

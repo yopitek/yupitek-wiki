@@ -3,7 +3,7 @@ slug: linux-setup-ubuntu
 id: alfa-linux-setup-ubuntu
 title: ALFA 网卡适配器在 Ubuntu 上——完整设置指南
 sidebar_position: 4
-description: 每一款 ALFA Wi-Fi 网卡适配器的逐步 Ubuntu 设置——kernel ≥ 6.17 时全部 9 款网卡内核内置、即插即用（Ubuntu 24.04 + kernel 6.17 实测），每款网卡各有最低内核版本；内核低于该版本的 Realtek 芯片组才需要 DKMS 安装。
+description: 每一款 ALFA Wi-Fi 网卡适配器的逐步 Ubuntu 设置——kernel ≥ 6.17 时全部 9 款网卡内核内置、即插即用（ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 实测），每款网卡各有最低内核版本；内核低于该版本的 Realtek 芯片组才需要 DKMS 安装。
 tags: [alfa, ubuntu, dkms, 驱动程序, 设置]
 keywords: [ALFA Ubuntu, 安装 RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, AWUS036ACM Ubuntu]
 ---
@@ -17,7 +17,7 @@ keywords: [ALFA Ubuntu, 安装 RTL8812AU Ubuntu, MT7612U Ubuntu, DKMS Ubuntu, AW
 
 在碰终端之前，先理解*为什么*设置取决于你的内核版本。现在是这样的两个世界：
 
-1. **kernel ≥ 6.17：全部内置**（各型号最低版本：ACM / ACHM 4.19、AXM / AXML 5.18、EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）——9 款网卡的驱动程序都已经在内核里，插上 → 就能用，不需要 DKMS（本指南在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17.0-1014-nvidia 上实测）。MediaTek 系列更早就内置：**MT7612U**（AWUS036ACM）、**MT7610U**（AWUS036ACHM）自 4.19，**MT7921AUN**（AWUS036AXM / AWUS036AXML）自 5.18（需 Ubuntu 22.04 HWE 或更新版本）。
+1. **kernel ≥ 6.17：全部内置**（各型号最低版本：ACM / ACHM 4.19、AXM / AXML 5.18、EACS 6.2、ACH / ACS 6.14、AX / AXER 6.17）——9 款网卡的驱动程序都已经在内核里，插上 → 就能用，不需要 DKMS（9 款在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上实测）。MediaTek 系列更早就内置：**MT7612U**（AWUS036ACM）、**MT7610U**（AWUS036ACHM）自 4.19，**MT7921AUN**（AWUS036AXM / AWUS036AXML）自 5.18（需 Ubuntu 22.04 HWE 或更新版本）。
 2. **旧内核：只有内核低于内置版本的 Realtek 才需要 DKMS**——**RTL8812AU**（AWUS036ACH）、**RTL8811AU**（AWUS036ACS）在 kernel < 6.14，**RTL8832BU**（AWUS036AX / AWUS036AXER）在 kernel < 6.17，**RTL8821CU**（AWUS036EACS）在 kernel < 6.2 时没有内置驱动，需要编译一次，之后 **DKMS** 会在每次内核更新后保持重建。
 
 ```mermaid

@@ -2,7 +2,7 @@
 id: alfa-product-awus036acm
 title: ALFA AWUS036ACM — The Classic All-Rounder (MT7612U)
 sidebar_position: 8
-description: ALFA AWUS036ACM — the classic MT7612U AC1200 dual-band adapter with in-kernel driver, high power and working monitor mode and injection. Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17. The recommended beginner Kali adapter.
+description: ALFA AWUS036ACM — the classic MT7612U AC1200 dual-band adapter with in-kernel driver, high power and working monitor mode and injection. Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0. The recommended beginner Kali adapter.
 tags: [alfa, adapter, mt7612u, ac1200, kali, monitor-mode]
 keywords: [AWUS036ACM, MT7612U, recommended Kali adapter, AC1200 USB adapter]
 ---

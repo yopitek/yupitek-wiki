@@ -2,7 +2,7 @@
 id: alfa-product-awus036achm
 title: ALFA AWUS036ACHM — Budget Dual-Band AC600
 sidebar_position: 7
-description: ALFA AWUS036ACHM — budget MT7610U AC600 dual-band adapter with in-kernel driver (mt76x0u) and working monitor mode and injection. Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17. Great budget Kali starter.
+description: ALFA AWUS036ACHM — budget MT7610U AC600 dual-band adapter with in-kernel driver (mt76x0u) and working monitor mode and injection. Tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0. Great budget Kali starter.
 tags: [alfa, adapter, mt7610u, ac433, budget]
 keywords: [AWUS036ACHM, MT7610U, budget adapter, AC600 Kali]
 ---

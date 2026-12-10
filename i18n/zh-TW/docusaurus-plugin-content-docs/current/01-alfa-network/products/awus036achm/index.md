@@ -2,7 +2,7 @@
 id: alfa-product-awus036achm
 title: ALFA AWUS036ACHM——平價雙頻 AC600
 sidebar_position: 7
-description: ALFA AWUS036ACHM——平價 MT7610U AC600 雙頻無線網路卡，內建於核心的驅動程式（mt76x0u），監聽模式與封包注入實測可用。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測。絕佳的平價 Kali 入門款。
+description: ALFA AWUS036ACHM——平價 MT7610U AC600 雙頻無線網路卡，內建於核心的驅動程式（mt76x0u），監聽模式與封包注入實測可用。已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測。絕佳的平價 Kali 入門款。
 tags: [alfa, 無線網路卡, mt7610u, ac433, 平價]
 keywords: [AWUS036ACHM, MT7610U, 平價無線網路卡, AC600 Kali]
 ---

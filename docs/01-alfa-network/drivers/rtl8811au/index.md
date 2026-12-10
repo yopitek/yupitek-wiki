@@ -2,14 +2,14 @@
 id: alfa-driver-rtl8811au
 title: RTL8811AU Driver Guide (AWUS036ACS)
 sidebar_position: 5
-description: RTL8811AU chipset deep-dive — the pocket-size AWUS036ACS. In-kernel rtw88_8821au on kernel 6.14+ (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17), DKMS only for older kernels, monitor mode and injection verification.
+description: RTL8811AU chipset deep-dive — the pocket-size AWUS036ACS. In-kernel rtw88_8821au on kernel 6.14+ (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0), DKMS only for older kernels, monitor mode and injection verification.
 tags: [alfa, drivers, rtl8811au, rtw88, dkms, monitor-mode]
 keywords: [RTL8811AU driver, AWUS036ACS, rtw88_8821au, pocket adapter monitor mode]
 ---
 
 # RTL8811AU Driver Guide (AWUS036ACS)
 
-> **Quick Summary**: The **Realtek RTL8811AU** is the 1×1 AC600 chipset inside the 55 mm **AWUS036ACS** — the pocket-sized monitor-mode companion. On **kernel 6.14 or newer** the in-kernel **`rtw88_8821au`** driver binds automatically (verified on an ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17.0-1014-nvidia), so no DKMS is needed. Only **older kernels (< 6.14)** need the community `8821au` DKMS driver.
+> **Quick Summary**: The **Realtek RTL8811AU** is the 1×1 AC600 chipset inside the 55 mm **AWUS036ACS** — the pocket-sized monitor-mode companion. On **kernel 6.14 or newer** the in-kernel **`rtw88_8821au`** driver binds automatically (verified on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0), so no DKMS is needed. Only **older kernels (< 6.14)** need the community `8821au` DKMS driver.
 
 ## Concept: same family, one stream
 

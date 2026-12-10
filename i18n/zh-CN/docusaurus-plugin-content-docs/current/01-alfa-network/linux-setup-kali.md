@@ -24,7 +24,7 @@ Ubuntu 把 Wi-Fi 网卡适配器当作*礼貌的客户端*：它们只捕获自�
 
 > **注意**：Kali/NetHunter 未实机测试，版本判断依 kernel 版本。
 
-各网卡的内核内置起始版本（依 Linux Kernel Driver Database）：ACM（MT7612U）与 ACHM（MT7610U）4.19；AXM 与 AXML（MT7921AUN）5.18；EACS（RTL8821CU）6.2；ACH（RTL8812AU）与 ACS（RTL8811AU）6.14；AX 与 AXER（RTL8832BU）6.17。用 `uname -r` 检查。目前的 Kali rolling 内核通常足以支持全部九款；ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上九款都不需要 DKMS。
+各网卡的内核内置起始版本（依 Linux Kernel Driver Database）：ACM（MT7612U）与 ACHM（MT7610U）4.19；AXM 与 AXML（MT7921AUN）5.18；EACS（RTL8821CU）6.2；ACH（RTL8812AU）与 ACS（RTL8811AU）6.14；AX 与 AXER（RTL8832BU）6.17。用 `uname -r` 检查。目前的 Kali rolling 内核通常足以支持全部九款；ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 与 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 上九款都不需要 DKMS。
 
 ```mermaid
 flowchart TD

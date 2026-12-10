@@ -2,7 +2,7 @@
 id: alfa-driver-rtl8812au
 title: RTL8812AU Driver Guide (AWUS036ACH)
 sidebar_position: 4
-description: RTL8812AU chipset deep-dive — the classic high-power AWUS036ACH. In-kernel rtw88_8812au on kernel 6.14+ (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17), DKMS only for older kernels, monitor mode and injection with iw and aircrack-ng.
+description: RTL8812AU chipset deep-dive — the classic high-power AWUS036ACH. In-kernel rtw88_8812au on kernel 6.14+ (tested on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 and x86_64, Ubuntu 24.04.5 LTS, kernel 7.0), DKMS only for older kernels, monitor mode and injection with iw and aircrack-ng.
 tags: [alfa, drivers, rtl8812au, rtw88, dkms, monitor-mode, aircrack-ng]
 keywords: [RTL8812AU driver, AWUS036ACH, rtw88_8812au, rtl8812au-dkms, airmon-ng, packet injection]
 ---

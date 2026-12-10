@@ -17,7 +17,7 @@ keywords: [AWUS036AXML, Wi-Fi 6E 网卡适配器, 6 GHz, USB-C, AXE3000]
 |---|---|
 | 芯片 | MediaTek MT7921AUN |
 | Wi-Fi 等级 | AXE3000——最高 600 / 1200 / 1200 Mbps（2.4 / 5 / 6 GHz），依 ALFA 规格表 |
-| 频段 | 2.4 + 5 + **6 GHz**（6 GHz 已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上验证） |
+| 频段 | 2.4 + 5 + **6 GHz**（6 GHz 已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上验证；x86_64、Ubuntu 24.04.5 LTS、kernel 7.0：AXML 在 6 GHz（20 MHz 与 80 MHz）都能让手机连上） |
 | 接口 | **USB-C** |
 | 天线 | 2 × 外置 5 dBi，RP-SMA |
 | 蓝牙 | BT 5.2（实测可用） |

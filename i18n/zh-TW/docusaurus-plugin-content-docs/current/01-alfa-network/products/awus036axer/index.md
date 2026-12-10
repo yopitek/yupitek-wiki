@@ -2,7 +2,7 @@
 id: alfa-product-awus036axer
 title: ALFA AWUS036AXER——Wi-Fi 6 Nano（內建天線）
 sidebar_position: 11
-description: ALFA AWUS036AXER——10.5 g 的 Wi-Fi 6 nano 無線網路卡，內建天線，RTL8832BU AX1800、WPA3 與 USB 3.2。kernel ≥ 6.17 內建 rtw89_8852bu 驅動程式，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測。
+description: ALFA AWUS036AXER——10.5 g 的 Wi-Fi 6 nano 無線網路卡，內建天線，RTL8832BU AX1800、WPA3 與 USB 3.2。kernel ≥ 6.17 內建 rtw89_8852bu 驅動程式，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測。
 tags: [alfa, 無線網路卡, rtl8832bu, wifi-6, nano, 內建天線]
 keywords: [AWUS036AXER, rtw89_8852bu, RTL8832BU nano, 10.5g 無線網路卡, 內建天線 Wi-Fi 6]
 ---

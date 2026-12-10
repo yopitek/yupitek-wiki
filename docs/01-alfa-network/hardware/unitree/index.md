@@ -32,7 +32,7 @@ Quadruped robots are dynamic mobile sensor arrays. The onboard computing module 
 
 1. **Motor EMI Suppression**: High-torque BLDC joint motors generate significant electromagnetic noise on 2.4 GHz. Switching to 5 GHz or 6 GHz avoids the 2.4 GHz band where motor noise is most significant.
 2. **Body Chassis Obstruction**: Carbon fiber and aluminum robot chassis attenuate signals from internal PCB antennas. Elevated RP-SMA external antennas maintain uninterrupted line of sight.
-3. **Wi-Fi 6E and the 6 GHz band**: AWUS036AXML adds the 6 GHz band (6 GHz was tested working on the ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 test platform). Latency for ROS 2 command topics on a Unitree robot has not been measured.
+3. **Wi-Fi 6E and the 6 GHz band**: AWUS036AXML adds the 6 GHz band (6 GHz was tested working on the ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 test platform; on x86_64, Ubuntu 24.04.5 LTS, kernel 7.0: the AXML accepted a phone at 6 GHz with both 20 MHz and 80 MHz). Latency for ROS 2 command topics on a Unitree robot has not been measured.
 
 ---
 

@@ -2,7 +2,7 @@
 id: alfa-product-awus036acs
 title: ALFA AWUS036ACS——口袋尺寸雙頻 AC600
 sidebar_position: 9
-description: ALFA AWUS036ACS——55 mm 迷你 RTL8811AU AC600 雙頻無線網路卡，配備一支 2 dBi 外接天線。kernel ≥ 6.14 內建 rtw88_8821au 驅動程式，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測。口袋型 Kali 好夥伴。
+description: ALFA AWUS036ACS——55 mm 迷你 RTL8811AU AC600 雙頻無線網路卡，配備一支 2 dBi 外接天線。kernel ≥ 6.14 內建 rtw88_8821au 驅動程式，已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 與 x86_64、Ubuntu 24.04.5 LTS、kernel 7.0 實測。口袋型 Kali 好夥伴。
 tags: [alfa, 無線網路卡, rtl8811au, ac433, 可攜式]
 keywords: [AWUS036ACS, RTL8811AU, rtw88_8821au, 口袋無線網路卡, 可攜式 Kali 無線網路卡]
 ---

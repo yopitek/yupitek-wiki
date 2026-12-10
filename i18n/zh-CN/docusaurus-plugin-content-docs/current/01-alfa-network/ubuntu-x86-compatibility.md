@@ -33,7 +33,7 @@ keywords: [ALFA Ubuntu 24.04, ALFA x86, kernel 7.0, mt76x2u, mt7921u, rtw88, rtw
 |---|---|---|---|---|---|---|
 | [AWUS036ACM](https://yupitek.com/zh-cn/products/alfa/awus036acm/) | `mt76x2u` | ✅ | ✅ | ✅／✅ | ✅／✅ | ✅ |
 | [AWUS036ACH](https://yupitek.com/zh-cn/products/alfa/awus036ach/) | `rtw88_8812au` | ✅ | ✅ | ✅／✅ | ✅／✅ | ✅ |
-| [AWUS036AXM](https://yupitek.com/zh-cn/products/alfa/awus036axm/) | `mt7921u` | ✅ | ✅（注 1） | ✅／✅（注 1） | ✅／✅ | ✅ |
+| [AWUS036AXM](https://yupitek.com/zh-cn/products/alfa/awus036axm/) | `mt7921u` | ✅ | ✅（注 1） | ✅／✅（注 1） | ✅／✅ | ✅（注 4） |
 | [AWUS036AXML](https://yupitek.com/zh-cn/products/alfa/awus036axml/) | `mt7921u` | ✅ | ✅（注 1） | ✅／✅（注 1） | ✅／✅ | ✅（注 2） |
 | [AWUS036AX](https://yupitek.com/zh-cn/products/alfa/awus036ax/) | `rtw89_8852bu` | ✅ | ✅ | ✅／✅ | ✅／✅ | ✅ |
 | [AWUS036AXER](https://yupitek.com/zh-cn/products/alfa/awus036axer/) | `rtw89_8852bu` | ✅ | ✅ | ✅／✅ | ✅／✅ | ✅ |
@@ -43,6 +43,7 @@ keywords: [ALFA Ubuntu 24.04, ALFA x86, kernel 7.0, mt76x2u, mt7921u, rtw88, rtw
 
 - **注 1**：AWUS036AXM／AXML 的监听模式与数据包注入：**Ubuntu 24.04 x86（kernel 7.0）：实测通过；ARM 平台（kernel 6.17）：未验证**。
 - **注 2**：AWUS036AXML 的 STA＋监听：监听可以正常收包；其中一次测试 STA 连接的 ping 没有回应，另一次重测正常。
+- **注 4**：AWUS036AXM 的 STA＋监听：第一次执行时，经 STA 连接的 ping 3 次回复 0 次；重插网卡后补测 3 次回复 3 次；原因未确定。
 - AWUS036AXM／AXML 另外实测了 6 GHz AP：AXML 在 6 GHz（20 MHz 与 80 MHz）都能让手机连上；AXM 在 6 GHz 20 MHz 可以连上，80 MHz 时手机看不到网络。
 - 「STA＋AP 同时使用」只有部分型号的驱动程序支持，本页不列。
 
