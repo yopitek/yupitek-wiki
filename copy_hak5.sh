@@ -1,6 +1,8 @@
 #!/bin/bash
-SRC_DIR="/home/yopitek/Documents/Obsidian_vault/GX10_HQ/B_Work/02_Products/06_Hak5/manual"
-WIKI_DIR="/home/yopitek/Project/yupitek-wiki"
+# Usage: SRC_DIR=/path/to/hak5/manuals [WIKI_DIR=/path/to/yupitek-wiki] ./copy_hak5.sh
+# SRC_DIR is required; WIKI_DIR defaults to the directory this script is in (the repo root).
+SRC_DIR="${SRC_DIR:?set SRC_DIR to the folder that holds the *_en.md / *_cn.md / *_tw.md manuals}"
+WIKI_DIR="${WIKI_DIR:-$(cd "$(dirname "$0")" && pwd)}"
 
 declare -A MAPPING
 MAPPING["bash_bunny"]="bash-bunny-mark-ii"
