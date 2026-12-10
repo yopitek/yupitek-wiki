@@ -10,7 +10,7 @@ keywords: [ALFA 無線網路卡比較, AWUS036ACM vs AWUS036ACH, Wi-Fi 6E 無線
 
 # ALFA Wi-Fi 無線網路卡比較
 
-> **結論先行（Bottom line）**：如果你是使用 Kali Linux 做課程作業或實驗室練習的大學生，買 **AWUS036ACM**——它的 MediaTek MT7612U 晶片內建於 Linux 核心，監聽模式（monitor mode）與封包注入皆實測可用，而且比旗艦機型便宜。若要最高注入成功率，**AWUS036ACHM / AWUS036EACS / AWUS036ACH / AWUS036AX / AWUS036AXER** 在第二輪兩頻注入皆達 100%（EACS kernel ≥ 6.2、ACH kernel ≥ 6.14、AX / AXER kernel ≥ 6.17 內建驅動程式）。**AWUS036AXM 與 AXML** 都已實測可作為 6 GHz AP（AXM 為第二輪、AXML 為第一輪），但兩者的**監聽模式與封包注入在 ARM 平台（kernel 6.17）上未驗證**，在 ARM 平台上目前不要倚賴它們做注入／滲透測試；在 **Ubuntu 24.04 x86（kernel 7.0）上兩者皆實測通過**（2.4／5 GHz 注入皆 30/30，見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)）。需要小巧 WiFi + 藍牙組合，**AWUS036EACS** 在 Linux（kernel ≥ 6.2）由內建驅動程式支援（Windows 未實測）。
+> **結論先行（Bottom line）**：如果你是使用 Kali Linux 做課程作業或實驗室練習的大學生，買 **AWUS036ACM**——它的 MediaTek MT7612U 晶片內建於 Linux 核心，監聽模式（monitor mode）與封包注入皆實測可用，而且比旗艦機型便宜。若要最高注入成功率，**AWUS036ACHM / AWUS036EACS / AWUS036ACH / AWUS036AX / AWUS036AXER** 在第二輪兩頻注入皆達 100%（EACS kernel ≥ 6.2、ACH kernel ≥ 6.14、AX / AXER kernel ≥ 6.17 內建驅動程式）。**AWUS036AXM 與 AXML** 都已在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 實測可作為 6 GHz AP（AXM 為第二輪、AXML 為第一輪；x86_64、Ubuntu 24.04.5 LTS、kernel 7.0：AXML 在 6 GHz（20 MHz 與 80 MHz）都能讓手機連上；AXM 在 6 GHz 20 MHz 可以連上，80 MHz 時手機看不到網路），但兩者的**監聽模式與封包注入在 ARM 平台（kernel 6.17）上未驗證**，在 ARM 平台上目前不要倚賴它們做注入／滲透測試；在 **Ubuntu 24.04 x86（kernel 7.0）上兩者皆實測通過**（2.4／5 GHz 注入皆 30/30，見 [x86 實測頁](/alfa-network/ubuntu-x86-compatibility/)）。需要小巧 WiFi + 藍牙組合，**AWUS036EACS** 在 Linux（kernel ≥ 6.2）由內建驅動程式支援（Windows 未實測）。
 
 > **x86 實測**：9 款網卡在 x86 筆電＋Ubuntu 24.04（kernel 7.0）上的實測結果，見 [ALFA USB 網卡 × Ubuntu 24.04（x86）相容性實測](./ubuntu-x86-compatibility.md)。
 
