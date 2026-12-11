@@ -65,7 +65,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整测试报告：[AWUS036AXML 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036axml-asus-gx10-ubuntu-test-report/)。
+完整测试报告：[AWUS036AXML 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036axml-arm64-ubuntu-test-report/)。
 
 **备注**：
 - 监听模式与注入：`aireplay-ng --test` 与 deauth 回传 `No Answer` / `No such BSSID available`，后续重测中在 2.4 GHz ch6 与 5 GHz ch36 各捕获 8 秒，只收到 4 与 8 个帧，且没有 beacon。两者在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上皆未验证；这是本机的观察，并不代表这张卡不能做。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过。

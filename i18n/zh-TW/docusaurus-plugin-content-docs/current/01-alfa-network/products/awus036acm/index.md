@@ -62,7 +62,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整測試報告：[AWUS036ACM 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036acm-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036ACM 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036acm-arm64-ubuntu-test-report/)。
 
 **備註**：
 - 已知問題（第一輪）：若先用這張卡連過 Wi-Fi 再切到監聽模式，只收得到上次連線的那個頻道。切換到監聽模式前請先拔下再插回。

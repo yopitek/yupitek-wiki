@@ -65,7 +65,7 @@ iw dev
 bluetoothctl list
 ```
 
-完整测试报告：[AWUS036EACS 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036eacs-asus-gx10-ubuntu-test-report/)。
+完整测试报告：[AWUS036EACS 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036eacs-arm64-ubuntu-test-report/)。
 
 **备注**：
 - 复合设备：重新插拔后，WiFi 功能的 probe 可能卡住，不会出现 `wlx` 接口。请换一个 USB 端口。

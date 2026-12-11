@@ -65,7 +65,7 @@ iw dev
 bluetoothctl list
 ```
 
-Full test report: [AWUS036EACS on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036eacs-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036EACS on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036eacs-arm64-ubuntu-test-report/).
 
 **Notes**:
 - Composite device: after re-plugging, WiFi probing can hang and no `wlx` interface appears. Try a different USB port.

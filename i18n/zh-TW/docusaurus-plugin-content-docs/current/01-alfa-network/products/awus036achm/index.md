@@ -61,7 +61,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整測試報告：[AWUS036ACHM 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036achm-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036ACHM 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036achm-arm64-ubuntu-test-report/)。
 
 **備註**：
 - 單天線 1×1 無線網路卡（AC600 等級）。我們未將它與 ACM 做吞吐量對比；STA+AP VIF 測試在 5 GHz 連線下的下載速度為 198 Mbit/s（第一輪）。

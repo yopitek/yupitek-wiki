@@ -62,7 +62,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整测试报告：[AWUS036ACS 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036acs-asus-gx10-ubuntu-test-report/)。
+完整测试报告：[AWUS036ACS 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036acs-arm64-ubuntu-test-report/)。
 
 **备注**：
 - 单空间流（1×1）：HT 最大 RX 150 Mbps，VHT 理论上约 433 Mbps。

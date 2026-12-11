@@ -63,7 +63,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整測試報告：[AWUS036ACH 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036ach-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036ACH 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036ach-arm64-ubuntu-test-report/)。
 
 **備註**：
 - 請直接插在 USB 3.0 連接埠（`lsusb -t` 顯示 `5000M`），不要接 USB 2.0 hub。第二輪以 USB-C 接頭直插 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17，實測為 `5000M`。
