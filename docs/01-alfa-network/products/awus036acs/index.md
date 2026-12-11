@@ -62,7 +62,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036ACS on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036acs-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036ACS on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036acs-arm64-ubuntu-test-report/).
 
 **Notes**:
 - Single stream (1×1): HT max RX 150 Mbps, VHT about 433 Mbps theoretical.

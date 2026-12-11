@@ -63,7 +63,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036ACH on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036ach-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036ACH on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036ach-arm64-ubuntu-test-report/).
 
 **Notes**:
 - Plug it into a USB 3.0 port directly (`5000M` in `lsusb -t`), not a USB 2.0 hub. Round 2 measured `5000M` with the USB-C connector plugged straight into the test machine.

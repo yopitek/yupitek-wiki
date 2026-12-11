@@ -65,7 +65,7 @@ iw dev
 bluetoothctl list
 ```
 
-完整測試報告：[AWUS036EACS 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036eacs-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036EACS 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036eacs-arm64-ubuntu-test-report/)。
 
 **備註**：
 - 複合裝置：重新插拔後，WiFi 功能的 probe 可能卡住，不會出現 `wlx` 介面。請換一個 USB 連接埠。

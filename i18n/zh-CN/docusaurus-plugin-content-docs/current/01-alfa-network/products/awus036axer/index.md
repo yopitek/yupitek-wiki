@@ -68,7 +68,7 @@ iw dev
 
 若 `lsusb` 显示 `0bda:1a2b`（光盘模式），请运行 `sudo usb_modeswitch -v 0bda -p 1a2b -K`。
 
-完整测试报告：[AWUS036AXER 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036axer-asus-gx10-ubuntu-test-report/)。
+完整测试报告：[AWUS036AXER 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036axer-arm64-ubuntu-test-report/)。
 
 **备注**：
 - 我们这一张卡上没有出现蓝牙接口。

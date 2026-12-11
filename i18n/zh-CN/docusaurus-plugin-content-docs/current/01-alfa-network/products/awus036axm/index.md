@@ -67,7 +67,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-完整测试报告：[AWUS036AXM 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036axm-asus-gx10-ubuntu-test-report/)。
+完整测试报告：[AWUS036AXM 于 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的实测报告](https://yupitek.com/zh-cn/blog/awus036axm-arm64-ubuntu-test-report/)。
 
 **备注**：
 - 监听模式与注入：在 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 上，这张卡在监听模式收得到帧但收不到 beacon，因此 `aireplay-ng --test` 无法开始。这是本机的观察，**并不**代表这张卡不能做监听或注入；两者在此皆未验证。`hcxdumptool` 也一样（0 个 beacon）。在 Ubuntu 24.04 x86（kernel 7.0）上两者都实测通过。

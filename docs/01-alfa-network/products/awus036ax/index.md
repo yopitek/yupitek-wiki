@@ -66,7 +66,7 @@ iw dev
 
 If `lsusb` shows `0bda:1a2b` (disk mode), run `sudo usb_modeswitch -v 0bda -p 1a2b -K`. In our test the card enumerated directly as a WLAN device.
 
-Full test report: [AWUS036AX on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036ax-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036AX on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036ax-arm64-ubuntu-test-report/).
 
 **Notes**:
 - No Bluetooth interface was present on our unit.

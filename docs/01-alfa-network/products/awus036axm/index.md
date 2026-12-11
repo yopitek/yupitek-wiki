@@ -67,7 +67,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036AXM on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036axm-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036AXM on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036axm-arm64-ubuntu-test-report/).
 
 **Notes**:
 - Monitor mode and injection: on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17 the card received frames in monitor mode but no beacons, so `aireplay-ng --test` could not start. This is an observation on this host, **not** a statement that the adapter cannot do monitor mode or injection; both are unverified here. `hcxdumptool` saw the same (0 beacons). On Ubuntu 24.04 x86 (kernel 7.0) monitor mode and injection passed (30/30 on 2.4 and 5 GHz).

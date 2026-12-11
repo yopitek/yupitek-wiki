@@ -61,7 +61,7 @@ iw phy $(cat /sys/class/net/$(ls /sys/class/net | grep '^wlx' | head -1)/phy8021
 iw dev
 ```
 
-Full test report: [AWUS036ACHM on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036achm-asus-gx10-ubuntu-test-report/).
+Full test report: [AWUS036ACHM on ARM64 (NVIDIA GB10), Ubuntu 24.04 LTS, kernel 6.17](https://yupitek.com/en/blog/awus036achm-arm64-ubuntu-test-report/).
 
 **Notes**:
 - Single-antenna 1×1 card (AC600 class). We did not benchmark it against the ACM; the STA+AP VIF test downloaded at 198 Mbit/s over a 5 GHz link (round 1).

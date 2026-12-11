@@ -66,7 +66,7 @@ iw dev
 
 若 `lsusb` 顯示 `0bda:1a2b`（光碟模式），請執行 `sudo usb_modeswitch -v 0bda -p 1a2b -K`。在我們的測試中，這張卡是直接以 WLAN 裝置列舉的。
 
-完整測試報告：[AWUS036AX 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036ax-asus-gx10-ubuntu-test-report/)。
+完整測試報告：[AWUS036AX 於 ARM64（NVIDIA GB10）、Ubuntu 24.04 LTS、kernel 6.17 的實測報告](https://yupitek.com/zh-tw/blog/awus036ax-arm64-ubuntu-test-report/)。
 
 **備註**：
 - 我們這一張卡上沒有出現藍牙介面。
